@@ -1,0 +1,33 @@
+package app.proiectlicenta.configs.javaLanguage;
+
+public class ConfigDependencyOutputterCSV {
+    private boolean skipDefaultClasses;
+    private int maxNumberOfPackages;
+    private int maxNumberOfDependencies;
+
+    public void setSkipDefaultClasses(boolean skipDefaultClasses) {
+        this.skipDefaultClasses = skipDefaultClasses;
+    }
+
+    public boolean isSkipDefaultClasses() {
+        return skipDefaultClasses;
+    }
+
+    public int getMaxNumberOfPackages() {
+        return maxNumberOfPackages;
+    }
+
+    public void setMaxNumberOfPackages(int maxNumberOfPackages) {
+        this.maxNumberOfPackages = maxNumberOfPackages;
+    }
+
+    public int getMaxNumberOfDependencies() {
+        return maxNumberOfDependencies;
+    }
+
+    public void setMaxNumberOfDependencies(int maxNumberOfDependencies) {
+        this.maxNumberOfDependencies = maxNumberOfDependencies;
+    }
+
+
+}

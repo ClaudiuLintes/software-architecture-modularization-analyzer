@@ -1,63 +1,45 @@
-package org.example;
+package app.proiectlicenta.dependencyOutputter.javaLanguage;
 
-import com.jeantessier.classreader.*;
+import app.proiectlicenta.configs.javaLanguage.ConfigDependencyOutputterCSV;
+import app.proiectlicenta.configs.javaLanguage.ConfigLoaderDependencyOutputterCSV;
+import com.jeantessier.classreader.AggregatingClassfileLoader;
+import com.jeantessier.classreader.LoadListenerVisitorAdapter;
 import com.jeantessier.dependency.*;
-import com.jeantessier.dependencyfinder.ant.DependencyExtractor;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class Main {
-    private static void readAndPrintAllClasses()
+public class DependencyOutputterCSV {
+
+    private static ConfigDependencyOutputterCSV config;
+
+    private static void initializeConfig()
     {
-        try {
-            NodeFactory nodeFactory = new NodeFactory();
-
-            List<String> fileNames = new ArrayList<String>();
-            fileNames.add("dependency-finder.jar");
-
-            AggregatingClassfileLoader aggregatingClassfileLoader = new AggregatingClassfileLoader();
-
-            aggregatingClassfileLoader.load(fileNames);
-
-            for (Classfile classFile : aggregatingClassfileLoader.getAllClassfiles()) {
-                System.out.println("-" + classFile.getClassName());
-            }
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-        }
+        config = ConfigLoaderDependencyOutputterCSV.getConfig();
     }
 
-    private static List<ClassNode> getAllClasses(List<PackageNode> packageNodes)
+    private static NodeFactory initializeDependencyNodeFactory(List<String> inputFilesNames)
     {
-        List<ClassNode> allClassNodes = new ArrayList<>();
-        for (PackageNode packageNode : packageNodes) {
-            allClassNodes.addAll(packageNode.getClasses());
-        }
-        return allClassNodes;
+        NodeFactory nodeFactory = new NodeFactory();
+
+        CodeDependencyCollector codeDependencyCollector = new CodeDependencyCollector(nodeFactory);
+
+        AggregatingClassfileLoader aggregatingClassfileLoader = new AggregatingClassfileLoader();
+
+        aggregatingClassfileLoader.addLoadListener(new LoadListenerVisitorAdapter(codeDependencyCollector));
+
+        aggregatingClassfileLoader.load(inputFilesNames);
+
+        return nodeFactory;
     }
 
-    private static void createDependencyGraph(boolean SkipDefaultClasses)
+    private static void createDependencyFileCSV(boolean SkipDefaultClasses)
     {
         try {
-            NodeFactory nodeFactory = new NodeFactory();
-
-            List<String> fileNames = new ArrayList<String>();
-            fileNames.add("dependency-finder.jar");
-
-            CodeDependencyCollector codeDependencyCollector = new CodeDependencyCollector(nodeFactory);
-
-            AggregatingClassfileLoader aggregatingClassfileLoader = new AggregatingClassfileLoader();
-
-            aggregatingClassfileLoader.addLoadListener(new LoadListenerVisitorAdapter(codeDependencyCollector));
-
-            aggregatingClassfileLoader.load(fileNames);
-            int maxNumberOfPackages = 2;
+            NodeFactory nodeFactory = initializeDependencyNodeFactory(List.of("dependency-finder.jar"));
             int packageCounter = 0;
             for (PackageNode packageNode : nodeFactory.getPackages().values()) {
                 packageCounter++;
-                if (packageCounter > maxNumberOfPackages) {
+                if (config.getMaxNumberOfPackages() > 0 && packageCounter > config.getMaxNumberOfDependencies()) {
                     break;
                 }
                 if(SkipDefaultClasses&&(packageNode.getName().startsWith("java.")||packageNode.getName().startsWith("javax."))) {
@@ -66,8 +48,6 @@ public class Main {
                 System.out.println("==========================================================");
                 System.out.println("Package: " + packageNode.getName());
                 System.out.println("    Number Of Classes: " + packageNode.getClasses().size());
-                System.out.println("    Number Of Outbound Dependencies: " + packageNode.getOutboundDependencies().size());
-                System.out.println("    Number Of Inbound Dependencies: " + packageNode.getInboundDependencies().size());
                 System.out.println("==========================================================");
 
                 System.out.println("Classes");
@@ -110,7 +90,6 @@ public class Main {
                                 }
                             }
                         }
-
                     }
                 }
 
@@ -120,13 +99,5 @@ public class Main {
         catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public static void main(String[] args) {
-        boolean SkipDefaultClasses = true;
-
-        //readAndPrintAllClasses();
-        createDependencyGraph(SkipDefaultClasses);
-        // Feature to Feature ( How many methods are used , what methods , method analysis)
     }
 }
