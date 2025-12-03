@@ -1,4 +1,6 @@
-package app.proiectlicenta.configs.javaLanguage;
+package app.proiectlicenta.configs.javaLanguage.loaders;
+
+import app.proiectlicenta.configs.javaLanguage.objects.ConfigDependencyOutputterCSV;
 
 public class ConfigLoaderDependencyOutputterCSV {
     private static ConfigDependencyOutputterCSV getDefaultConfig()

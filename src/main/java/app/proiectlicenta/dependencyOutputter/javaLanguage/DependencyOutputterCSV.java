@@ -1,7 +1,7 @@
 package app.proiectlicenta.dependencyOutputter.javaLanguage;
 
-import app.proiectlicenta.configs.javaLanguage.ConfigDependencyOutputterCSV;
-import app.proiectlicenta.configs.javaLanguage.ConfigLoaderDependencyOutputterCSV;
+import app.proiectlicenta.configs.javaLanguage.objects.ConfigDependencyOutputterCSV;
+import app.proiectlicenta.configs.javaLanguage.loaders.ConfigLoaderDependencyOutputterCSV;
 import com.jeantessier.classreader.AggregatingClassfileLoader;
 import com.jeantessier.classreader.LoadListenerVisitorAdapter;
 import com.jeantessier.dependency.*;
@@ -32,17 +32,19 @@ public class DependencyOutputterCSV {
         return nodeFactory;
     }
 
-    private static void createDependencyFileCSV(boolean SkipDefaultClasses)
+    public static void createDependencyFileCSV()
     {
         try {
             NodeFactory nodeFactory = initializeDependencyNodeFactory(List.of("dependency-finder.jar"));
+            //NodeFactory nodeFactory = initializeDependencyNodeFactory(List.of("FileCompresserBenchmark.jar"));
+            initializeConfig();
             int packageCounter = 0;
             for (PackageNode packageNode : nodeFactory.getPackages().values()) {
                 packageCounter++;
                 if (config.getMaxNumberOfPackages() > 0 && packageCounter > config.getMaxNumberOfDependencies()) {
                     break;
                 }
-                if(SkipDefaultClasses&&(packageNode.getName().startsWith("java.")||packageNode.getName().startsWith("javax."))) {
+                if(config.isSkipDefaultClasses()&&(packageNode.getName().startsWith("java.")||packageNode.getName().startsWith("javax."))) {
                     continue; // Skip default java & javafx packages
                 }
                 System.out.println("==========================================================");
@@ -53,13 +55,12 @@ public class DependencyOutputterCSV {
                 System.out.println("Classes");
 
                 for (ClassNode classNode : packageNode.getClasses()) {
-                    if(SkipDefaultClasses&&(classNode.getName().startsWith("java.") || classNode.getName().startsWith("javax."))) // skip java package classes
+                    if(config.isSkipDefaultClasses()&&(classNode.getName().startsWith("java.") || classNode.getName().startsWith("javax."))) // skip java package classes
                     {
                         continue;
                     }
+                    System.out.println("Class");
                     System.out.println("    " + classNode.getName()+ "  vs  " + classNode.getSimpleName());
-
-
                     if(!classNode.getOutboundDependencies().isEmpty()){
                         System.out.println("    Class Outbound Dependencies");
                         for (Node node : classNode.getOutboundDependencies()) {
@@ -72,17 +73,17 @@ public class DependencyOutputterCSV {
                     System.out.println("Features");
 
                     for (FeatureNode featureNode : classNode.getFeatures()) {
-                        if(SkipDefaultClasses&&(featureNode.getName().startsWith("java.") || featureNode.getName().startsWith("javax."))) // skip java package classes
+                        if(config.isSkipDefaultClasses()&&(featureNode.getName().startsWith("java.") || featureNode.getName().startsWith("javax."))) // skip java package classes
                         {
                             continue;
                         }
-                        System.out.println("    " + featureNode.getName());
+                        System.out.println("    " + featureNode.getName() + "  vs  " + featureNode.getSimpleName());
 
                         if(!featureNode.getOutboundDependencies().isEmpty()){
                             System.out.println("    Feature Outbound Dependencies");
                             for (Node node : featureNode.getOutboundDependencies()) {
                                 if(node instanceof FeatureNode) {
-                                    if(SkipDefaultClasses&&(node.getName().startsWith("java.") || node.getName().startsWith("javax."))) // skip java package classes
+                                    if(config.isSkipDefaultClasses()&&(node.getName().startsWith("java.") || node.getName().startsWith("javax."))) // skip java package classes
                                     {
                                         continue;
                                     }

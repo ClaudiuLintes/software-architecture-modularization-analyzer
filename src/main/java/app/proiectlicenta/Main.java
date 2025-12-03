@@ -1,5 +1,6 @@
 package app.proiectlicenta;
 
+import app.proiectlicenta.dependencyOutputter.javaLanguage.DependencyOutputterCSV;
 import com.jeantessier.classreader.*;
 import com.jeantessier.dependency.*;
 
@@ -39,7 +40,7 @@ public class Main {
 
     public static void main(String[] args) {
         boolean SkipDefaultClasses = true;
-
+        DependencyOutputterCSV.createDependencyFileCSV();
         //readAndPrintAllClasses();
         // Feature to Feature ( How many methods are used , what methods , method analysis)
     }

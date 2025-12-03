@@ -1,4 +1,4 @@
-package app.proiectlicenta.configs.javaLanguage;
+package app.proiectlicenta.configs.javaLanguage.objects;
 
 public class ConfigDependencyOutputterCSV {
     private boolean skipDefaultClasses;
