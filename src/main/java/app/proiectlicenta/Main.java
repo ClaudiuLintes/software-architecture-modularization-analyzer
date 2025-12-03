@@ -1,6 +1,8 @@
 package app.proiectlicenta;
 
-import app.proiectlicenta.dependencyOutputter.javaLanguage.DependencyOutputterCSV;
+import app.proiectlicenta.dependencyProccessor.javaLanguage.DependencyProcessor;
+import app.proiectlicenta.dependencyProccessor.javaLanguage.output.DependencyOutputter;
+import app.proiectlicenta.dependencyProccessor.javaLanguage.output.DependencyOutputterCSV;
 import com.jeantessier.classreader.*;
 import com.jeantessier.dependency.*;
 
@@ -40,7 +42,11 @@ public class Main {
 
     public static void main(String[] args) {
         boolean SkipDefaultClasses = true;
-        DependencyOutputterCSV.createDependencyFileCSV();
+
+        DependencyOutputter dependencyOutputter = new DependencyOutputterCSV();
+
+        DependencyProcessor dependencyProcessor = new DependencyProcessor();
+        dependencyProcessor.processDependencies("dependency-finder.jar",dependencyOutputter);
         //readAndPrintAllClasses();
         // Feature to Feature ( How many methods are used , what methods , method analysis)
     }

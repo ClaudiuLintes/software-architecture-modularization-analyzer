@@ -1,0 +1,8 @@
+package app.proiectlicenta.dependencyProccessor.javaLanguage.output;
+
+import app.proiectlicenta.dependencyProccessor.javaLanguage.output.objects.DependencyOutput;
+
+public interface DependencyOutputter {
+    void initialize(String sourceFilePath);
+    void outputToCSV(DependencyOutput dependencyOutput);
+}
