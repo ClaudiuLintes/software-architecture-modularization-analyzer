@@ -1,6 +1,6 @@
 package app.proiectlicenta.dependencyProccessor.javaLanguage.output.enums;
 
-public enum FeatureType {
+public enum DependencyType {
     LAMBDA_EXPRESSION(2),
     FIELD_ACCESS(2),
     METHOD_CALL(3),
@@ -9,7 +9,7 @@ public enum FeatureType {
 
     private final int score;
 
-    FeatureType(int score) {
+    DependencyType(int score) {
         this.score = score;
     }
 

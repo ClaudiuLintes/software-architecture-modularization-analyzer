@@ -1,4 +1,4 @@
-CurrentClassName,OutboundClassName,OutboundFeatureScore,OutboundFeatureType,OutboundFeatureName
+CurrentClassName,OutboundClassName,OutboundDependencyScore,OutboundDependencyType,OutboundFeatureName
 com.jeantessier.dependencyfinder.ant.ListDeprecatedElements,org.apache.tools.ant.Task,10,EXTENDS_RELATION,
 com.jeantessier.dependencyfinder.ant.DependencyMetrics,com.jeantessier.dependencyfinder.ant.GraphTask,10,EXTENDS_RELATION,
 com.jeantessier.dependencyfinder.ant.VerboseListener,com.jeantessier.metrics.MetricsListener,10,EXTENDS_RELATION,
@@ -551,4 +551,4 @@ com.jeantessier.classreader.impl.BootstrapMethods_attribute,com.jeantessier.clas
 com.jeantessier.classreader.impl.BootstrapMethods_attribute,com.jeantessier.classreader.BootstrapMethods_attribute,10,EXTENDS_RELATION,
 com.jeantessier.classreader.impl.Field_info,com.jeantessier.classreader.impl.Feature_info,10,EXTENDS_RELATION,
 com.jeantessier.classreader.impl.Field_info,com.jeantessier.classreader.Field_info,10,EXTENDS_RELATION,
-com.jeantessier.classreader.impl.EnumElementValue,com.jeantess
+com.jeantessier.classreader.impl.EnumElementValue,com.je

@@ -1,19 +1,17 @@
 package app.proiectlicenta.dependencyProccessor.javaLanguage.output;
 
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.enums.FeatureType;
 import app.proiectlicenta.dependencyProccessor.javaLanguage.output.objects.DependencyOutput;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.StandardOpenOption;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.Files;
 
 public class DependencyOutputterCSV implements DependencyOutputter {
+
+    boolean DEBUG_ENABLED = true;
 
     BufferedWriter bufferedWriter;
 
@@ -32,7 +30,7 @@ public class DependencyOutputterCSV implements DependencyOutputter {
             Files.createDirectories(outputPath);
         }
         catch (IOException e){
-            e.printStackTrace();
+            System.err.println("Error creating output directory: "+ e.getMessage());
         }
     }
 
@@ -40,10 +38,16 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         Path outputPath = Paths.get("OutputFiles", "CSV", createFileNameFromSourceName(sourceFileName));
         createOutputDirectory(outputPath.subpath(0, outputPath.getNameCount()-1));
         bufferedWriter = Files.newBufferedWriter(outputPath, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
+        if(DEBUG_ENABLED){
+            System.out.println("New bufferedWriter for: "+ outputPath.toString());
+        }
     }
 
     private void writeHeader() throws IOException {
-        bufferedWriter.write("CurrentClassName,OutboundClassName,OutboundFeatureScore,OutboundFeatureType,OutboundFeatureName\n");
+        bufferedWriter.write("CurrentClassName,OutboundClassName,OutboundDependencyScore,OutboundDependencyType,OutboundFeatureName\n");
+        if(DEBUG_ENABLED) {
+            System.out.println("Outputted Header");
+        }
     }
 
     public void initialize(String sourceFilePath)
@@ -54,8 +58,18 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         }
         catch (IOException e)
         {
-            e.printStackTrace();
+            System.err.println("Error while initializing the CSV File: "+ e.getMessage());
             }
+    }
+
+    public void deinitialize()
+    {
+        try {
+            bufferedWriter.close();
+        }
+        catch (IOException e) {
+            System.err.println("Error while closing the CSV File: "+ e.getMessage());
+        }
     }
 
     private String getOutputString(DependencyOutput dependencyOutput){
@@ -72,10 +86,13 @@ public class DependencyOutputterCSV implements DependencyOutputter {
 
     public void outputToCSV(DependencyOutput dependencyOutput) {
         try {
+            if(DEBUG_ENABLED) {
+                System.out.println("Outputted: " + getOutputString(dependencyOutput));
+            }
             bufferedWriter.write(getOutputString(dependencyOutput));
         }
         catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error writing to CSV: "+e.getMessage());
         }
     }
 

@@ -7,6 +7,7 @@ public class ConfigLoaderDependencyOutputterCSV {
     {
         ConfigDependencyOutputterCSV config = new ConfigDependencyOutputterCSV();
         config.setSkipDefaultClasses(true);
+        config.setDiscardSelfDependencies(true);
         config.setMaxNumberOfDependencies(-1);
         config.setMaxNumberOfPackages(-1);
         return config;

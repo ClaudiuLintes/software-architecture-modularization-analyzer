@@ -43,6 +43,11 @@ public abstract class AbstractDependencyProcessor {
         dependencyOutputter.initialize(inputFilesName);
     }
 
+    protected void deinitializeDependencyProcessor()
+    {
+        dependencyOutputter.deinitialize();
+    }
+
     public void processDependencies(String inputFilesNames, DependencyOutputter dependencyOutputter)
     {
         initializeDependencyProcessor(inputFilesNames, dependencyOutputter);

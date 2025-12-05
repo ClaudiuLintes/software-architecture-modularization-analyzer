@@ -1,19 +1,19 @@
 package app.proiectlicenta.dependencyProccessor.javaLanguage.output.objects;
 
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.enums.FeatureType;
+import app.proiectlicenta.dependencyProccessor.javaLanguage.output.enums.DependencyType;
 
 public class DependencyOutput {
     private final String currentClassName;
     private final String outboundClassName;
-    private Integer outboundDependencyScore;
-    private final FeatureType outboundFeatureType;
+    private final Integer outboundDependencyScore;
+    private final DependencyType outboundDependencyType;
     private final String outboundFeatureName;
 
-    public DependencyOutput(String currentClassName, String outboundClassName, FeatureType outboundFeatureType,  String outboundFeatureName) {
+    public DependencyOutput(String currentClassName, String outboundClassName, DependencyType outboundDependencyType, String outboundFeatureName) {
         this.currentClassName = currentClassName;
         this.outboundClassName = outboundClassName;
-        this.outboundDependencyScore = outboundFeatureType.getScore();
-        this.outboundFeatureType = outboundFeatureType;
+        this.outboundDependencyScore = outboundDependencyType.getScore();
+        this.outboundDependencyType = outboundDependencyType;
         this.outboundFeatureName = outboundFeatureName;
     }
 
@@ -26,8 +26,8 @@ public class DependencyOutput {
     public Integer getOutboundDependencyScore() {
         return outboundDependencyScore;
     }
-    public FeatureType getOutboundFeatureType() {
-        return outboundFeatureType;
+    public DependencyType getOutboundFeatureType() {
+        return outboundDependencyType;
     }
     public String getOutboundFeatureName() {
         return outboundFeatureName;

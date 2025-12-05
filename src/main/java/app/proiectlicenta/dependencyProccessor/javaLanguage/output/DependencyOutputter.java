@@ -4,5 +4,6 @@ import app.proiectlicenta.dependencyProccessor.javaLanguage.output.objects.Depen
 
 public interface DependencyOutputter {
     void initialize(String sourceFilePath);
+    void deinitialize();
     void outputToCSV(DependencyOutput dependencyOutput);
 }
