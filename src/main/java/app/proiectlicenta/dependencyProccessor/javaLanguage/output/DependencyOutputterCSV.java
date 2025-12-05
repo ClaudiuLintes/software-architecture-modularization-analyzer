@@ -15,21 +15,7 @@ import java.nio.file.Files;
 
 public class DependencyOutputterCSV implements DependencyOutputter {
 
-    private HashMap<FeatureType, Integer> dependencyOutputMap;
-
     BufferedWriter bufferedWriter;
-
-
-
-    private void initializeDependencyOutputMap(){
-        dependencyOutputMap = new HashMap<>();
-        List<Integer> scores = Arrays.asList(1,1,2,5);
-
-        FeatureType[] features = FeatureType.values();
-        for(int i = 0; i < features.length; i++){
-            dependencyOutputMap.put(features[i], scores.get(i));
-        }
-    }
 
     private String createFileNameFromSourceName(String fileName){
         String newFilePath = "";
@@ -53,7 +39,7 @@ public class DependencyOutputterCSV implements DependencyOutputter {
     private void initializeBufferedWriter(String sourceFileName) throws IOException {
         Path outputPath = Paths.get("OutputFiles", "CSV", createFileNameFromSourceName(sourceFileName));
         createOutputDirectory(outputPath.subpath(0, outputPath.getNameCount()-1));
-        bufferedWriter = Files.newBufferedWriter(outputPath, StandardOpenOption.CREATE);
+        bufferedWriter = Files.newBufferedWriter(outputPath, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
     }
 
     private void writeHeader() throws IOException {
@@ -63,7 +49,6 @@ public class DependencyOutputterCSV implements DependencyOutputter {
     public void initialize(String sourceFilePath)
     {
         try {
-            initializeDependencyOutputMap();
             initializeBufferedWriter(sourceFilePath);
             writeHeader();
         }
@@ -74,8 +59,6 @@ public class DependencyOutputterCSV implements DependencyOutputter {
     }
 
     private String getOutputString(DependencyOutput dependencyOutput){
-        dependencyOutput.setOutboundDependencyScore(dependencyOutputMap.get(dependencyOutput.getOutboundFeatureType()));
-
         String result = "";
 
         result += dependencyOutput.getCurrentClassName() + ",";

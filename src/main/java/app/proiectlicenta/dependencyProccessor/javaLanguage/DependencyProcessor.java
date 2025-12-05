@@ -12,7 +12,7 @@ import com.jeantessier.dependency.*;
 import java.util.List;
 
 public class DependencyProcessor extends AbstractDependencyProcessor {
-    private static final boolean DEBUG_ENABLED = false;
+    private static final boolean DEBUG_ENABLED = true;
     @Override
     public void processDependencies(String inputFilesName, DependencyOutputter dependencyOutputter)
     {
@@ -44,7 +44,7 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                     }
                     if(DEBUG_ENABLED) {
                         System.out.println("Class");
-                        System.out.println("    " + classNode.getName() + "  vs  " + classNode.getSimpleName());
+                        System.out.println("    " + classNode.getName());
                     }
                     if(!classNode.getOutboundDependencies().isEmpty()){
                         if(DEBUG_ENABLED) {
@@ -67,13 +67,18 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                         System.out.println("Features");
                     }
 
+                    if(!classNode.getSimpleName().equals("NodeHandler"))
+                    {
+                        continue;
+                    }
+
                     for (FeatureNode featureNode : classNode.getFeatures()) {
                         if(config.isSkipDefaultClasses()&&(featureNode.getName().startsWith("java.") || featureNode.getName().startsWith("javax."))) // skip java package classes
                         {
                             continue;
                         }
                         if(DEBUG_ENABLED) {
-                            System.out.println("    " + featureNode.getName() + "  vs  " + featureNode.getSimpleName());
+                            System.out.println("    " + featureNode.getName());
                         }
                         if(!featureNode.getOutboundDependencies().isEmpty()){
                             if(DEBUG_ENABLED) {

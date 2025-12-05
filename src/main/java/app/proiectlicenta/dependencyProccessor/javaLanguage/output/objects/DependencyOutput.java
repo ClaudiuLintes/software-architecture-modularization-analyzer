@@ -12,7 +12,7 @@ public class DependencyOutput {
     public DependencyOutput(String currentClassName, String outboundClassName, FeatureType outboundFeatureType,  String outboundFeatureName) {
         this.currentClassName = currentClassName;
         this.outboundClassName = outboundClassName;
-        this.outboundDependencyScore = 1;
+        this.outboundDependencyScore = outboundFeatureType.getScore();
         this.outboundFeatureType = outboundFeatureType;
         this.outboundFeatureName = outboundFeatureName;
     }
@@ -25,9 +25,6 @@ public class DependencyOutput {
     }
     public Integer getOutboundDependencyScore() {
         return outboundDependencyScore;
-    }
-    public void setOutboundDependencyScore(Integer outboundDependencyScore) {
-        this.outboundDependencyScore = outboundDependencyScore;
     }
     public FeatureType getOutboundFeatureType() {
         return outboundFeatureType;
