@@ -1,6 +1,8 @@
 {
-  "skipDefaultClasses": false,
-  "discardSelfDependencies": true,
+  "skipDefaultClasses": true,
+  "discardSelfDependencies": false,
+  "discardInboundDependencies": false,
+  "discardOutboundDependencies": false,
   "maxNumberOfPackages": -1,
   "maxNumberOfDependencies": -1
 }

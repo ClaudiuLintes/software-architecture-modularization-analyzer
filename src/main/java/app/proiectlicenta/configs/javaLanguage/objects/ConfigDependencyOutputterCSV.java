@@ -3,6 +3,8 @@ package app.proiectlicenta.configs.javaLanguage.objects;
 public class ConfigDependencyOutputterCSV {
     private boolean skipDefaultClasses;
     private boolean discardSelfDependencies;
+    private boolean discardInboundDependencies;
+    private boolean discardOutboundDependencies;
     private int maxNumberOfPackages;
     private int maxNumberOfDependencies;
 
@@ -21,6 +23,10 @@ public class ConfigDependencyOutputterCSV {
     public boolean isDiscardSelfDependencies() {
         return discardSelfDependencies;
     }
+
+    public boolean isDiscardInboundDependencies() { return discardInboundDependencies; }
+
+    public boolean isDiscardOutboundDependencies() { return discardOutboundDependencies; }
 
     public int getMaxNumberOfPackages() {
         return maxNumberOfPackages;
