@@ -61,6 +61,22 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                 }
             }
         }
+        if(!classNode.getInboundDependencies().isEmpty()){
+            if(DEBUG_ENABLED) {
+                System.out.println("    Class Inbound Dependencies");
+            }
+            for (Node node : classNode.getInboundDependencies()) {
+                if(node instanceof ClassNode) {
+                    if(config.isSkipDefaultClasses()&&(node.getName().startsWith("java.") || node.getName().startsWith("javax."))) {
+                        continue;
+                    }
+                    if(DEBUG_ENABLED) {
+                        System.out.println("        <-" + node.getName());
+                    }
+                    dependencyOutputter.outputToCSV(new DependencyOutput(classNode.getName(),node.getName(), DependencyType.EXTENDS_RELATION,""));
+                }
+            }
+        }
     }
 
     private void processFeatureDependencies(ClassNode classNode){

@@ -75,11 +75,11 @@ public class DependencyOutputterCSV implements DependencyOutputter {
     private String getOutputString(DependencyOutput dependencyOutput){
         String result = "";
 
-        result += dependencyOutput.getCurrentClassName() + ",";
-        result += dependencyOutput.getOutboundClassName() + ",";
-        result += dependencyOutput.getOutboundDependencyScore().toString() + ",";
-        result += dependencyOutput.getOutboundFeatureType().name() + ",";
-        result += dependencyOutput.getOutboundFeatureName() + "\n";
+        result += dependencyOutput.getCurrentClassName().replace(",","") + ",";
+        result += dependencyOutput.getOutboundClassName().replace(",","") + ",";
+        result += dependencyOutput.getOutboundDependencyScore().toString().replace(",","") + ",";
+        result += dependencyOutput.getOutboundFeatureType().name().replace(",","") + ",";
+        result += dependencyOutput.getOutboundFeatureName().replace(",","") + "\n";
 
         return result;
     }
