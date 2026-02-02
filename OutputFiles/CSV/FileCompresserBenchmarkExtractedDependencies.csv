@@ -1,3 +1,4 @@
+
 CurrentClassName,OutboundClassName,OutboundDependencyScore,OutboundDependencyType,OutboundFeatureName
 FileCompresserBenchmark$MainTask,FileCompresserBenchmark,3,METHOD_CALL,FileCompresserBenchmark$MainTask.run(): void
 FileCompresserBenchmark$MainTask,FileCompresserBenchmark,3,METHOD_CALL,FileCompresserBenchmark$MainTask.run(): void

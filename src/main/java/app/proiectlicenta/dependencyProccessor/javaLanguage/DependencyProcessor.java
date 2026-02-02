@@ -6,7 +6,7 @@ import app.proiectlicenta.dependencyProccessor.javaLanguage.output.objects.Depen
 import com.jeantessier.dependency.*;
 
 public class DependencyProcessor extends AbstractDependencyProcessor {
-    private static final boolean DEBUG_ENABLED = true;
+    private static final boolean DEBUG_ENABLED = false;
 
     private boolean isConstructor(Node node){
         return node.getName().matches(".*\\.(\\w+)\\.\\1\\(.*\\)\n");
@@ -93,8 +93,8 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                         // skip self dependencies
                         if(DEBUG_ENABLED) {
                             System.out.println("        ->" + node.getName());
+                            System.out.println("    FeatureClass: "+((FeatureNode) node).getClassNode().getName());
                         }
-                        System.out.println("    FeatureClass: "+((FeatureNode) node).getClassNode().getName());
                         dependencyOutputter.outputToCSV(new DependencyOutput(classNode.getName(),((FeatureNode) node).getClassNode().getName(), getFeatureDependencyType(node),featureNode.getName()));
                     }
                 }

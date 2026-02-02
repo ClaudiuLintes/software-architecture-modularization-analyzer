@@ -18,9 +18,8 @@ public class Main {
         DependencyOutputter dependencyOutputter = new DependencyOutputterCSV();
 
         DependencyProcessor dependencyProcessor = new DependencyProcessor();
-        //dependencyProcessor.processDependencies("dependency-finder.jar",dependencyOutputter);
-        dependencyProcessor.processDependencies("FileCompresserBenchmark.jar",dependencyOutputter);
-        //dependencyProcessor.processDependencies("dependency-finder.jar",dependencyOutputter);
+        dependencyProcessor.processDependencies("dependency-finder.jar",dependencyOutputter);
+        //dependencyProcessor.processDependencies("FileCompresserBenchmark.jar",dependencyOutputter);
 
 
 

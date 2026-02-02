@@ -11,7 +11,7 @@ import java.nio.file.Files;
 
 public class DependencyOutputterCSV implements DependencyOutputter {
 
-    boolean DEBUG_ENABLED = true;
+    boolean DEBUG_ENABLED = false;
 
     BufferedWriter bufferedWriter;
 
