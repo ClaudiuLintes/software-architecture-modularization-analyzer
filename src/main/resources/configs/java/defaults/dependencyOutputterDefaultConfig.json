@@ -1,5 +1,6 @@
 {
   "skipDefaultClasses": true,
+  "outputAsSingleFile": true,
   "discardSelfDependencies": false,
   "discardInboundDependencies": false,
   "discardOutboundDependencies": false,

@@ -41,3 +41,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Python ###
+venv/
+__pycache__/
+.venv/

@@ -1,0 +1,24 @@
+{
+    "paths": {
+        "csv_base": "../../../OutputFiles/CSV",
+        "json_base": "../../../OutputFiles/JSON",
+        "XML_base": "../../../OutputFiles/XML",
+        "step0_fileSubnames": {
+            "InboundDependencies": "InboundDependencies",
+            "OutboundDependencies": "OutboundDependencies",
+            "SelfDependencies": "SelfDependencies"
+        },
+        "step_subfolders": {
+            "step0": "ExtractedData",
+            "step1": "ClassImportanceData",
+            "step2": "GraphedData",
+            "step3:": "LouvainClusteringData",
+            "step4": "LidenClusteringData"
+        },
+        "file_extensions": {
+            "csv": ".csv",
+            "json": ".json",
+            "xml": ".xml"
+        }
+    }
+}
