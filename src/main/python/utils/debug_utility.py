@@ -1,16 +1,28 @@
 DEBUG = True  # master switch
 
 DEBUG_FLAGS = {
-    "pipeline": True,
+    "ClusteringUtility": True,
+    "PipelineController": True,
     "DataLoader": True,
     "DataSaver": True,
     "PipelineStep": True,
-    "step0": True,
-    "step1": True,
-    "step2": True,
-    "step3": True,
-    "step4": True,
+    "DataValidation": True,
+    "DataCleaning": True,
+    "DependencyExtractor": True,
+    "ClassScoringStep": True,
+    "DependencyGrapher": True,
+    "GraphSplitter": True,
+    "LouvainClusterer": True,
+    "LeidenClusterer": True,
 }
+
+PLOT_FLAGS = {
+    "LouvainNetworkxClusters": True,
+    "LouvainSKNetworkClusters": True,
+    "LeidenIGraphClusters": True,
+    "LeidenSKNetworkClusters": True,
+}
+
 
 def debug_print(flag_name: str, *args, **kwargs):
     if not DEBUG:
@@ -18,4 +30,3 @@ def debug_print(flag_name: str, *args, **kwargs):
     if not DEBUG_FLAGS.get(flag_name, False):
         return
     print(*args, **kwargs)
-

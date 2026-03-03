@@ -24,7 +24,7 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         public CsvFileOutputter(String filePath,String dependencyType) throws IOException {
             this.filePath = filePath;
             this.dependencyType = dependencyType;
-            Path outputPath = Paths.get("OutputFiles", "CSV", filePath);
+            Path outputPath = Paths.get("OutputFiles", "CSV","ExtractedData", filePath);
             createOutputDirectory(outputPath.subpath(0, outputPath.getNameCount() - 1));
             bufferedWriter = Files.newBufferedWriter(outputPath, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
             if (DEBUG_ENABLED) {
@@ -92,13 +92,13 @@ public class DependencyOutputterCSV implements DependencyOutputter {
 
     private void initializeCsvFileOutputters(String sourceFilePath) throws IOException {
         if(!config.isDiscardSelfDependencies()) {
-            this.selfDependencyCSVOutputter = new CsvFileOutputter(createFileNameFromSourceName(sourceFilePath, "ExtractedSelfDependencies"), "Self");
+            this.selfDependencyCSVOutputter = new CsvFileOutputter(createFileNameFromSourceName(sourceFilePath, "SelfDependencies"), "Self");
         }
         if (!config.isDiscardInboundDependencies()) {
-            this.inboundDependencyCSVOutputter = new  CsvFileOutputter(createFileNameFromSourceName(sourceFilePath,"ExtractedInboundDependencies"),"Inbound");
+            this.inboundDependencyCSVOutputter = new  CsvFileOutputter(createFileNameFromSourceName(sourceFilePath,"InboundDependencies"),"Inbound");
         }
         if  (!config.isDiscardOutboundDependencies()) {
-            this.outboundDependencyCSVOutputter = new  CsvFileOutputter(createFileNameFromSourceName(sourceFilePath,"ExtractedOutboundDependencies"),"Outbound");
+            this.outboundDependencyCSVOutputter = new  CsvFileOutputter(createFileNameFromSourceName(sourceFilePath,"OutboundDependencies"),"Outbound");
         }
     }
 

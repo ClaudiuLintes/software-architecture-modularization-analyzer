@@ -1,17 +1,43 @@
 {
     "paths": {
-        "csv_base": "../../../../../OutputFiles/CSV",
-        "json_base": "../../../../../OutputFiles/JSON",
-        "XML_base": "../../../../../OutputFiles/XML",
-        "step0_fileSubnames": {
-            "InboundDependencies": "InboundDependencies",
-            "OutboundDependencies": "OutboundDependencies",
-            "SelfDependencies": "SelfDependencies"
+        "csv_base": "../../../OutputFiles/CSV",
+        "json_base": "../../../OutputFiles/JSON",
+        "XML_base": "../../../OutputFiles/XML",
+        "step_file_subnames": {
+            "DependencyExtractor": {
+                "Inbound": "InboundDependencies",
+                "Outbound": "OutboundDependencies",
+                "Self": "SelfDependencies"
+            },
+            "DependencyExtractorInboundOnly": {
+                "Inbound": "InboundDependencies"
+            },
+            "ClassScoringStep": {
+                "ClassScoringData": ""
+            },
+            "DependencyGrapher": {
+                "GraphedData": ""
+            },
+            "GraphTrimmer": {
+                "TrimmedGraphedData": ""
+            },
+            "LouvainClusterer": {
+                "LouvainClusteredData": "LouvainClusteredData",
+                "ModularityScore": "ModularityScore"
+            },
+            "LeidenClusterer": {
+                "LeidenClusteredData": "LeidenClusteredData",
+                "ModularityScore": "ModularityScore"
+            }
         },
         "step_subfolders": {
-            "step0": "ExtractedData",
-            "step1": "PreparedData",
-            "step2": "ClusteredData"
+            "DependencyExtractor": "ExtractedData",
+            "DependencyExtractorInboundOnly": "ExtractedData",
+            "ClassScoringStep": "ClassScoringData",
+            "DependencyGrapher": "GraphedData",
+            "GraphTrimmer": "TrimmedGraphedData",
+            "LouvainClusterer": "LouvainClusteringData",
+            "LeidenClusterer": "LeidenClusteringData"
         },
         "file_extensions": {
             "csv": ".csv",

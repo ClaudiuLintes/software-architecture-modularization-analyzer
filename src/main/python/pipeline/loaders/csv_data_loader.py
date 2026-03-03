@@ -1,28 +1,54 @@
+import pandas as pd
 from pathlib import Path
 from pipeline.base.data_loader import DataLoader
 from utils.config_loader import Config
 from utils.debug_utility import debug_print
-import pandas as pd
+from utils.step_utility import getSimpleIDList
+
 
 class CSVDataLoader(DataLoader):
-    def __init__(self, step: str, filename: str, folder: str | None = None):
+    def __init__(
+        self, stepIDs: str | list[str], filename: str, folder: str | None = None
+    ):
         config = Config()
-        
-        if folder is not None:
-            self.folder = folder
-        else:
-            self.folder = config.csv_base() + "/" + config.step_subfolder(step)
-        self.extension = config.csv_extension()
+        self.filepaths = {}
         self.filename = filename
-        
-        self.filepath = Path(self.folder +"/" f"{self.filename}" + self.extension)
+        stepIDs = getSimpleIDList(stepIDs)
+        if isinstance(stepIDs, str):
+            stepIDs = [stepIDs]
+        print(
+            f"Initializing CSVDataLoader with stepIDs: {stepIDs} and filename: {filename}"
+        )
+        for stepID in stepIDs:
+            if folder is not None:
+                self.folder = folder
+            else:
+                self.folder = (
+                    config.get_csv_base() + "/" + config.get_step_subfolder(stepID)
+                )
+            self.extension = config.get_csv_extension()
+            if config.get_file_subnames(stepID) is not None:
+                filesubnames = config.get_file_subnames(stepID)
+                for file_key, filesubname in filesubnames.items():
+                    filepath = Path(
+                        self.folder
+                        + "/"
+                        + f"{self.filename}"
+                        + f"{filesubname}"
+                        + self.extension
+                    )
+                    self.filepaths[file_key] = filepath
+            else:
+                filepath = Path(self.folder + "/" + f"{self.filename}" + self.extension)
+                self.filepaths[config.get_step_subfolder(stepID)] = filepath
 
-    def load(self, filename: str | None = None) -> pd.DataFrame:
-        if filename is not None:
-            self.filename = filename
-            self.filepath = Path(self.folder +"/"+ f"{self.filename}" + self.extension)
-        if not self.filepath.exists():
-            raise FileNotFoundError(f"CSV file not found: {self.filepath}")
-
-        debug_print(DataLoader.debugFlag,f"Loading CSV file from: {self.filepath}")
-        return pd.read_csv(self.filepath)
+    def load(self) -> pd.DataFrame:
+        dataFrames = {}
+        for key, filepath in self.filepaths.items():
+            debug_print(
+                DataLoader.debugFlag,
+                f"Loading CSV file from: {filepath} into DataFrame with key: {key}",
+            )
+            df = pd.read_csv(filepath)
+            dataFrames[key] = df
+        return dataFrames

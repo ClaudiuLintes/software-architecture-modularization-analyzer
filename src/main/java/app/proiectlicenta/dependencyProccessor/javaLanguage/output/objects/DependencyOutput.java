@@ -5,7 +5,7 @@ import app.proiectlicenta.dependencyProccessor.javaLanguage.output.enums.Depende
 public class DependencyOutput {
     private final String currentClassName;
     private final String outboundClassName;
-    private final Integer outboundDependencyScore;
+    private final Double outboundDependencyScore;
     private final DependencyType outboundDependencyType;
     private final String outboundFeatureName;
 
@@ -23,7 +23,7 @@ public class DependencyOutput {
     public String getOutboundClassName() {
         return outboundClassName;
     }
-    public Integer getOutboundDependencyScore() {
+    public Double getOutboundDependencyScore() {
         return outboundDependencyScore;
     }
     public DependencyType getOutboundFeatureType() {
