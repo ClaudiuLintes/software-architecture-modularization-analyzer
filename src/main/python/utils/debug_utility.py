@@ -2,6 +2,7 @@ DEBUG = True  # master switch
 
 DEBUG_FLAGS = {
     "ClusteringUtility": True,
+    "StepUtility": True,
     "PipelineController": True,
     "DataLoader": True,
     "DataSaver": True,

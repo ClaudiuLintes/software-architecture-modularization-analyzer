@@ -1,4 +1,10 @@
 import re
+import pandas as pd
+from utils.config_loader import Config
+from utils.debug_utility import debug_print
+
+config = Config()
+debugFlag = "StepUtility"
 
 
 def getSimpleID(stepID: str) -> str:
@@ -33,3 +39,11 @@ def getClassNameBonus(className):
 
 def cleanClassName(className: str):
     return re.split(r"[\$\[]", className)[0]
+
+
+def getFileSubnameDictionary(stepInputsIDs) -> {str, list[str]}:
+    fileSubnameKeys = {}
+    for ids in stepInputsIDs:
+        fileSubnameKeys[ids] = list(config.get_file_subnames(ids).keys())
+    debug_print(debugFlag, f"Dataframe Keys found: {fileSubnameKeys}")
+    return fileSubnameKeys

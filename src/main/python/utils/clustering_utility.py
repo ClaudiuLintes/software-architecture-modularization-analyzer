@@ -5,8 +5,10 @@ import igraph as ig
 import numpy as np
 import matplotlib.pyplot as plt
 import community as community_louvain
+from utils.config_loader import Config
 from utils.debug_utility import debug_print
 
+config = Config()
 debugFlag = "ClusteringUtility"
 
 
@@ -15,16 +17,60 @@ class ClusterObject:
         self,
         graph: nx.Graph,
         partition: dict,
+        dataframeStepID: str,
         modularity: float,
         oldModularity: float | None = None,
+        algModularity: float | None = None,
     ):
         self.graph = graph
         self.partition = partition
         self.modularity = modularity
         self.oldModularity = oldModularity
-        self.modularityScoreDF = pd.DataFrame({"ModularityScore": [modularity]})
+        self.algModularity = algModularity
+        self.modularityScoreDF = pd.DataFrame(
+            {"StepID": [dataframeStepID], "ModularityScore": [modularity]}
+        )
         if oldModularity is not None:
             self.modularityScoreDF["OldModularityScore"] = oldModularity
+        if algModularity is not None:
+            self.modularityScoreDF["AlgorithmModularityScore"] = algModularity
+
+    def updatemodularityScoreDF(self):
+        self.modularityScoreDF = pd.DataFrame({"ModularityScore": [self.modularity]})
+        if self.oldModularity is not None:
+            self.modularityScoreDF["OldModularityScore"] = self.oldModularity
+        if self.algModularity is not None:
+            self.modularityScoreDF["AlgorithmModularityScore"] = self.algModularity
+
+
+def loadGraphData(data_loader, stepGraphInputIds, data, loadFromPreviousStep=False):
+    if data is not None and loadFromPreviousStep:
+        dependencies = data
+    else:
+        dependencies = data_loader.load()
+
+    if dependencies is None:
+        raise ValueError("Data loading failed, no data to process.")
+
+    fileSubnameKeys = list(config.get_file_subnames(stepGraphInputIds).keys())
+
+    approvedGraphDF = None
+    rejectedGraphDF = None
+
+    approvedGraphDF = dependencies[fileSubnameKeys[0]]
+    debugLoadText = (
+        f"Loaded graph data for clustering ApprovedGraph : {approvedGraphDF.head(1)}",
+    )
+    if len(fileSubnameKeys) > 1:
+        rejectedGraphDF = dependencies[fileSubnameKeys[1]]
+        debugLoadText = f"Loaded graph data for clustering ApprovedGraph : {approvedGraphDF.head(1)} and RejectedGraph : {rejectedGraphDF.head(1)}"
+
+    debug_print(
+        debugFlag,
+        debugLoadText,
+    )
+
+    return approvedGraphDF, rejectedGraphDF
 
 
 def dataFrameToSKNetworkMatrix(
@@ -49,7 +95,7 @@ def labelsToDataFrame(
     return pd.DataFrame({nodeColumnName: nodes, columnName: labels})
 
 
-def _convertToNetworkx(graph):
+def _convertToNetworkx(graph, nodeNames=None):
     if isinstance(graph, nx.Graph):
         return graph
 
@@ -62,8 +108,13 @@ def _convertToNetworkx(graph):
             newGraph = nx.relabel_nodes(newGraph, mapping)
         return newGraph
 
-    if (graph, csr_matrix):
+    if isinstance(graph, csr_matrix):
         newGraph = nx.from_scipy_sparse_array(graph)
+
+        if nodeNames is not None:
+            mapping = {i: name for i, name in enumerate(nodeNames)}
+            newGraph = nx.relabel_nodes(newGraph, mapping)
+
         return newGraph
 
     raise TypeError(f"Couldn't convert graph, unsupported graph type: {type(graph)}")
@@ -80,8 +131,10 @@ def _normalizePartition(graph, partition):
     )
 
 
-def getNetworkxClusterObject(graphObject, partitionObject, modularity=None):
-    graph = _convertToNetworkx(graph=graphObject)
+def getNetworkxClusterObject(
+    graphObject, partitionObject, modularity=None, nodeNames=None
+):
+    graph = _convertToNetworkx(graph=graphObject, nodeNames=nodeNames)
     partition = _normalizePartition(graph=graph, partition=partitionObject)
     pythonDefaultModularity = community_louvain.modularity(
         partition, graph, weight="weight"
@@ -94,10 +147,116 @@ def getNetworkxClusterObject(graphObject, partitionObject, modularity=None):
         graph=graph,
         partition=partition,
         modularity=pythonDefaultModularity,
-        oldModularity=modularity,
+        algModularity=modularity,
     )
     debug_print(f"Created ClusterObject with modularity: f{clusterObject.modularity}")
+
+    clusterObject.updatemodularityScoreDF()
+
     return clusterObject
+
+
+def _getRejectedDataframe(clusteredDF, rejectedGraphDF, levels=3):
+    knownClusters = clusteredDF[["ClassName", "ClusterID"]].drop_duplicates()
+
+    processedDataframeParts = []
+
+    currentRejectedDF = rejectedGraphDF.drop(
+        columns=["totalScore", "uniqueMethodsScore"]
+    )
+
+    for i in range(levels):
+        # Stop if we don't have any rejected classes left or we reach the level limit
+        if currentRejectedDF.empty:
+            break
+
+        mergedDF = currentRejectedDF.merge(
+            knownClusters.rename(columns={"ClassName": "InboundClassName"}),
+            on="InboundClassName",
+            how="left",
+        )
+
+        foundCondition = mergedDF["ClusterID"].notna()
+        currentFound = mergedDF[foundCondition].copy()
+        currentRejectedDF = mergedDF[~foundCondition].drop(columns=["ClusterID"])
+
+        # Stop if we don't find anything
+        if currentFound.empty:
+            break
+
+        debug_print(
+            debugFlag,
+            f"At level {i} | Found {len(currentFound)} classes | Rejected {len(currentRejectedDF)} classes",
+        )
+
+        # Get Clusterscore for each cluster for each class
+        currentFound["clusterScore"] = currentFound.groupby(
+            ["CurrentClassName", "ClusterID"]
+        )["finalScore"].transform("sum")
+
+        # Keep only the clusters with biggest score
+        maxClusterScores = currentFound.groupby("CurrentClassName")[
+            "clusterScore"
+        ].transform("max")
+        topClustersDF = currentFound[currentFound["clusterScore"] == maxClusterScores]
+
+        # Keep only the row/rows with strongest dependency (neighbours)
+        maxScores = topClustersDF.groupby(["CurrentClassName", "ClusterID"])[
+            "finalScore"
+        ].transform("max")
+        processedCurrentDF = topClustersDF[
+            topClustersDF["finalScore"] == maxScores
+        ].reset_index(drop=True)
+
+        # Save the result from this level
+        processedDataframeParts.append(processedCurrentDF)
+
+        newClusters = (
+            processedCurrentDF[["CurrentClassName", "ClusterID"]]
+            .rename(columns={"CurrentClassName": "ClassName"})
+            .drop_duplicates()
+        )
+
+        knownClusters = pd.concat([knownClusters, newClusters]).drop_duplicates(
+            subset=["ClassName"]
+        )
+    if not processedDataframeParts:
+        return None
+    return pd.concat(processedDataframeParts).reset_index(drop=True), knownClusters
+
+
+def addRejectedDataframeToCluster(
+    clusterObject: ClusterObject, clusteredDF, rejectedGraphDF=None
+):
+    if rejectedGraphDF is None:
+        return clusterObject, clusteredDF
+
+    processedRejectedDF, newClusteredDF = _getRejectedDataframe(
+        clusteredDF=clusteredDF, rejectedGraphDF=rejectedGraphDF
+    )
+
+    for _, row in processedRejectedDF.iterrows():
+        source = row["CurrentClassName"]
+        destination = row["InboundClassName"]
+        weight = row["finalScore"]
+        clusterID = row["ClusterID"]
+
+        clusterObject.graph.add_edge(source, destination, weight=weight)
+
+        clusterObject.partition[source] = clusterID
+
+    graph = clusterObject.graph
+    partition = clusterObject.partition
+
+    clusterObject.oldModularity = clusterObject.modularity
+
+    clusterObject.modularity = community_louvain.modularity(
+        partition, graph, weight="weight"
+    )
+
+    clusterObject.updatemodularityScoreDF()
+
+    return clusterObject, newClusteredDF
 
 
 def plotClusterGraph(clusterObject: ClusterObject, title="Cluster Visualization"):
@@ -106,6 +265,7 @@ def plotClusterGraph(clusterObject: ClusterObject, title="Cluster Visualization"
     partition = clusterObject.partition
     modularity = clusterObject.modularity
     oldModularity = clusterObject.oldModularity
+    algModularity = clusterObject.algModularity
 
     pos = nx.spring_layout(graph, seed=42)
     cluster_ids = [partition[node] for node in graph.nodes()]
@@ -130,9 +290,10 @@ def plotClusterGraph(clusterObject: ClusterObject, title="Cluster Visualization"
     modularityText = f"Modularity: {modularity:.4f}"
 
     if oldModularity is not None and oldModularity != modularity:
-        modularityText = (
-            f"Modularity: {modularity:.4f}\nOldModularity: {oldModularity:.4f}"
-        )
+        modularityText = modularityText + f"\nOldModularity: {oldModularity:.4f}"
+
+    if algModularity is not None and algModularity != modularity:
+        modularityText = modularityText + f"\nAlgorithmModularity: {algModularity:.4f}"
 
     plt.title(title, fontsize=16)
     plt.text(

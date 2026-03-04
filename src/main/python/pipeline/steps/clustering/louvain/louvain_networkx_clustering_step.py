@@ -6,6 +6,8 @@ from utils.step_utility import getSimpleID, getSimpleIDList
 from utils.clustering_utility import (
     plotClusterGraph,
     getNetworkxClusterObject,
+    loadGraphData,
+    addRejectedDataframeToCluster,
 )
 import pandas as pd
 import networkx as nx
@@ -34,9 +36,9 @@ class LouvainNetworkxClusteringStep(PipelineStep):
         self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
         self.seed = seed
 
-    def clusterDataWithLouvain(self, graphDataDF):
+    def clusterDataWithLouvain(self, approvedGraphDF, rejectedGraphDF):
         graph = nx.Graph()
-        for _, row in graphDataDF.iterrows():
+        for _, row in approvedGraphDF.iterrows():
             source = row["CurrentClassName"]
             destination = row["InboundClassName"]
             weight = row["finalScore"]
@@ -65,42 +67,32 @@ class LouvainNetworkxClusteringStep(PipelineStep):
             modularity=modularityScore,
         )
 
-        modularityScoreDF = clusterObject.modularityScoreDF
+        mergedClusterObject, newClusteredDF = addRejectedDataframeToCluster(
+            clusterObject=clusterObject,
+            clusteredDF=clusteredDF,
+            rejectedGraphDF=rejectedGraphDF,
+        )
+
+        modularityScoreDF = mergedClusterObject.modularityScoreDF
 
         if PLOT_FLAGS.get("LouvainNetworkxClusters", False):
             plotClusterGraph(
-                clusterObject=clusterObject,
+                clusterObject=mergedClusterObject,
                 title="NX-Louvain Cluster Visualization",
             )
 
-        return clusteredDF, modularityScoreDF
+        return newClusteredDF, modularityScoreDF
 
     def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        config = Config()
-        expectedDataTypes = ["GraphedData", "TrimmedGraphedData"]
-        if data is not None and loadFromPreviousStep:
-            if not expectedDataTypes.issubset(data.keys()):
-                raise ValueError(
-                    f"Data dictionary is missing expected data types. Expected: {expectedDataTypes}, Found: {list(data.keys())}"
-                )
-            dependencies = data
-        else:
-            dependencies = self.data_loader.load()
-
-        if dependencies is None:
-            raise ValueError("Data loading failed, no data to process.")
-
-        fileSubnameKeys = list(config.get_file_subnames(self.stepInputsIDs[0]).keys())
-
-        dependenciesDF = dependencies[fileSubnameKeys[0]]
-
-        debug_print(
-            self.debugFlag,
-            f"Loaded graph data for clustering with shape: {dependenciesDF.shape}",
+        approvedGraphDF, rejectedGraphDF = loadGraphData(
+            data_loader=self.data_loader,
+            stepGraphInputIds=self.stepInputsIDs[0],
+            data=data,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         processedDependenciesDF, modularityScoreDF = self.clusterDataWithLouvain(
-            dependenciesDF
+            approvedGraphDF=approvedGraphDF, rejectedGraphDF=rejectedGraphDF
         )
 
         result = {}

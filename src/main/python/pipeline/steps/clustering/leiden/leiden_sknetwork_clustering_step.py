@@ -8,6 +8,8 @@ from utils.clustering_utility import (
     labelsToDataFrame,
     plotClusterGraph,
     getNetworkxClusterObject,
+    loadGraphData,
+    addRejectedDataframeToCluster,
 )
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -42,9 +44,9 @@ class LeidenSKNetworkClusteringStep(PipelineStep):
         self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
         self.seed = seed
 
-    def clusterDataWithLeiden(self, graphDataDF):
+    def clusterDataWithLeiden(self, approvedGraphDF, rejectedGraphDF):
         adjacencyMatrix, nodes, node_index = dataFrameToSKNetworkMatrix(
-            graphDataDF,
+            approvedGraphDF,
             "CurrentClassName",
             "InboundClassName",
             weightColumn="finalScore",
@@ -63,44 +65,36 @@ class LeidenSKNetworkClusteringStep(PipelineStep):
             graphObject=adjacencyMatrix,
             partitionObject=labels,
             modularity=modularityScore,
+            nodeNames=nodes,
         )
 
-        modularityScoreDF = clusterObject.modularityScoreDF
+        mergedClusterObject, newClusteredDF = addRejectedDataframeToCluster(
+            clusterObject=clusterObject,
+            clusteredDF=clusteredDF,
+            rejectedGraphDF=rejectedGraphDF,
+        )
+
+        modularityScoreDF = mergedClusterObject.modularityScoreDF
 
         if PLOT_FLAGS.get("LeidenSKNetworkClusters", False):
             plotClusterGraph(
-                clusterObject=clusterObject,
+                clusterObject=mergedClusterObject,
                 title="SKN-Leiden Cluster Visualization",
             )
 
-        return clusteredDF, modularityScoreDF
+        return newClusteredDF, modularityScoreDF
 
     def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        config = Config()
-        expectedDataTypes = ["GraphedData", "TrimmedGraphedData"]
-        if data is not None and loadFromPreviousStep:
-            if not expectedDataTypes.issubset(data.keys()):
-                raise ValueError(
-                    f"Data dictionary is missing expected data types. Expected: {expectedDataTypes}, Found: {list(data.keys())}"
-                )
-            dependencies = data
-        else:
-            dependencies = self.data_loader.load()
 
-        if dependencies is None:
-            raise ValueError("Data loading failed, no data to process.")
-
-        fileSubnameKeys = list(config.get_file_subnames(self.stepInputsIDs[0]).keys())
-
-        dependenciesDF = dependencies[fileSubnameKeys[0]]
-
-        debug_print(
-            self.debugFlag,
-            f"Loaded graph data for clustering with shape: {dependenciesDF.shape}",
+        approvedGraphDF, rejectedGraphDF = loadGraphData(
+            data_loader=self.data_loader,
+            stepGraphInputIds=self.stepInputsIDs[0],
+            data=data,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         processedDependenciesDF, modularityScoreDF = self.clusterDataWithLeiden(
-            dependenciesDF
+            approvedGraphDF=approvedGraphDF, rejectedGraphDF=rejectedGraphDF
         )
 
         result = {}
