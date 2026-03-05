@@ -26,8 +26,8 @@ class DataCleaningStep(PipelineStep):
             stepIDs=stepInputsIDs, filename=self.fileName
         )
         self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(self, stepID)
-        self.stepInputsIDs = getSimpleIDList(self, stepInputsIDs)
+        self.stepID = getSimpleID(stepID)
+        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
 
     def cleanData(self, dependencies: dict[str, pd.DataFrame]):
         cleaned = {}

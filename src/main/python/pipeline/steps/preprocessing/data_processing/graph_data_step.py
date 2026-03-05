@@ -20,8 +20,8 @@ class DataGraphingStep(PipelineStep):
             stepIDs=stepInputsIDs, filename=self.fileName
         )
         self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(self, stepID)
-        self.stepInputsIDs = getSimpleIDList(self, stepInputsIDs)
+        self.stepID = getSimpleID(stepID)
+        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
         self.uniqueMethodsScoreMultiplier = uniqueMethodsScoreMultiplier
 
     def groupAndGraphData(self, dependencies):

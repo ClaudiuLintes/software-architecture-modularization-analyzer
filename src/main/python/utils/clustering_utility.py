@@ -17,8 +17,8 @@ class ClusterObject:
         self,
         graph: nx.Graph,
         partition: dict,
-        dataframeStepID: str,
         modularity: float,
+        dataframeStepID: str = "DefaultStepID",
         oldModularity: float | None = None,
         algModularity: float | None = None,
     ):
