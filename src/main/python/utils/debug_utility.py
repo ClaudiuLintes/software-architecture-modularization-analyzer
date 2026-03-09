@@ -1,4 +1,4 @@
-DEBUG = True  # master switch
+DEBUG = False  # master switch
 
 DEBUG_FLAGS = {
     "ClusteringUtility": True,
@@ -13,15 +13,17 @@ DEBUG_FLAGS = {
     "ClassScoringStep": True,
     "DependencyGrapher": True,
     "GraphSplitter": True,
-    "LouvainClusterer": True,
-    "LeidenClusterer": True,
+    "NetworkXLouvainClusterer": True,
+    "SKNetworkLouvainClusterer": True,
+    "IGraphLeidenClusterer": True,
+    "SKNetworkLeidenClusterer": True,
 }
 
 PLOT_FLAGS = {
-    "LouvainNetworkxClusters": True,
-    "LouvainSKNetworkClusters": True,
-    "LeidenIGraphClusters": True,
-    "LeidenSKNetworkClusters": True,
+    "LouvainNetworkxClusters": False,
+    "LouvainSKNetworkClusters": False,
+    "LeidenIGraphClusters": False,
+    "LeidenSKNetworkClusters": False,
 }
 
 

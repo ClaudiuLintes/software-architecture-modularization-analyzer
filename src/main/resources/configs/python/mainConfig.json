@@ -30,12 +30,20 @@
                 "ApprovedGraphedData": "ApprovedGraphedData",
                 "ManualGraphedData": "RejectedGraphedData"
             },
-            "LouvainClusterer": {
-                "LouvainClusteredData": "LouvainClusteredData",
+            "NetworkXLouvainClusterer": {
+                "ClusteredData": "NetworkxLouvain",
                 "ModularityScore": "ModularityScore"
             },
-            "LeidenClusterer": {
-                "LeidenClusteredData": "LeidenClusteredData",
+            "SKNetworkLouvainClusterer": {
+                "ClusteredData": "SKNetworkLouvain",
+                "ModularityScore": "ModularityScore"
+            },
+            "IGraphLeidenClusterer": {
+                "ClusteredData": "IGraphLeiden",
+                "ModularityScore": "ModularityScore"
+            },
+            "SKNetworkLeidenClusterer": {
+                "ClusteredData": "SKNetworkLeiden",
                 "ModularityScore": "ModularityScore"
             }
         },
@@ -47,8 +55,10 @@
             "ClassScoringStep": "ClassScoringData",
             "DependencyGrapher": "GraphedData",
             "GraphSplitter": "GraphSplitedData",
-            "LouvainClusterer": "LouvainClusteringData",
-            "LeidenClusterer": "LeidenClusteringData"
+            "NetworkXLouvainClusterer": "ClusteredData",
+            "SKNetworkLouvainClusterer": "ClusteredData",
+            "IGraphLeidenClusterer": "ClusteredData",
+            "SKNetworkLeidenClusterer": "ClusteredData"
         },
         "file_extensions": {
             "csv": ".csv",

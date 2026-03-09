@@ -16,8 +16,9 @@ class CSVDataLoader(DataLoader):
         stepIDs = getSimpleIDList(stepIDs)
         if isinstance(stepIDs, str):
             stepIDs = [stepIDs]
-        print(
-            f"Initializing CSVDataLoader with stepIDs: {stepIDs} and filename: {filename}"
+        debug_print(
+            DataLoader.debugFlag,
+            f"Initializing CSVDataLoader with stepIDs: {stepIDs} and filename: {filename}",
         )
         for stepID in stepIDs:
             if folder is not None:

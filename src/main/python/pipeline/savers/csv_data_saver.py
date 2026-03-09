@@ -26,16 +26,26 @@ class CSVDataSaver(DataSaver):
 
         self.folder.mkdir(parents=True, exist_ok=True)
 
-    def save(self, data: pd.DataFrame | dict[str, pd.DataFrame]):
+    def save(self, data: pd.DataFrame | dict[str, pd.DataFrame], append=False):
         config = Config()
+
+        def writeDataframe(dataframe: pd.DataFrame, path: Path):
+
+            if append and path.exists and not path.stat().st_size == 0:
+                dataframe.to_csv(path, mode="a", header=False, index=False)
+            else:
+                dataframe.to_csv(path, mode="w", header=True, index=False)
+
         if isinstance(data, pd.DataFrame):
             debug_print(
-                DataSaver.debugFlag, f"Saving DataFrame to CSV file at: {self.filepath}"
+                DataSaver.debugFlag,
+                f"Saving DataFrame to CSV file at: {self.filepath}",
             )
-            data.to_csv(self.filepath, index=False)
+            writeDataframe(data, self.filepath)
         else:
             for key, df in data.items():
-                if key not in config.get_file_subnames(self.stepID).values():
+                fileSubnames = config.get_file_subnames(self.stepID)
+                if key not in config.get_file_subnames(self.stepID).keys():
                     raise ValueError(
                         f"Invalid key '{key}' for saving CSV. Expected one of: {list(config.get_file_subnames(self.stepID).keys())}"
                     )
@@ -43,10 +53,14 @@ class CSVDataSaver(DataSaver):
                     config.get_csv_base() + "/" + config.get_step_subfolder(self.stepID)
                 )
                 filepath = Path(
-                    folder + "/" + f"{self.filename}" + f"{key}" + f"{self.extension}"
+                    folder
+                    + "/"
+                    + f"{self.filename}"
+                    + f"{fileSubnames.get(key)}"
+                    + f"{self.extension}"
                 )
 
                 debug_print(
                     DataSaver.debugFlag, f"Saving DataFrame to CSV file at: {filepath}"
                 )
-                df.to_csv(filepath, index=False)
+                writeDataframe(df, filepath)

@@ -19,26 +19,37 @@ class ClusterObject:
         partition: dict,
         modularity: float,
         dataframeStepID: str = "DefaultStepID",
+        clusterSeed: int = 0,
+        clusterType: str = "FULL",
         oldModularity: float | None = None,
         algModularity: float | None = None,
     ):
         self.graph = graph
         self.partition = partition
+        self.clusterType = clusterType
         self.modularity = modularity
         self.oldModularity = oldModularity
         self.algModularity = algModularity
         self.modularityScoreDF = pd.DataFrame(
-            {"StepID": [dataframeStepID], "ModularityScore": [modularity]}
+            {
+                "StepID": [dataframeStepID],
+                "ClusterType": [clusterType],
+                "ClusterSeed": [clusterSeed],
+                "ModularityScore": [modularity],
+                "AlgorithmModularityScore": None,
+                "WithoutManualModularityScore": None,
+            }
         )
         if oldModularity is not None:
-            self.modularityScoreDF["OldModularityScore"] = oldModularity
+            self.modularityScoreDF["WithoutManualModularityScore"] = oldModularity
         if algModularity is not None:
             self.modularityScoreDF["AlgorithmModularityScore"] = algModularity
 
     def updatemodularityScoreDF(self):
-        self.modularityScoreDF = pd.DataFrame({"ModularityScore": [self.modularity]})
+        self.modularityScoreDF["ClusterType"] = self.clusterType
+        self.modularityScoreDF["ModularityScore"] = self.modularity
         if self.oldModularity is not None:
-            self.modularityScoreDF["OldModularityScore"] = self.oldModularity
+            self.modularityScoreDF["WithoutManualModularityScore"] = self.oldModularity
         if self.algModularity is not None:
             self.modularityScoreDF["AlgorithmModularityScore"] = self.algModularity
 
@@ -132,7 +143,12 @@ def _normalizePartition(graph, partition):
 
 
 def getNetworkxClusterObject(
-    graphObject, partitionObject, modularity=None, nodeNames=None
+    graphObject,
+    partitionObject,
+    clusterSeed=1,
+    stepID="DefaultStepID",
+    modularity=None,
+    nodeNames=None,
 ):
     graph = _convertToNetworkx(graph=graphObject, nodeNames=nodeNames)
     partition = _normalizePartition(graph=graph, partition=partitionObject)
@@ -147,6 +163,8 @@ def getNetworkxClusterObject(
         graph=graph,
         partition=partition,
         modularity=pythonDefaultModularity,
+        dataframeStepID=stepID,
+        clusterSeed=clusterSeed,
         algModularity=modularity,
     )
     debug_print(f"Created ClusterObject with modularity: f{clusterObject.modularity}")
@@ -253,6 +271,8 @@ def addRejectedDataframeToCluster(
     clusterObject.modularity = community_louvain.modularity(
         partition, graph, weight="weight"
     )
+
+    clusterObject.clusterType = "SPLIT"
 
     clusterObject.updatemodularityScoreDF()
 

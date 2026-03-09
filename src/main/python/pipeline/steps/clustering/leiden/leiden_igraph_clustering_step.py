@@ -17,16 +17,16 @@ import numpy as np
 
 
 class LeidenIGraphClusteringStep(PipelineStep):
-    debugFlag = "LeidenClusterer"
+    debugFlag = "IGraphLeidenClusterer"
 
     def __init__(
         self,
         dataLoaderCLass,
         dataSaverClass,
         originalFileName,
-        stepID: str = "LeidenClusterer-0",
+        stepID: str = "IGraphLeidenClusterer-0",
         stepInputsIDs: list[str] = ["DependencyGrapher-0"],
-        seed=None,
+        seed=1,
     ):
         self.fileName = originalFileName
         self.data_loader = dataLoaderCLass(
@@ -34,6 +34,7 @@ class LeidenIGraphClusteringStep(PipelineStep):
         )
         self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
         self.stepID = getSimpleID(stepID)
+        self.fullStepID = stepID
         self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
         self.seed = seed
 
@@ -71,6 +72,8 @@ class LeidenIGraphClusteringStep(PipelineStep):
         clusterObject = getNetworkxClusterObject(
             graphObject=graph,
             partitionObject=partition.membership,
+            clusterSeed=self.seed,
+            stepID=self.fullStepID,
             modularity=modularityScore,
             nodeNames=nodes,
         )
@@ -104,20 +107,22 @@ class LeidenIGraphClusteringStep(PipelineStep):
         )
 
         result = {}
+        resultAppend = {}
 
-        result["LeidenClusteredData"] = processedDependenciesDF
-        result["ModularityScore"] = modularityScoreDF
+        result["ClusteredData"] = processedDependenciesDF
+        resultAppend["ModularityScore"] = modularityScoreDF
 
         if saveResults:
             debug_print(
                 self.debugFlag,
                 f"Saving clustered data with shape: {processedDependenciesDF.shape} and modularity score: {modularityScoreDF['ModularityScore'].iloc[0]:.4f}",
             )
-            self.data_saver.save(result)
+            self.data_saver.save(data=result)
+            self.data_saver.save(data=resultAppend, append=True)
 
         debug_print(
             self.debugFlag,
             f"Processed clustered data with shape: {processedDependenciesDF.shape}",
         )
 
-        return result
+        return result | resultAppend
