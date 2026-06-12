@@ -6,6 +6,7 @@ from utils.config_loader import Config
 from utils.debug_utility import debug_print
 from utils.step_utility import getSimpleIDList
 from utils.paths import DATABASE_PATH
+from pipeline.argumentParser_builder import ArgumentBuilder
 
 
 class SQLDataLoader(DataLoader):
@@ -13,12 +14,14 @@ class SQLDataLoader(DataLoader):
         self,
         stepIDs: str | list[str],
         filename: str,
+        filetype: str,
         runID: int,
         folder: str | None = None,
     ):
 
         self.config = Config()
         self.filename = filename
+        self.filetype = filetype
         self.runID = runID
         self.originRunID = None
         self.statements = {}
@@ -52,12 +55,20 @@ class SQLDataLoader(DataLoader):
 
     def getLatestRunIDForFile(self):
         table_name = self.config.get_table_name_from_table_alias("pipeline_runs")
-        statement = f"SELECT * FROM {table_name} WHERE input_file = ? ORDER BY date_ran DESC LIMIT 1"
+        statement = f"SELECT * FROM {table_name} WHERE input_file = ? and has_extracted_data = ? ORDER BY date_ran DESC LIMIT 1"
         connection = sqlite3.connect(DATABASE_PATH, timeout=60)
-        dataframe = pd.read_sql_query(statement, connection, params=(self.filename,))
 
-        self.originRunID = dataframe["run_id"]
+        argumentBuilder = ArgumentBuilder()
+        database_input_file = argumentBuilder.get_file_with_version(
+            self.filename, self.filetype
+        )
+        dataframe = pd.read_sql_query(
+            statement, connection, params=(database_input_file, True)
+        )
+
+        self.originRunID = dataframe["run_id"].item()
         connection.close()
+        return self.originRunID
 
     def load(self) -> pd.DataFrame | dict[str, pd.DataFrame]:
         connection = sqlite3.connect(DATABASE_PATH, timeout=60)

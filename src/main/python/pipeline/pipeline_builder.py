@@ -34,17 +34,20 @@ def add_preprocessing_steps(
     pipeline: PipelineController,
     fileName: str,
     runID: int,
+    fileType: str,
     savePreprocessData: bool = False,
+    loadFromPreviousStep: bool = True,
 ):
     step = DataCleaningStep(
         runID=runID,
         dataLoaderClass=SQLDataLoader,
         dataSaverClass=SQLDataSaver,
         originalFileName=fileName,
+        fileType=fileType,
         stepID="DataCleaningStep-0",
         stepInputsIDs=["DependencyExtractor-0"],
         saveResults=savePreprocessData,
-        loadFromPreviousStep=not savePreprocessData,
+        loadFromPreviousStep=False,
     )
 
     pipeline.add_step(step=step)
@@ -54,10 +57,11 @@ def add_preprocessing_steps(
         dataLoaderClass=SQLDataLoader,
         dataSaverClass=SQLDataSaver,
         originalFileName=fileName,
+        fileType=fileType,
         stepID="ClassScoringStep-0",
         stepInputsIDs=["DataCleaningStep-0"],
         saveResults=savePreprocessData,
-        loadFromPreviousStep=not savePreprocessData,
+        loadFromPreviousStep=loadFromPreviousStep,
     )
 
     pipeline.add_step(step=step)
@@ -67,10 +71,11 @@ def add_preprocessing_steps(
         dataLoaderClass=SQLDataLoader,
         dataSaverClass=SQLDataSaver,
         originalFileName=fileName,
+        fileType=fileType,
         stepID="DependencyGrapher-0",
         stepInputsIDs=["DataCleaningStepInboundOnly-0"],
         saveResults=savePreprocessData,
-        loadFromPreviousStep=not savePreprocessData,
+        loadFromPreviousStep=loadFromPreviousStep,
     )
 
     pipeline.add_step(step=step)
@@ -80,10 +85,11 @@ def add_preprocessing_steps(
         dataLoaderClass=SQLDataLoader,
         dataSaverClass=SQLDataSaver,
         originalFileName=fileName,
+        fileType=fileType,
         stepID="GraphSplitter-0",
         stepInputsIDs=["ClassScoringStep-0", "DependencyGrapher-0"],
         saveResults=savePreprocessData,
-        loadFromPreviousStep=not savePreprocessData,
+        loadFromPreviousStep=loadFromPreviousStep,
     )
 
     pipeline.add_step(step=step)
@@ -93,9 +99,11 @@ def add_preprocessing_steps(
 def add_clustering_steps(
     pipeline: PipelineController,
     fileName: str,
+    fileType: str,
     runID: int,
     startingSeed: int,
     numberOfSeeds: int,
+    loadFromPreviousStep: bool = True,
 ):
     steps = []
 
@@ -106,11 +114,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="NetworkXLouvainClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -120,11 +129,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="SKNetworkLouvainClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -134,11 +144,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="IGraphLeidenClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -148,11 +159,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="SKNetworkLeidenClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -162,11 +174,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="NetworkXLouvainClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -176,11 +189,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="SKNetworkLouvainClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -190,11 +204,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="IGraphLeidenClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)
@@ -204,11 +219,12 @@ def add_clustering_steps(
             dataLoaderClass=SQLDataLoader,
             dataSaverClass=SQLDataSaver,
             originalFileName=fileName,
+            fileType=fileType,
             stepID="SKNetworkLeidenClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
             saveResults=True,
-            loadFromPreviousStep=True,
+            loadFromPreviousStep=loadFromPreviousStep,
         )
 
         steps.append(step)

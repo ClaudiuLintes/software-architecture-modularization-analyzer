@@ -1,7 +1,11 @@
 from pathlib import Path
 
 from pipeline.initializers.database_init import initialize_database
-from pipeline.initializers.run_init import initialize_run, finish_run
+from pipeline.initializers.run_init import (
+    initialize_run,
+    update_extracted_data_flag,
+    finish_run,
+)
 from pipeline.argumentParser_builder import ArgumentBuilder
 
 import utils.debug_utility
@@ -18,23 +22,29 @@ from pipeline.pipeline_builder import add_clustering_steps, add_preprocessing_st
 def add_pipeline_steps(
     pipeline: PipelineController,
     fileName: str,
+    fileType: str,
     runID: int,
     startingSeed: int,
     numberOfSeeds: int,
     savePreprocessData: bool = False,
+    loadFromPreviousStep: bool = True,
 ):
     pipeline = add_preprocessing_steps(
         pipeline=pipeline,
         fileName=fileName,
+        fileType=fileType,
         runID=runID,
         savePreprocessData=savePreprocessData,
+        loadFromPreviousStep=loadFromPreviousStep,
     )
     pipeline = add_clustering_steps(
         pipeline=pipeline,
         fileName=fileName,
+        fileType=fileType,
         runID=runID,
         startingSeed=startingSeed,
         numberOfSeeds=numberOfSeeds,
+        loadFromPreviousStep=loadFromPreviousStep,
     )
     return pipeline
 
@@ -81,23 +91,28 @@ def main():
 
     user_parameters = argumentBuilder.get_user_parameter_dictionary(args)
 
-    runID = initialize_run(user_parameters, filename=args.filePath)
+    runID, hasExtractedData = initialize_run(user_parameters, filename=args.filePath)
 
     print(f"Run ID = [{runID}]")
 
-    dependencyExtractor = JavaDependencyExtractorRunner(
-        inputFile=args.filePath, runID=runID
-    )
+    if hasExtractedData is False:
+        dependencyExtractor = JavaDependencyExtractorRunner(
+            inputFile=args.filePath, runID=runID
+        )
 
-    dependencyExtractor.run()
+        dependencyExtractor.run()
+
+        update_extracted_data_flag(run_id=runID)
 
     pipeline = add_pipeline_steps(
         pipeline=pipeline,
         fileName=fileName,
+        fileType=fileType,
         runID=runID,
         startingSeed=args.starting_seed,
         numberOfSeeds=args.num_seeds,
         savePreprocessData=True,
+        loadFromPreviousStep=True,
     )
 
     pipeline.run_pipeline()

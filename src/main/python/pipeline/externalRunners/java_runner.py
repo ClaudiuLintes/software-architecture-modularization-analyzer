@@ -20,7 +20,7 @@ class JavaDependencyExtractorRunner:
             raise FileNotFoundError(f"Input File not found at {self.inputFile} !")
         cmd = ["java", "-jar", JAVA_JAR_PATH, self.inputFile, self.runID]
 
-        print(JAVA_JAR_PATH)
+        print(f"Running Java Data Extractor: {JAVA_JAR_PATH}")
         try:
             result = subprocess.run(cmd, check=True, text=True, capture_output=True)
 

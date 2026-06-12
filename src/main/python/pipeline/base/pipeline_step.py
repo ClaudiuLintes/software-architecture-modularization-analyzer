@@ -15,15 +15,20 @@ class PipelineStep:
         originalFileName,
         stepID: str,
         stepInputsIDs: list[str],
+        fileType: str = "jar",
         saveResults: bool = True,
         loadFromPreviousStep: bool = True,
     ):
         self.stepID = stepID
         self.stepInputsIDs = stepInputsIDs
         self.fileName = originalFileName
+        self.fileType = fileType
 
         self.data_loader = dataLoaderClass(
-            stepIDs=stepInputsIDs, filename=self.fileName, runID=runID
+            stepIDs=stepInputsIDs,
+            filename=self.fileName,
+            runID=runID,
+            filetype=self.fileType,
         )
         self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
 
@@ -55,14 +60,14 @@ class PipelineStep:
                 raise ValueError(
                     f"Data dictionary is missing expected dependency types. Expected: {expectedDataframes}, Found: {list(data.keys())}"
                 )
-            dependencies = data
+            dataframes = data
         else:
-            dependencies = self.data_loader.load()
+            dataframes = self.data_loader.load()
 
-        if dependencies is None:
+        if dataframes is None:
             raise ValueError("Data loading failed, no data to process.")
 
-        return dependencies
+        return dataframes
 
     def step_load_graph_data(self, data):
         config = Config()

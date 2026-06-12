@@ -40,7 +40,7 @@ class PipelineController:
                 self.debugFlag, f"Running step {idx+1}: {step.__class__.__name__}"
             )
 
-            data = step.run(data)
+            data = step.run(self.pipelineData)
 
             if not isinstance(data, dict):
                 raise TypeError(
@@ -53,7 +53,6 @@ class PipelineController:
                 f"Data keys after step {step.__class__.__name__}: {list(data.keys())}",
             )
             self.pipelineData.update(data)
-
         debug_print(self.debugFlag, "Pipeline execution completed.")
         return data
 

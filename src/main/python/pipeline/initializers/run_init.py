@@ -36,9 +36,29 @@ def initialize_run(
         )
         run_id = cursor.lastrowid
 
+    statement = f"SELECT * FROM {table_name} WHERE input_file = ? and has_extracted_data = ? ORDER BY date_ran DESC LIMIT 1"
+    dataframe = pd.read_sql_query(statement, connection, params=(filename, True))
+
+    has_extracted_data = True
+    if dataframe.empty:
+        has_extracted_data = False
+
     connection.commit()
     connection.close()
-    return run_id
+    return run_id, has_extracted_data
+
+
+def update_extracted_data_flag(run_id):
+    config = Config()
+    connection = sqlite3.connect(DATABASE_PATH, timeout=60)
+    cursor = connection.cursor()
+    table_name = config.get_table_name_from_table_alias("pipeline_runs")
+    cursor.execute(
+        f"UPDATE {table_name} SET has_extracted_data = ? WHERE run_id = ?",
+        (True, run_id),
+    )
+    connection.commit()
+    connection.close()
 
 
 def finish_run(run_id):
@@ -51,4 +71,4 @@ def finish_run(run_id):
     )
     connection.commit()
     connection.close()
-    print("Succesfully finished run {run_id}.")
+    print(f"Succesfully finished Run ID = [{run_id}].")

@@ -24,7 +24,17 @@ class DataCleaningStep(PipelineStep):
 
         dependencies = removeSuffixFromKeys(dependencies, "DependenciesDataframe")
 
+        self.dependencyTypeScores = self.runConfig.getDependencyTypeScores()
+        self.doScoreDependencyTypes = self.runConfig.getDoScoreDependencyTypes()
+
         for dependencyType, dependencyDF in dependencies.items():
+            if self.doScoreDependencyTypes is True:
+                dependencyDF["dependency_score"] = (
+                    dependencyDF["dependency_feature_type"]
+                    .map(self.dependencyTypeScores)
+                    .fillna(1.0)
+                )
+
             dependencyDF = dependencyDF.drop("run_id", axis=1)
             originalColumns = dependencyDF.columns.tolist()
 

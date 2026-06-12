@@ -48,6 +48,7 @@ def generate_calibration_scenarios(file_name, starting_seed, number_of_seeds):
         ["1.0", "0.1", "0"],
     ]
     scores = [
+        ["1.0", "1.0", "1.0", "1.0", "1.0"],
         ["2.0", "2.0", "3.0", "5.0", "10.0"],
         ["1.0", "1.0", "3.0", "10.0", "15.0"],
     ]

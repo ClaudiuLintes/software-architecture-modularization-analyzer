@@ -6,6 +6,7 @@ TABLES_SCHEMAS = {
     "pipeline_runs": """
         run_id INTEGER,
         input_file TEXT NOT NULL,
+        has_extracted_data BOOLEAN NOT NULL DEFAULT FALSE,
         status TEXT NOT NULL,
         date_ran TEXT DEFAULT (datetime('now', 'localtime')) NOT NULL,
         parameters_json TEXT NOT NULL,
@@ -122,6 +123,7 @@ TABLES_SCHEMAS = {
 
 def initialize_database():
     connection = sqlite3.connect(DATABASE_PATH, timeout=60)
+    connection.execute("PRAGMA journal_mode=WAL;")
     cursor = connection.cursor()
 
     for table_name, schema in TABLES_SCHEMAS.items():

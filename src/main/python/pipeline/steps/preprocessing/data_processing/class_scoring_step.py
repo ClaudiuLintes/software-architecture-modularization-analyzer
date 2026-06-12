@@ -18,8 +18,7 @@ class ClassScoringStep(PipelineStep):
             self.runConfig.getUniqueClassesScoreMultiplier()
         )
         self.dependencyScoreWeights = self.runConfig.getDependencyScoreWeights()
-        self.dependencyTypeScores = self.runConfig.getDependencyTypeScores()
-        self.doScoreDependencyTypes = self.runConfig.getDoScoreDependencyTypes()
+
 
     def groupAndGetAddImportance(self, dependencies: dict[str, pd.DataFrame]):
         processed = {}
@@ -28,14 +27,6 @@ class ClassScoringStep(PipelineStep):
 
         # Process each dependency type separately and store the results the processed dictionary
         for dependencyType, dependencyDF in dependencies.items():
-
-            if self.doScoreDependencyTypes is True:
-                dependencyDF["dependency_score"] = (
-                    dependencyDF["dependency_type"]
-                    .map(self.dependencyTypeScores)
-                    .fillna(0.0)
-                )
-
             processedDependenciesDF = (
                 dependencyDF.groupby("current_class_name")
                 .agg(

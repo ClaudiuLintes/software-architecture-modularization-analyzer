@@ -13,6 +13,7 @@ class CSVDataLoader(DataLoader):
         filename: str,
         runID: int,
         folder: str | None = None,
+        filetype: str | None = None,
     ):
         config = Config()
         self.filepaths = {}
