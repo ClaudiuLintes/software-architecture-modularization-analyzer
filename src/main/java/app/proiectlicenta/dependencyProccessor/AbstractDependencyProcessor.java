@@ -1,8 +1,7 @@
-package app.proiectlicenta.dependencyProccessor.javaLanguage;
+package app.proiectlicenta.dependencyProccessor;
 
-import app.proiectlicenta.configs.javaLanguage.loaders.ConfigLoaderDependencyOutputterCSV;
-import app.proiectlicenta.configs.javaLanguage.objects.ConfigDependencyOutputterCSV;
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.DependencyOutputter;
+import app.proiectlicenta.configs.objects.Config;
+import app.proiectlicenta.output.DependencyOutputter;
 import com.jeantessier.classreader.AggregatingClassfileLoader;
 import com.jeantessier.classreader.LoadListenerVisitorAdapter;
 import com.jeantessier.dependency.CodeDependencyCollector;
@@ -11,13 +10,12 @@ import com.jeantessier.dependency.NodeFactory;
 import java.util.List;
 
 public abstract class AbstractDependencyProcessor {
-    protected ConfigDependencyOutputterCSV config;
+    protected Config config;
     protected NodeFactory mainNodeFactory;
     protected DependencyOutputter dependencyOutputter;
 
-    private void initializeConfig()
-    {
-        config = ConfigLoaderDependencyOutputterCSV.getConfig();
+    public AbstractDependencyProcessor(Config config) {
+        this.config = config;
     }
 
     private void initializeDependencyNodeFactory(List<String> inputFilesNames)
@@ -37,7 +35,6 @@ public abstract class AbstractDependencyProcessor {
 
     protected void initializeDependencyProcessor(String inputFilesName, DependencyOutputter dependencyOutputter)
     {
-        initializeConfig();
         initializeDependencyNodeFactory(List.of(inputFilesName));
         this.dependencyOutputter = dependencyOutputter;
         dependencyOutputter.initialize(inputFilesName);

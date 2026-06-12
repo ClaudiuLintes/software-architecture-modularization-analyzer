@@ -8,7 +8,11 @@ from utils.step_utility import getSimpleIDList
 
 class CSVDataLoader(DataLoader):
     def __init__(
-        self, stepIDs: str | list[str], filename: str, folder: str | None = None
+        self,
+        stepIDs: str | list[str],
+        filename: str,
+        runID: int,
+        folder: str | None = None,
     ):
         config = Config()
         self.filepaths = {}
@@ -43,7 +47,7 @@ class CSVDataLoader(DataLoader):
                 filepath = Path(self.folder + "/" + f"{self.filename}" + self.extension)
                 self.filepaths[config.get_step_subfolder(stepID)] = filepath
 
-    def load(self) -> pd.DataFrame:
+    def load(self) -> pd.DataFrame | dict[str, pd.DataFrame]:
         dataFrames = {}
         for key, filepath in self.filepaths.items():
             debug_print(

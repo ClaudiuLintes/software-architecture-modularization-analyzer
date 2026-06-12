@@ -1,70 +1,47 @@
 from pipeline.base.pipeline_step import PipelineStep
 from utils.debug_utility import debug_print
-from utils.step_utility import getSimpleID, getSimpleIDList, removeSuffixFromKeys
+from utils.run_parameters_utility import RunConfig
 
 
 class DataGraphingStep(PipelineStep):
     debugFlag = "DependencyGrapher"
 
-    def __init__(
-        self,
-        dataLoaderCLass,
-        dataSaverClass,
-        originalFileName,
-        stepID: str = "DependencyGrapher-0",
-        stepInputsIDs: list[str] = ["DependencyExtractorInboundOnly-0"],
-        uniqueMethodsScoreMultiplier=3,
-    ):
-        self.fileName = originalFileName
-        self.data_loader = dataLoaderCLass(
-            stepIDs=stepInputsIDs, filename=self.fileName
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.runConfig = RunConfig(run_id=self.runID)
+        self.uniqueMethodsScoreMultiplier = (
+            self.runConfig.getUniqueMethodsScoreMultiplier()
         )
-        self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(stepID)
-        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
-        self.uniqueMethodsScoreMultiplier = uniqueMethodsScoreMultiplier
 
     def groupAndGraphData(self, dependencies):
 
-        dependencies = removeSuffixFromKeys(dependencies, "Dependencies")
-
-        dependencyIdentifier = list(dependencies)[0]
-
-        dependenciesDF = dependencies[dependencyIdentifier]
+        dependenciesDF = dependencies["InboundDependenciesDataframe"]
         processedDependenciesDF = (
-            dependenciesDF.groupby(
-                ["CurrentClassName", f"{dependencyIdentifier}ClassName"]
-            )
+            dependenciesDF.groupby(["current_class_name", f"dependency_class_name"])
             .agg(
-                totalScore=(f"{dependencyIdentifier}DependencyScore", "sum"),
-                uniqueMethodsScore=(f"{dependencyIdentifier}FeatureName", "nunique"),
+                total_score=("dependency_score", "sum"),
+                unique_methods_score=(f"dependency_feature_name", "nunique"),
             )
             .reset_index()
         )
 
-        processedDependenciesDF["uniqueMethodsScore"] = (
-            processedDependenciesDF["uniqueMethodsScore"]
+        processedDependenciesDF["unique_methods_score"] = (
+            processedDependenciesDF["unique_methods_score"]
             * self.uniqueMethodsScoreMultiplier
         )
 
-        processedDependenciesDF["finalScore"] = (
-            processedDependenciesDF["totalScore"]
-            + processedDependenciesDF["uniqueMethodsScore"]
+        processedDependenciesDF["final_score"] = (
+            processedDependenciesDF["total_score"]
+            + processedDependenciesDF["unique_methods_score"]
         )
 
         return processedDependenciesDF
 
-    def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        dependencies = {}
-        expectedDependencyTypes = ["Inbound"]
-        if data is not None and loadFromPreviousStep:
-            if not expectedDependencyTypes.issubset(data.keys()):
-                raise ValueError(
-                    f"Data dictionary is missing expected dependency types. Expected: {expectedDependencyTypes}, Found: {list(data.keys())}"
-                )
-            dependencies = data
-        else:
-            dependencies = self.data_loader.load()
+    def run(self, data):
+        expectedDependencyTypes = ["InboundDependenciesDataframe"]
+        dependencies = self.step_load_data(
+            data=data, expectedDataframes=expectedDependencyTypes
+        )
 
         if dependencies is None:
             raise ValueError("Data loading failed, no data to process.")
@@ -74,20 +51,13 @@ class DataGraphingStep(PipelineStep):
             f"Loaded dependencies for graphing: { {k: v.shape for k, v in dependencies.items()} }",
         )
 
-        dependencies = removeSuffixFromKeys(dependencies, "Dependencies")
-
         processedDependenciesDF = self.groupAndGraphData(dependencies)
-
-        if saveResults:
-            debug_print(
-                self.debugFlag,
-                f"Saving processed graph data with shape: {processedDependenciesDF.shape}",
-            )
-            self.data_saver.save(processedDependenciesDF)
 
         result = {}
 
-        result["GraphedData"] = processedDependenciesDF
+        result["GraphedDataframe"] = processedDependenciesDF
+
+        self.step_save_data(dataframes=result)
 
         debug_print(
             self.debugFlag,

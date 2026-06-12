@@ -1,28 +1,48 @@
 package app.proiectlicenta;
 
-import app.proiectlicenta.dependencyProccessor.javaLanguage.DependencyProcessor;
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.DependencyOutputter;
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.DependencyOutputterCSV;
-import com.jeantessier.classreader.*;
-import com.jeantessier.dependency.*;
-
-import java.util.ArrayList;
-import java.util.List;
+import app.proiectlicenta.configs.loaders.ConfigLoader;
+import app.proiectlicenta.configs.objects.Config;
+import app.proiectlicenta.dependencyProccessor.DependencyProcessor;
+import app.proiectlicenta.output.DependencyOutputter;
+import app.proiectlicenta.output.DependencyOutputterCSV;
+import app.proiectlicenta.output.DependencyOutputterSQLite;
 
 public class Main {
 
 
     public static void main(String[] args) {
-        boolean SkipDefaultClasses = true;
+        String configFilePath = "configs/java/dependencyOutputterConfig.json";
+        String inputFilePath = "dependency-finder.jar";
+        String runID="0";
 
-        DependencyOutputter dependencyOutputter = new DependencyOutputterCSV();
+        if (args.length >=1 ) {
+            inputFilePath = args[0];
+        }
 
-        DependencyProcessor dependencyProcessor = new DependencyProcessor();
-        dependencyProcessor.processDependencies("dependency-finder.jar",dependencyOutputter);
-        //dependencyProcessor.processDependencies("FileCompresserBenchmark.jar",dependencyOutputter);
+        if (args.length>=2){
+            runID=args[1];
+        }
 
+        if (args.length >=3) {
+            configFilePath = args[2];
+        }
 
+        if (!configFilePath.endsWith(".json")) {
+            System.err.println("Invalid config file format provided ["+configFilePath+"]");
+        }
 
-        // Feature to Feature ( How many methods are used , what methods , method analysis)
+        if (!inputFilePath.endsWith(".jar")) {
+            System.err.println("Invalid input file format provided [" + inputFilePath + "]");
+            return;
+        }
+
+        Config config = ConfigLoader.getConfig(configFilePath);
+        config.setRunID(Long.parseLong(runID));
+
+        DependencyOutputter dependencyOutputter = new DependencyOutputterSQLite(config);
+        //DependencyOutputterCSV dependencyOutputter = new DependencyOutputterCSV(config);
+
+        DependencyProcessor dependencyProcessor = new DependencyProcessor(config);
+        dependencyProcessor.processDependencies(inputFilePath,dependencyOutputter);
     }
 }

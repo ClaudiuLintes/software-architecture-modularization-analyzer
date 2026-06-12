@@ -1,8 +1,14 @@
 {
+  "debug": false,
   "skipDefaultClasses": true,
   "discardSelfDependencies": false,
   "discardInboundDependencies": false,
   "discardOutboundDependencies": false,
+  "scoreDependencies": false,
+  "outputGroupMode": false,
   "maxNumberOfPackages": -1,
-  "maxNumberOfDependencies": -1
+  "maxNumberOfDependencies": -1,
+  "runID": 0,
+  "databaseBatchSize": 2000,
+  "databasePath": "src/main/resources/database/storage.db"
 }

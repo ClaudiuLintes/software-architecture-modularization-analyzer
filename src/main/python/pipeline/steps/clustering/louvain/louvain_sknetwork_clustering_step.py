@@ -8,7 +8,6 @@ from utils.clustering_utility import (
     labelsToDataFrame,
     plotClusterGraph,
     getNetworkxClusterObject,
-    loadGraphData,
     addRejectedDataframeToCluster,
 )
 import pandas as pd
@@ -26,31 +25,16 @@ from sknetwork.visualization import visualize_graph, visualize_bigraph
 class LouvainSKNetworkClusteringStep(PipelineStep):
     debugFlag = "SKNetworkLouvainClusterer"
 
-    def __init__(
-        self,
-        dataLoaderCLass,
-        dataSaverClass,
-        originalFileName,
-        stepID: str = "SKNetworkLouvainClusterer-0",
-        stepInputsIDs: list[str] = ["DependencyGrapher-0"],
-        seed=1,
-    ):
-        self.fileName = originalFileName
-        self.data_loader = dataLoaderCLass(
-            stepIDs=stepInputsIDs, filename=self.fileName
-        )
-        self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(stepID)
-        self.fullStepID = stepID
-        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
+    def __init__(self, seed=1, *args, **kwargs):
         self.seed = seed
+        super().__init__(*args, **kwargs)
 
     def clusterDataWithLouvain(self, approvedGraphDF, rejectedGraphDF):
         adjacencyMatrix, nodes, nodeIndex = dataFrameToSKNetworkMatrix(
             approvedGraphDF,
-            "CurrentClassName",
-            "InboundClassName",
-            weightColumn="finalScore",
+            "current_class_name",
+            "dependency_class_name",
+            weightColumn="final_score",
         )
 
         clusterAlgorithm = Louvain(random_state=self.seed)
@@ -63,8 +47,7 @@ class LouvainSKNetworkClusteringStep(PipelineStep):
         clusterObject = getNetworkxClusterObject(
             graphObject=adjacencyMatrix,
             partitionObject=labels,
-            clusterSeed=self.seed,
-            stepID=self.fullStepID,
+            clusterAlgorithm="SKNetwork-Louvain",
             modularity=modularityScore,
             nodeNames=nodes,
         )
@@ -85,13 +68,11 @@ class LouvainSKNetworkClusteringStep(PipelineStep):
 
         return newClusteredDF, modularityScoreDF
 
-    def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        approvedGraphDF, rejectedGraphDF = loadGraphData(
-            data_loader=self.data_loader,
-            stepGraphInputIds=self.stepInputsIDs[0],
-            data=data,
-            loadFromPreviousStep=loadFromPreviousStep,
-        )
+    def run(
+        self,
+        data,
+    ):
+        approvedGraphDF, rejectedGraphDF = self.step_load_graph_data(data)
 
         processedDependenciesDF, modularityScoreDF = self.clusterDataWithLouvain(
             approvedGraphDF=approvedGraphDF, rejectedGraphDF=rejectedGraphDF
@@ -100,20 +81,14 @@ class LouvainSKNetworkClusteringStep(PipelineStep):
         result = {}
         resultAppend = {}
 
-        result["ClusteredData"] = processedDependenciesDF
+        processedDependenciesDF.rename(
+            columns={"ClassName": "class_name", "ClusterID": "cluster_id"}, inplace=True
+        )
+
+        result["ClusteredDataframe"] = processedDependenciesDF
         resultAppend["ModularityScore"] = modularityScoreDF
 
-        if saveResults:
-            debug_print(
-                self.debugFlag,
-                f"Saving clustered data with shape: {processedDependenciesDF.shape} and modularity score: {modularityScoreDF['ModularityScore'].iloc[0]:.4f}",
-            )
-            self.data_saver.save(data=result)
-            self.data_saver.save(data=resultAppend, append=True)
-
-        debug_print(
-            self.debugFlag,
-            f"Processed clustered data with shape: {processedDependenciesDF.shape}",
-        )
+        self.step_save_data(result, seed=self.seed)
+        self.step_save_data(resultAppend, seed=self.seed, append=True)
 
         return result | resultAppend

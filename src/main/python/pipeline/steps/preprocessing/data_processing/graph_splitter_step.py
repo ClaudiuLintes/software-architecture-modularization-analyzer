@@ -1,67 +1,49 @@
 from pipeline.base.pipeline_step import PipelineStep
 from utils.debug_utility import debug_print
 from utils.step_utility import getSimpleID, getSimpleIDList
+from utils.run_parameters_utility import RunConfig
 
 
 class GraphSplitterStep(PipelineStep):
     debugFlag = "GraphSplitter"
 
-    def __init__(
-        self,
-        dataLoaderCLass,
-        dataSaverClass,
-        originalFileName,
-        stepID: str = "GraphSplitter-0",
-        stepInputsIDs: list[str] = ["ClassScoringStep-0", "DependencyGrapher-0"],
-        minScore=None,
-        removedPrecentage=0.1,
-    ):
-        self.fileName = originalFileName
-        self.data_loader = dataLoaderCLass(
-            stepIDs=stepInputsIDs, filename=self.fileName
-        )
-        self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(stepID)
-        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
-        self.minScore = minScore
-        self.removedPrecentage = removedPrecentage
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.runConfig = RunConfig(run_id=self.runID)
+        self.removedPrecentage = self.runConfig.getRemovedValuesThreshold()
 
     def splitDataframesByScore(self, graphedDF, classScoringDF):
         mergedDF = graphedDF.merge(
-            classScoringDF[["CurrentClassName", "ClassScore"]],
-            on="CurrentClassName",
+            classScoringDF[["current_class_name", "total_class_score"]],
+            on="current_class_name",
             how="left",
         )
 
-        threshold = self.minScore
+        threshold = mergedDF["total_class_score"].quantile(self.removedPrecentage)
 
         if threshold is None:
-            threshold = mergedDF["ClassScore"].quantile(self.removedPrecentage)
-
-        if threshold is None:
-            raise ValueError("Either removedPrecentage or minScore must not be None")
+            raise ValueError("RemovedPrecentage must not be None")
 
         debug_print(
-            self.debugFlag, f"Splitting GraphData with ClassScore less than {threshold}"
+            self.debugFlag,
+            f"Splitting GraphData with total_class_score less than {threshold}",
         )
 
-        importantClassesDF = mergedDF[mergedDF["ClassScore"] >= threshold].copy()
-        unimportantClassesDF = mergedDF[mergedDF["ClassScore"] < threshold].copy()
+        importantClassesDF = mergedDF[mergedDF["total_class_score"] >= threshold].copy()
+        unimportantClassesDF = mergedDF[
+            mergedDF["total_class_score"] < threshold
+        ].copy()
 
-        importantClassesDF = importantClassesDF.drop(columns=["ClassScore"])
-        unimportantClassesDF = unimportantClassesDF.drop(columns=["ClassScore"])
+        importantClassesDF = importantClassesDF.drop(columns=["total_class_score"])
+        unimportantClassesDF = unimportantClassesDF.drop(columns=["total_class_score"])
+
+        importantClassesDF.insert(0, "split_status", "APPROVED")
+        unimportantClassesDF.insert(0, "split_status", "REJECTED")
 
         return importantClassesDF, unimportantClassesDF
 
-    def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        dataframes = {}
-        if data is not None and loadFromPreviousStep:
-            dataframes = data
-        else:
-            dataframes = self.data_loader.load()
-
-        if dataframes is None:
-            raise ValueError("Data loading failed, no data to process.")
+    def run(self, data):
+        dataframes = self.step_load_data(data=data)
 
         debug_print(
             self.debugFlag,
@@ -69,21 +51,16 @@ class GraphSplitterStep(PipelineStep):
         )
 
         importantClassesDF, unimportantClassesDF = self.splitDataframesByScore(
-            graphedDF=dataframes["GraphedData"],
-            classScoringDF=dataframes["ClassScoringData"],
+            graphedDF=dataframes["GraphedDataframe"],
+            classScoringDF=dataframes["ClassScoringDataframe"],
         )
 
         result = {}
 
-        result["ApprovedGraphedData"] = importantClassesDF
-        result["RejectedGraphedData"] = unimportantClassesDF
+        result["ApprovedGraphedDataframe"] = importantClassesDF
+        result["RejectedGraphedDataframe"] = unimportantClassesDF
 
-        if saveResults:
-            debug_print(
-                self.debugFlag,
-                f"Saving Important Graph Data with shape: {importantClassesDF.shape} and Unimportant Graph Data with shape: {unimportantClassesDF.shape}",
-            )
-            self.data_saver.save(result)
+        self.step_save_data(dataframes=result)
 
         debug_print(
             self.debugFlag,

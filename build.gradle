@@ -1,12 +1,19 @@
 plugins {
     id 'java'
+    id 'io.github.goooler.shadow' version '8.1.8'
 }
 
 group = 'org.example'
-version = '1.0-SNAPSHOT'
+version = '1.0'
 
 repositories {
     mavenCentral()
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'app.proiectlicenta.Main'
+    }
 }
 
 dependencies {
@@ -21,8 +28,14 @@ dependencies {
     implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
 
     implementation('com.fasterxml.jackson.core:jackson-databind:2.21.0')
+
+    implementation('org.xerial:sqlite-jdbc:3.53.1.0')
 }
 
 test {
     useJUnitPlatform()
+}
+
+tasks.withType(JavaExec).configureEach {
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
 }

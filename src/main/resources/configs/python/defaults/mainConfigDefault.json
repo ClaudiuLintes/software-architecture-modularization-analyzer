@@ -1,16 +1,22 @@
 {
     "paths": {
         "csv_base": "../../../OutputFiles/CSV",
-        "json_base": "../../../OutputFiles/JSON",
-        "XML_base": "../../../OutputFiles/XML",
         "step_file_subnames": {
             "DependencyExtractor": {
-                "Inbound": "InboundDependencies",
-                "Outbound": "OutboundDependencies",
-                "Self": "SelfDependencies"
+                "InboundDependencies": "InboundDependencies",
+                "OutboundDependencies": "OutboundDependencies",
+                "SelfDependencies": "SelfDependencies"
             },
             "DependencyExtractorInboundOnly": {
-                "Inbound": "InboundDependencies"
+                "InboundDependencies": "InboundDependencies"
+            },
+            "DataValidationStep": {
+                "DependencyValidationData": ""
+            },
+            "DataCleaningStep": {
+                "InboundDependencies": "InboundDependencies",
+                "OutboundDependencies": "OutboundDependencies",
+                "SelfDependencies": "SelfDependencies"
             },
             "ClassScoringStep": {
                 "ClassScoringData": ""
@@ -18,26 +24,39 @@
             "DependencyGrapher": {
                 "GraphedData": ""
             },
-            "GraphTrimmer": {
-                "TrimmedGraphedData": ""
+            "GraphSplitter": {
+                "ApprovedGraphedData": "ApprovedGraphedData",
+                "RejectedGraphedData": "RejectedGraphedData"
             },
-            "LouvainClusterer": {
-                "LouvainClusteredData": "LouvainClusteredData",
+            "NetworkXLouvainClusterer": {
+                "ClusteredData": "NetworkxLouvain",
                 "ModularityScore": "ModularityScore"
             },
-            "LeidenClusterer": {
-                "LeidenClusteredData": "LeidenClusteredData",
+            "SKNetworkLouvainClusterer": {
+                "ClusteredData": "SKNetworkLouvain",
+                "ModularityScore": "ModularityScore"
+            },
+            "IGraphLeidenClusterer": {
+                "ClusteredData": "IGraphLeiden",
+                "ModularityScore": "ModularityScore"
+            },
+            "SKNetworkLeidenClusterer": {
+                "ClusteredData": "SKNetworkLeiden",
                 "ModularityScore": "ModularityScore"
             }
         },
         "step_subfolders": {
             "DependencyExtractor": "ExtractedData",
             "DependencyExtractorInboundOnly": "ExtractedData",
+            "DataValidationStep": "DependencyValidationData",
+            "DataCleaningStep": "CleanedData",
             "ClassScoringStep": "ClassScoringData",
             "DependencyGrapher": "GraphedData",
-            "GraphTrimmer": "TrimmedGraphedData",
-            "LouvainClusterer": "LouvainClusteringData",
-            "LeidenClusterer": "LeidenClusteringData"
+            "GraphSplitter": "GraphSplitedData",
+            "NetworkXLouvainClusterer": "ClusteredData",
+            "SKNetworkLouvainClusterer": "ClusteredData",
+            "IGraphLeidenClusterer": "ClusteredData",
+            "SKNetworkLeidenClusterer": "ClusteredData"
         },
         "file_extensions": {
             "csv": ".csv",

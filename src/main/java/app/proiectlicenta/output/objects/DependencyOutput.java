@@ -1,7 +1,7 @@
-package app.proiectlicenta.dependencyProccessor.output.objects;
+package app.proiectlicenta.output.objects;
 
 import app.proiectlicenta.configs.objects.Config;
-import app.proiectlicenta.dependencyProccessor.output.enums.DependencyType;
+import app.proiectlicenta.output.enums.DependencyType;
 
 public class DependencyOutput {
     private final String currentClassName;

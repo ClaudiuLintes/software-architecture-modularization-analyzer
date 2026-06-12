@@ -1,60 +1,49 @@
+import re
+
 from pipeline.base.pipeline_step import PipelineStep
 from utils.debug_utility import debug_print
-from utils.step_utility import (
-    getSimpleID,
-    getSimpleIDList,
-    removeSuffixFromKeys,
-    getClassNameBonus,
-    cleanClassName,
-)
+from utils.step_utility import getSimpleID, getSimpleIDList, removeSuffixFromKeys
+from utils.run_parameters_utility import RunConfig
 import pandas as pd
 
 
 class DataCleaningStep(PipelineStep):
     debugFlag = "DataCleaning"
 
-    def __init__(
-        self,
-        dataLoaderCLass,
-        dataSaverClass,
-        originalFileName,
-        stepID: str = "DataCleaningStep-0",
-        stepInputsIDs: list[str] = ["DependencyExtractor-0"],
-    ):
-        self.fileName = originalFileName
-        self.data_loader = dataLoaderCLass(
-            stepIDs=stepInputsIDs, filename=self.fileName
-        )
-        self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(stepID)
-        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.runConfig = RunConfig(run_id=self.runID)
+
+    def cleanClassName(self, className: str):
+        return re.split(r"[\$\[]", className)[0]
 
     def cleanData(self, dependencies: dict[str, pd.DataFrame]):
         cleaned = {}
 
         dependenciesKeys = dependencies.keys()
 
-        dependencies = removeSuffixFromKeys(dependencies, "Dependencies")
+        dependencies = removeSuffixFromKeys(dependencies, "DependenciesDataframe")
 
         for dependencyType, dependencyDF in dependencies.items():
+            dependencyDF = dependencyDF.drop("run_id", axis=1)
             originalColumns = dependencyDF.columns.tolist()
 
-            dependencyDF["CurrentClassBonus"] = dependencyDF["CurrentClassName"].apply(
-                getClassNameBonus
-            )
+            dependencyDF["CurrentClassBonus"] = dependencyDF[
+                "current_class_name"
+            ].apply(self.runConfig.getClassNameBonus)
             dependencyDF[f"{dependencyType}ClassBonus"] = dependencyDF[
-                f"{dependencyType}ClassName"
-            ].apply(getClassNameBonus)
+                "dependency_class_name"
+            ].apply(self.runConfig.getClassNameBonus)
 
-            dependencyDF["CurrentClassName"] = dependencyDF["CurrentClassName"].apply(
-                cleanClassName
-            )
-            dependencyDF[f"{dependencyType}ClassName"] = dependencyDF[
-                f"{dependencyType}ClassName"
-            ].apply(cleanClassName)
+            dependencyDF["current_class_name"] = dependencyDF[
+                "current_class_name"
+            ].apply(self.cleanClassName)
+            dependencyDF[f"dependency_class_name"] = dependencyDF[
+                f"dependency_class_name"
+            ].apply(self.cleanClassName)
 
-            dependencyDF[f"{dependencyType}DependencyScore"] = dependencyDF[
-                f"{dependencyType}DependencyScore"
+            dependencyDF["dependency_score"] = dependencyDF[
+                "dependency_score"
             ] * dependencyDF[["CurrentClassBonus", f"{dependencyType}ClassBonus"]].max(
                 axis=1
             )
@@ -65,15 +54,8 @@ class DataCleaningStep(PipelineStep):
 
         return cleaned
 
-    def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        dependencies = {}
-        if data is not None and loadFromPreviousStep:
-            dependencies = data
-        else:
-            dependencies = self.data_loader.load()
-
-        if dependencies is None:
-            raise ValueError("Data loading failed, no data to process.")
+    def run(self, data):
+        dependencies = self.step_load_data(data=data)
 
         debug_print(
             self.debugFlag,
@@ -82,8 +64,6 @@ class DataCleaningStep(PipelineStep):
 
         cleanedDependencies = self.cleanData(dependencies)
 
-        if saveResults:
-            debug_print(self.debugFlag, f"Saving cleaned data: {cleanedDependencies}")
-            self.data_saver.save(cleanedDependencies)
+        self.step_save_data(dataframes=cleanedDependencies)
 
         return cleanedDependencies

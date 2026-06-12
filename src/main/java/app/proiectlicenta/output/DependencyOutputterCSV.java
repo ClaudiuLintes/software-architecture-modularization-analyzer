@@ -1,9 +1,8 @@
-package app.proiectlicenta.dependencyProccessor.output;
+package app.proiectlicenta.output;
 
-import app.proiectlicenta.configs.loaders.ConfigLoader;
 import app.proiectlicenta.configs.objects.Config;
-import app.proiectlicenta.dependencyProccessor.output.enums.OutputDependencyType;
-import app.proiectlicenta.dependencyProccessor.output.objects.DependencyOutput;
+import app.proiectlicenta.output.enums.OutputDependencyType;
+import app.proiectlicenta.output.objects.DependencyOutput;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -12,15 +11,12 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.Files;
 
-public class DependencyOutputterCSV implements DependencyOutputter {
-
-    private static long currentDependencyID = 0;
+public class DependencyOutputterCSV extends DependencyOutputter {
 
     private BufferedWriter groupBufferWriter;
 
-    private final Config config;
     public DependencyOutputterCSV(Config config){
-        this.config = config;
+        super(config);
     }
 
     private class CsvFileOutputter {
@@ -40,7 +36,8 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         }
 
         private void writeHeader() throws IOException {
-            bufferedWriter.write("CurrentClassName,"+dependencyType+"ClassName,"+dependencyType+"DependencyScore,"+dependencyType+"DependencyType,"+dependencyType+"FeatureName\n");
+            bufferedWriter.write("dependency_id,run_id,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score\n");
+
             if(DEBUG_ENABLED) {
                 System.out.println("Outputted "+dependencyType+" Header");
             }
@@ -123,6 +120,7 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         }
     }
 
+    @Override
     public void initialize(String sourceFilePath)
     {
         try {
@@ -135,6 +133,7 @@ public class DependencyOutputterCSV implements DependencyOutputter {
             }
     }
 
+    @Override
     public void deinitialize()
     {
         if (config.isOutputGroupMode()) {
@@ -159,18 +158,6 @@ public class DependencyOutputterCSV implements DependencyOutputter {
     private String getOutputString(DependencyOutput dependencyOutput){
         String result = "";
 
-        result += dependencyOutput.getCurrentClassName().replace(",","") + ",";
-        result += dependencyOutput.getDependencyClassName().replace(",","") + ",";
-        result += dependencyOutput.getDependencyScore().toString().replace(",","") + ",";
-        result += dependencyOutput.getDependencyFeatureType().name().replace(",","") + ",";
-        result += dependencyOutput.getDependencyFeatureName().replace(",","") + "\n";
-
-        return result;
-    }
-
-    private String getGroupOutputString(DependencyOutput dependencyOutput){
-        String result = "";
-
         result += currentDependencyID++ + ",";
         result += config.getRunID() + ",";
         result += dependencyOutput.getCurrentClassName().replace(",","") + ",";
@@ -183,14 +170,15 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         return result;
     }
 
-    public void outputToCSV(DependencyOutput dependencyOutput, OutputDependencyType outputDependencyType) {
+    @Override
+    public void output(DependencyOutput dependencyOutput, OutputDependencyType outputDependencyType) {
         try {
             if(DEBUG_ENABLED) {
                 System.out.println("Outputted: " + getOutputString(dependencyOutput));
             }
             if(config.isOutputGroupMode())
             {
-                groupBufferWriter.write(getGroupOutputString(dependencyOutput));
+                groupBufferWriter.write(getOutputString(dependencyOutput));
                 return;
             }
             if(outputDependencyType == OutputDependencyType.SELF) {

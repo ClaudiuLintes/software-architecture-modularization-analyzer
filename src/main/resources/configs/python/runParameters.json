@@ -1,0 +1,25 @@
+{
+    "multipliers": {
+        "uniqueMethodsScoreMultiplier": 3.0,
+        "uniqueClassesScoreMultiplier": 5.0
+    },
+    "dependencyScoreWeights": {
+        "Inbound": 1.0,
+        "Outbound": 0.25,
+        "Self": 0.25
+    },
+    "dependencyTypeScores": {
+        "LAMBDA_EXPRESSION": 2.0,
+        "FIELD_ACCESS": 2.0,
+        "METHOD_CALL": 3.0,
+        "CONSTRUCTOR_CALL": 5.0,
+        "EXTENDS_RELATION": 10.0
+    },
+    "doScoreDependencyTypes": true,
+    "classNameBonus": {
+        "innerClass": 1.5,
+        "arrayClass": 1.2,
+        "default": 1.0
+    },
+    "removedValuesThreshold": 0.1
+}

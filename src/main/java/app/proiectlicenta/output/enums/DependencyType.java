@@ -1,4 +1,4 @@
-package app.proiectlicenta.dependencyProccessor.output.enums;
+package app.proiectlicenta.output.enums;
 
 import app.proiectlicenta.configs.loaders.ConfigLoader;
 import app.proiectlicenta.configs.objects.Config;

@@ -6,6 +6,8 @@ from utils.debug_utility import debug_print
 config = Config()
 debugFlag = "StepUtility"
 
+"""Utility functions for pipeline steps"""
+
 
 def getSimpleID(stepID: str) -> str:
     return stepID.split("-")[0]
@@ -28,17 +30,7 @@ def removeSuffixFromKeys(dictionary: dict, suffix: str):
     return newDictionary
 
 
-def getClassNameBonus(className):
-    bonusWeight = 1.0
-    if "$" in className:
-        bonusWeight = 1.5
-    elif "[]" in className:
-        bonusWeight = 1.2
-    return bonusWeight
-
-
-def cleanClassName(className: str):
-    return re.split(r"[\$\[]", className)[0]
+"""Not used currently"""
 
 
 def getFileSubnameDictionary(stepInputsIDs) -> {str, list[str]}:

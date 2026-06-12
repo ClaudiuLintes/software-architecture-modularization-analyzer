@@ -46,3 +46,8 @@ bin/
 venv/
 __pycache__/
 .venv/
+
+### Database ###
+*.db
+*.db-shm
+*.db-wal

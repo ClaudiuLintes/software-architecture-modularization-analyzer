@@ -6,6 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import community as community_louvain
 from utils.config_loader import Config
+from utils.step_utility import getSimpleID
 from utils.debug_utility import debug_print
 
 config = Config()
@@ -18,70 +19,43 @@ class ClusterObject:
         graph: nx.Graph,
         partition: dict,
         modularity: float,
-        dataframeStepID: str = "DefaultStepID",
-        clusterSeed: int = 0,
+        clusterAlgorithm: str = "DefaultAlgorithm",
         clusterType: str = "FULL",
         oldModularity: float | None = None,
         algModularity: float | None = None,
     ):
         self.graph = graph
         self.partition = partition
+        self.clusterAlgorithm = clusterAlgorithm
         self.clusterType = clusterType
         self.modularity = modularity
         self.oldModularity = oldModularity
         self.algModularity = algModularity
         self.modularityScoreDF = pd.DataFrame(
             {
-                "StepID": [dataframeStepID],
-                "ClusterType": [clusterType],
-                "ClusterSeed": [clusterSeed],
-                "ModularityScore": [modularity],
-                "AlgorithmModularityScore": None,
-                "WithoutManualModularityScore": None,
+                "cluster_algorithm": [clusterAlgorithm],
+                "cluster_graph_mode": [clusterType],
+                "modularity_score": [modularity],
+                "algorithm_modularity_score": None,
+                "without_manual_clustering_modularity_score": None,
             }
         )
         if oldModularity is not None:
-            self.modularityScoreDF["WithoutManualModularityScore"] = oldModularity
+            self.modularityScoreDF["without_manual_clustering_modularity_score"] = (
+                oldModularity
+            )
         if algModularity is not None:
-            self.modularityScoreDF["AlgorithmModularityScore"] = algModularity
+            self.modularityScoreDF["algorithm_modularity_score"] = algModularity
 
     def updatemodularityScoreDF(self):
-        self.modularityScoreDF["ClusterType"] = self.clusterType
-        self.modularityScoreDF["ModularityScore"] = self.modularity
+        self.modularityScoreDF["cluster_graph_mode"] = self.clusterType
+        self.modularityScoreDF["modularity_score"] = self.modularity
         if self.oldModularity is not None:
-            self.modularityScoreDF["WithoutManualModularityScore"] = self.oldModularity
+            self.modularityScoreDF["without_manual_clustering_modularity_score"] = (
+                self.oldModularity
+            )
         if self.algModularity is not None:
-            self.modularityScoreDF["AlgorithmModularityScore"] = self.algModularity
-
-
-def loadGraphData(data_loader, stepGraphInputIds, data, loadFromPreviousStep=False):
-    if data is not None and loadFromPreviousStep:
-        dependencies = data
-    else:
-        dependencies = data_loader.load()
-
-    if dependencies is None:
-        raise ValueError("Data loading failed, no data to process.")
-
-    fileSubnameKeys = list(config.get_file_subnames(stepGraphInputIds).keys())
-
-    approvedGraphDF = None
-    rejectedGraphDF = None
-
-    approvedGraphDF = dependencies[fileSubnameKeys[0]]
-    debugLoadText = (
-        f"Loaded graph data for clustering ApprovedGraph : {approvedGraphDF.head(1)}",
-    )
-    if len(fileSubnameKeys) > 1:
-        rejectedGraphDF = dependencies[fileSubnameKeys[1]]
-        debugLoadText = f"Loaded graph data for clustering ApprovedGraph : {approvedGraphDF.head(1)} and RejectedGraph : {rejectedGraphDF.head(1)}"
-
-    debug_print(
-        debugFlag,
-        debugLoadText,
-    )
-
-    return approvedGraphDF, rejectedGraphDF
+            self.modularityScoreDF["algorithm_modularity_score"] = self.algModularity
 
 
 def dataFrameToSKNetworkMatrix(
@@ -101,7 +75,7 @@ def dataFrameToSKNetworkMatrix(
 
 
 def labelsToDataFrame(
-    nodes, labels, nodeColumnName: str = "ClassName", columnName: str = "ClusterID"
+    nodes, labels, nodeColumnName: str = "class_name", columnName: str = "cluster_id"
 ):
     return pd.DataFrame({nodeColumnName: nodes, columnName: labels})
 
@@ -145,8 +119,7 @@ def _normalizePartition(graph, partition):
 def getNetworkxClusterObject(
     graphObject,
     partitionObject,
-    clusterSeed=1,
-    stepID="DefaultStepID",
+    clusterAlgorithm="DefaultAlgorithm",
     modularity=None,
     nodeNames=None,
 ):
@@ -163,8 +136,7 @@ def getNetworkxClusterObject(
         graph=graph,
         partition=partition,
         modularity=pythonDefaultModularity,
-        dataframeStepID=stepID,
-        clusterSeed=clusterSeed,
+        clusterAlgorithm=clusterAlgorithm,
         algModularity=modularity,
     )
     debug_print(f"Created ClusterObject with modularity: f{clusterObject.modularity}")
@@ -175,12 +147,12 @@ def getNetworkxClusterObject(
 
 
 def _getRejectedDataframe(clusteredDF, rejectedGraphDF, levels=3):
-    knownClusters = clusteredDF[["ClassName", "ClusterID"]].drop_duplicates()
+    knownClusters = clusteredDF[["class_name", "cluster_id"]].drop_duplicates()
 
     processedDataframeParts = []
 
     currentRejectedDF = rejectedGraphDF.drop(
-        columns=["totalScore", "uniqueMethodsScore"]
+        columns=["total_score", "unique_methods_score"]
     )
 
     for i in range(levels):
@@ -189,14 +161,19 @@ def _getRejectedDataframe(clusteredDF, rejectedGraphDF, levels=3):
             break
 
         mergedDF = currentRejectedDF.merge(
-            knownClusters.rename(columns={"ClassName": "InboundClassName"}),
-            on="InboundClassName",
+            knownClusters.rename(
+                columns={
+                    "class_name": "dependency_class_name",
+                    "cluster_id": "cluster_id",
+                }
+            ),
+            on="dependency_class_name",
             how="left",
         )
 
-        foundCondition = mergedDF["ClusterID"].notna()
+        foundCondition = mergedDF["cluster_id"].notna()
         currentFound = mergedDF[foundCondition].copy()
-        currentRejectedDF = mergedDF[~foundCondition].drop(columns=["ClusterID"])
+        currentRejectedDF = mergedDF[~foundCondition].drop(columns=["cluster_id"])
 
         # Stop if we don't find anything
         if currentFound.empty:
@@ -209,34 +186,36 @@ def _getRejectedDataframe(clusteredDF, rejectedGraphDF, levels=3):
 
         # Get Clusterscore for each cluster for each class
         currentFound["clusterScore"] = currentFound.groupby(
-            ["CurrentClassName", "ClusterID"]
-        )["finalScore"].transform("sum")
+            ["current_class_name", "cluster_id"]
+        )["final_score"].transform("sum")
 
         # Keep only the clusters with biggest score
-        maxClusterScores = currentFound.groupby("CurrentClassName")[
+        maxClusterScores = currentFound.groupby("current_class_name")[
             "clusterScore"
         ].transform("max")
         topClustersDF = currentFound[currentFound["clusterScore"] == maxClusterScores]
 
         # Keep only the row/rows with strongest dependency (neighbours)
-        maxScores = topClustersDF.groupby(["CurrentClassName", "ClusterID"])[
-            "finalScore"
+        maxScores = topClustersDF.groupby(["current_class_name", "cluster_id"])[
+            "final_score"
         ].transform("max")
         processedCurrentDF = topClustersDF[
-            topClustersDF["finalScore"] == maxScores
+            topClustersDF["final_score"] == maxScores
         ].reset_index(drop=True)
 
         # Save the result from this level
         processedDataframeParts.append(processedCurrentDF)
 
         newClusters = (
-            processedCurrentDF[["CurrentClassName", "ClusterID"]]
-            .rename(columns={"CurrentClassName": "ClassName"})
+            processedCurrentDF[["current_class_name", "cluster_id"]]
+            .rename(
+                columns={"current_class_name": "class_name", "cluster_id": "cluster_id"}
+            )
             .drop_duplicates()
         )
 
         knownClusters = pd.concat([knownClusters, newClusters]).drop_duplicates(
-            subset=["ClassName"]
+            subset=["class_name"]
         )
     if not processedDataframeParts:
         return None
@@ -246,7 +225,10 @@ def _getRejectedDataframe(clusteredDF, rejectedGraphDF, levels=3):
 def addRejectedDataframeToCluster(
     clusterObject: ClusterObject, clusteredDF, rejectedGraphDF=None
 ):
+
     if rejectedGraphDF is None:
+        clusteredDF.insert(0, "cluster_algorithm", clusterObject.clusterAlgorithm)
+        clusteredDF.insert(1, "cluster_graph_mode", "FULL")
         return clusterObject, clusteredDF
 
     processedRejectedDF, newClusteredDF = _getRejectedDataframe(
@@ -254,10 +236,10 @@ def addRejectedDataframeToCluster(
     )
 
     for _, row in processedRejectedDF.iterrows():
-        source = row["CurrentClassName"]
-        destination = row["InboundClassName"]
-        weight = row["finalScore"]
-        clusterID = row["ClusterID"]
+        source = row["current_class_name"]
+        destination = row["dependency_class_name"]
+        weight = row["final_score"]
+        clusterID = row["cluster_id"]
 
         clusterObject.graph.add_edge(source, destination, weight=weight)
 
@@ -275,6 +257,9 @@ def addRejectedDataframeToCluster(
     clusterObject.clusterType = "SPLIT"
 
     clusterObject.updatemodularityScoreDF()
+
+    newClusteredDF.insert(0, "cluster_algorithm", clusterObject.clusterAlgorithm)
+    newClusteredDF.insert(1, "cluster_graph_mode", "SPLIT")
 
     return clusterObject, newClusteredDF
 

@@ -2,11 +2,9 @@ from pipeline.base.pipeline_step import PipelineStep
 from utils.debug_utility import debug_print
 from utils.debug_utility import PLOT_FLAGS
 from utils.config_loader import Config
-from utils.step_utility import getSimpleID, getSimpleIDList
 from utils.clustering_utility import (
     plotClusterGraph,
     getNetworkxClusterObject,
-    loadGraphData,
     addRejectedDataframeToCluster,
 )
 import pandas as pd
@@ -18,31 +16,16 @@ import matplotlib.pyplot as plt
 class LouvainNetworkxClusteringStep(PipelineStep):
     debugFlag = "NetworkXLouvainClusterer"
 
-    def __init__(
-        self,
-        dataLoaderCLass,
-        dataSaverClass,
-        originalFileName,
-        stepID: str = "NetworkXLouvainClusterer-0",
-        stepInputsIDs: list[str] = ["DependencyGrapher-0"],
-        seed=1,
-    ):
-        self.fileName = originalFileName
-        self.data_loader = dataLoaderCLass(
-            stepIDs=stepInputsIDs, filename=self.fileName
-        )
-        self.data_saver = dataSaverClass(stepID=stepID, filename=originalFileName)
-        self.stepID = getSimpleID(stepID)
-        self.fullStepID = stepID
-        self.stepInputsIDs = getSimpleIDList(stepInputsIDs)
+    def __init__(self, seed=1, *args, **kwargs):
         self.seed = seed
+        super().__init__(*args, **kwargs)
 
     def clusterDataWithLouvain(self, approvedGraphDF, rejectedGraphDF):
         graph = nx.Graph()
         for _, row in approvedGraphDF.iterrows():
-            source = row["CurrentClassName"]
-            destination = row["InboundClassName"]
-            weight = row["finalScore"]
+            source = row["current_class_name"]
+            destination = row["dependency_class_name"]
+            weight = row["final_score"]
             graph.add_edge(source, destination, weight=weight)
 
         partition = community_louvain.best_partition(
@@ -50,7 +33,7 @@ class LouvainNetworkxClusteringStep(PipelineStep):
         )
 
         clusteredDF = pd.DataFrame(
-            list(partition.items()), columns=["ClassName", "ClusterID"]
+            list(partition.items()), columns=["class_name", "cluster_id"]
         )
 
         modularityScore = community_louvain.modularity(
@@ -65,8 +48,7 @@ class LouvainNetworkxClusteringStep(PipelineStep):
         clusterObject = getNetworkxClusterObject(
             graphObject=graph,
             partitionObject=partition,
-            clusterSeed=self.seed,
-            stepID=self.fullStepID,
+            clusterAlgorithm="NeworkX-Louvain",
             modularity=modularityScore,
         )
 
@@ -86,13 +68,8 @@ class LouvainNetworkxClusteringStep(PipelineStep):
 
         return newClusteredDF, modularityScoreDF
 
-    def run(self, data, saveResults=True, loadFromPreviousStep=False):
-        approvedGraphDF, rejectedGraphDF = loadGraphData(
-            data_loader=self.data_loader,
-            stepGraphInputIds=self.stepInputsIDs[0],
-            data=data,
-            loadFromPreviousStep=loadFromPreviousStep,
-        )
+    def run(self, data):
+        approvedGraphDF, rejectedGraphDF = self.step_load_graph_data(data)
 
         processedDependenciesDF, modularityScoreDF = self.clusterDataWithLouvain(
             approvedGraphDF=approvedGraphDF, rejectedGraphDF=rejectedGraphDF
@@ -101,19 +78,10 @@ class LouvainNetworkxClusteringStep(PipelineStep):
         result = {}
         resultAppend = {}
 
-        result["ClusteredData"] = processedDependenciesDF
+        result["ClusteredDataframe"] = processedDependenciesDF
         resultAppend["ModularityScore"] = modularityScoreDF
 
-        if saveResults:
-            debug_print(
-                self.debugFlag,
-                f"Saving clustered data with shape: {processedDependenciesDF.shape} and modularity score: {modularityScoreDF['ModularityScore'].iloc[0]:.4f}",
-            )
-            self.data_saver.save(data=result)
-            self.data_saver.save(data=resultAppend, append=True)
-        debug_print(
-            self.debugFlag,
-            f"Processed clustered data with shape: {processedDependenciesDF.shape}",
-        )
+        self.step_save_data(result, seed=self.seed)
+        self.step_save_data(resultAppend, seed=self.seed, append=True)
 
         return result | resultAppend

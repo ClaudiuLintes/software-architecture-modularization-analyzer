@@ -1,4 +1,4 @@
-package app.proiectlicenta.dependencyProccessor.output.enums;
+package app.proiectlicenta.output.enums;
 
 public enum OutputDependencyType {
     SELF,

@@ -46,6 +46,6 @@ class DataValidationStep(PipelineStep):
 
         result = {}
 
-        result["DependencyValidationData"] = processedDependenciesDF
+        result["DependencyValidationDataframe"] = processedDependenciesDF
 
         return result

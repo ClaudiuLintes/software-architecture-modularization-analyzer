@@ -1,94 +1,110 @@
+from pathlib import Path
+
+from pipeline.initializers.database_init import initialize_database
+from pipeline.initializers.run_init import initialize_run, finish_run
+from pipeline.argumentParser_builder import ArgumentBuilder
+
+import utils.debug_utility
+
+from utils.config_loader import Config
+
+from pipeline.externalRunners.java_runner import JavaDependencyExtractorRunner
+
 from pipeline.pipeline_controller import PipelineController
 
-from main.python.pipeline.steps.preprocessing.data_processing.class_scoring_step import (
-    ClassScoringStep,
-)
-from main.python.pipeline.steps.preprocessing.data_processing.graph_data_step import (
-    DataGraphingStep,
-)
-from pipeline.steps.clustering.louvain.louvain_networkx_clustering_step import (
-    LouvainNetworkxClusteringStep,
-)
-from pipeline.steps.clustering.leiden.leiden_igraph_clustering_step import (
-    LeidenIGraphClusteringStep,
-)
-from pipeline.steps.clustering.louvain.louvain_sknetwork_clustering_step import (
-    LouvainSKNetworkClusteringStep,
-)
-from pipeline.steps.clustering.leiden.leiden_sknetwork_clustering_step import (
-    LeidenSKNetworkClusteringStep,
-)
+from pipeline.pipeline_builder import add_clustering_steps, add_preprocessing_steps
 
 
-from pipeline.loaders.csv_data_loader import CSVDataLoader
-from pipeline.savers.csv_data_saver import CSVDataSaver
-
-pipeline = PipelineController()
-
-fileName = "dependency-finder"
-
-pipeline.add_step(
-    ClassScoringStep(
-        dataLoaderCLass=CSVDataLoader,
-        dataSaverClass=CSVDataSaver,
-        originalFileName=fileName,
-        stepID="ClassScoringStep-0",
-        stepInputsIDs=["DependencyExtractor-0"],
+def add_pipeline_steps(
+    pipeline: PipelineController,
+    fileName: str,
+    runID: int,
+    startingSeed: int,
+    numberOfSeeds: int,
+    savePreprocessData: bool = False,
+):
+    pipeline = add_preprocessing_steps(
+        pipeline=pipeline,
+        fileName=fileName,
+        runID=runID,
+        savePreprocessData=savePreprocessData,
     )
-)
-
-pipeline.add_step(
-    DataGraphingStep(
-        dataLoaderCLass=CSVDataLoader,
-        dataSaverClass=CSVDataSaver,
-        originalFileName=fileName,
-        stepID="DependencyGrapher-0",
-        stepInputsIDs=["DependencyExtractor-0"],
+    pipeline = add_clustering_steps(
+        pipeline=pipeline,
+        fileName=fileName,
+        runID=runID,
+        startingSeed=startingSeed,
+        numberOfSeeds=numberOfSeeds,
     )
-)
+    return pipeline
 
-pipeline.add_step(
-    LouvainSKNetworkClusteringStep(
-        dataLoaderCLass=CSVDataLoader,
-        dataSaverClass=CSVDataSaver,
-        originalFileName=fileName,
-        stepID="LouvainClusterer-0",
-        stepInputsIDs=["DependencyGrapher-0"],
+
+def main():
+    config = Config()
+
+    argumentBuilder = ArgumentBuilder()
+
+    args = argumentBuilder.get_arguments()
+
+    fileType = Path(args.filePath).suffix.lstrip(".")
+
+    fileName = Path(args.filePath).stem
+
+    args.filePath = argumentBuilder.get_file_with_version(
+        fileName=fileName, fileType=fileType
     )
-)
 
-pipeline.add_step(
-    LeidenSKNetworkClusteringStep(
-        dataLoaderCLass=CSVDataLoader,
-        dataSaverClass=CSVDataSaver,
-        originalFileName=fileName,
-        stepID="LeidenClusterer-0",
-        stepInputsIDs=["DependencyGrapher-0"],
+    if fileType not in config.get_supported_input_file_types():
+        print(
+            f"Unsupported file type: {fileType}. Supported types are: {config.get_supported_input_file_types()}"
+        )
+        return
+
+    utils.debug_utility.DEBUG = args.debug
+
+    print("==================================")
+    print("Pipeline started with the following parameters:")
+    print(f"File to process: {args.filePath}")
+    print(f"File type: {fileType}")
+    print(f"Starting seed: {args.starting_seed}")
+    print(f"Number of seeds: {args.num_seeds}")
+    print(f"Split threshold: {args.split_threshold}")
+    print(f"Debug mode: {args.debug}")
+    print("==================================")
+
+    if utils.debug_utility.DEBUG:
+        print("Debug mode enabled. Detailed logging will be shown.")
+
+    initialize_database()
+
+    pipeline = PipelineController()
+
+    user_parameters = argumentBuilder.get_user_parameter_dictionary(args)
+
+    runID = initialize_run(user_parameters, filename=args.filePath)
+
+    print(f"Run ID = [{runID}]")
+
+    dependencyExtractor = JavaDependencyExtractorRunner(
+        inputFile=args.filePath, runID=runID
     )
-)
 
-"""
+    dependencyExtractor.run()
 
-pipeline.add_step(
-    LouvainNetworkxClusteringStep(
-        dataLoaderCLass=CSVDataLoader, 
-        dataSaverClass=CSVDataSaver, 
-        originalFileName=fileName,
-        stepID="LouvainClusterer-0",
-        stepInputsIDs=["DependencyGrapher-0"]
+    pipeline = add_pipeline_steps(
+        pipeline=pipeline,
+        fileName=fileName,
+        runID=runID,
+        startingSeed=args.starting_seed,
+        numberOfSeeds=args.num_seeds,
+        savePreprocessData=True,
     )
-)
 
-pipeline.add_step(
-    LeidenIGraphClusteringStep(
-        dataLoaderCLass=CSVDataLoader, 
-        dataSaverClass=CSVDataSaver, 
-        originalFileName=fileName,
-        stepID="LeidenClusterer-0",
-        stepInputsIDs=["DependencyGrapher-0"]
-    )
-)
+    pipeline.run_pipeline()
+    pipeline.run_clustering()
 
-"""
+    finish_run(run_id=runID)
 
-pipeline.run()
+
+if __name__ == "__main__":
+    main()
