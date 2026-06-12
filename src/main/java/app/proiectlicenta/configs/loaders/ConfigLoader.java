@@ -1,9 +1,8 @@
-package app.proiectlicenta.configs.javaLanguage.loaders;
+package app.proiectlicenta.configs.loaders;
 
-import app.proiectlicenta.configs.javaLanguage.objects.ConfigDependencyOutputterCSV;
+import app.proiectlicenta.configs.objects.ConfigDependencyOutputterCSV;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.io.File;
 import java.io.InputStream;
 
 public class ConfigLoaderDependencyOutputterCSV {

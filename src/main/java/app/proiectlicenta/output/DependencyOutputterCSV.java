@@ -1,9 +1,9 @@
-package app.proiectlicenta.dependencyProccessor.javaLanguage.output;
+package app.proiectlicenta.dependencyProccessor.output;
 
-import app.proiectlicenta.configs.javaLanguage.loaders.ConfigLoaderDependencyOutputterCSV;
-import app.proiectlicenta.configs.javaLanguage.objects.ConfigDependencyOutputterCSV;
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.enums.OutputDependencyType;
-import app.proiectlicenta.dependencyProccessor.javaLanguage.output.objects.DependencyOutput;
+import app.proiectlicenta.configs.loaders.ConfigLoader;
+import app.proiectlicenta.configs.objects.Config;
+import app.proiectlicenta.dependencyProccessor.output.enums.OutputDependencyType;
+import app.proiectlicenta.dependencyProccessor.output.objects.DependencyOutput;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -14,7 +14,14 @@ import java.nio.file.Files;
 
 public class DependencyOutputterCSV implements DependencyOutputter {
 
-    private ConfigDependencyOutputterCSV config;
+    private static long currentDependencyID = 0;
+
+    private BufferedWriter groupBufferWriter;
+
+    private final Config config;
+    public DependencyOutputterCSV(Config config){
+        this.config = config;
+    }
 
     private class CsvFileOutputter {
         private final String filePath;
@@ -78,7 +85,15 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         return newFilePath;
     }
 
+    private void writeGroupHeader() throws IOException {
+        groupBufferWriter.write("dependency_id,run_id,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score\n");
+    }
+
     private void writeHeaders() throws IOException{
+        if (config.isOutputGroupMode()){
+            writeGroupHeader();
+            return;
+        }
         if(!config.isDiscardSelfDependencies()) {
             this.selfDependencyCSVOutputter.writeHeader();
         }
@@ -91,6 +106,12 @@ public class DependencyOutputterCSV implements DependencyOutputter {
     }
 
     private void initializeCsvFileOutputters(String sourceFilePath) throws IOException {
+        if (config.isOutputGroupMode()) {
+            String filePath=createFileNameFromSourceName(sourceFilePath,"AllDependencies");
+            Path outputPath = Paths.get("OutputFiles", "CSV","ExtractedData", filePath);
+            groupBufferWriter = Files.newBufferedWriter(outputPath, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
+            return;
+        }
         if(!config.isDiscardSelfDependencies()) {
             this.selfDependencyCSVOutputter = new CsvFileOutputter(createFileNameFromSourceName(sourceFilePath, "SelfDependencies"), "Self");
         }
@@ -102,15 +123,9 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         }
     }
 
-    private void initializeConfig()
-    {
-        config = ConfigLoaderDependencyOutputterCSV.getConfig();
-    }
-
     public void initialize(String sourceFilePath)
     {
         try {
-            initializeConfig();
             initializeCsvFileOutputters(sourceFilePath);
             writeHeaders();
         }
@@ -122,6 +137,14 @@ public class DependencyOutputterCSV implements DependencyOutputter {
 
     public void deinitialize()
     {
+        if (config.isOutputGroupMode()) {
+            try {
+                groupBufferWriter.close();
+            } catch (IOException e) {
+                System.err.println("Error closing GroupBufferedWriter: "+ e.getMessage());
+            }
+            return;
+        }
         if(!config.isDiscardSelfDependencies()) {
             this.selfDependencyCSVOutputter.closeBufferedWriter();
         }
@@ -137,10 +160,25 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         String result = "";
 
         result += dependencyOutput.getCurrentClassName().replace(",","") + ",";
-        result += dependencyOutput.getOutboundClassName().replace(",","") + ",";
-        result += dependencyOutput.getOutboundDependencyScore().toString().replace(",","") + ",";
-        result += dependencyOutput.getOutboundFeatureType().name().replace(",","") + ",";
-        result += dependencyOutput.getOutboundFeatureName().replace(",","") + "\n";
+        result += dependencyOutput.getDependencyClassName().replace(",","") + ",";
+        result += dependencyOutput.getDependencyScore().toString().replace(",","") + ",";
+        result += dependencyOutput.getDependencyFeatureType().name().replace(",","") + ",";
+        result += dependencyOutput.getDependencyFeatureName().replace(",","") + "\n";
+
+        return result;
+    }
+
+    private String getGroupOutputString(DependencyOutput dependencyOutput){
+        String result = "";
+
+        result += currentDependencyID++ + ",";
+        result += config.getRunID() + ",";
+        result += dependencyOutput.getCurrentClassName().replace(",","") + ",";
+        result += dependencyOutput.getDependencyClassName().replace(",","") + ",";
+        result += dependencyOutput.getDependencyFeatureName().replace(",","") + ",";
+        result += dependencyOutput.getDependencyType().replace(",","") + ",";
+        result += dependencyOutput.getDependencyFeatureType().name().replace(",","") + ",";
+        result += dependencyOutput.getDependencyScore().toString().replace(",","") + "\n";
 
         return result;
     }
@@ -149,6 +187,11 @@ public class DependencyOutputterCSV implements DependencyOutputter {
         try {
             if(DEBUG_ENABLED) {
                 System.out.println("Outputted: " + getOutputString(dependencyOutput));
+            }
+            if(config.isOutputGroupMode())
+            {
+                groupBufferWriter.write(getGroupOutputString(dependencyOutput));
+                return;
             }
             if(outputDependencyType == OutputDependencyType.SELF) {
                 selfDependencyCSVOutputter.bufferedWriter.write(getOutputString(dependencyOutput));

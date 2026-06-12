@@ -1,12 +1,14 @@
-package app.proiectlicenta.configs.javaLanguage.objects;
+package app.proiectlicenta.configs.objects;
 
 public class ConfigDependencyOutputterCSV {
     private boolean skipDefaultClasses;
     private boolean discardSelfDependencies;
     private boolean discardInboundDependencies;
     private boolean discardOutboundDependencies;
+    private boolean scoreDependencies;
     private int maxNumberOfPackages;
     private int maxNumberOfDependencies;
+    private boolean outputGroupMode;
 
     public void setSkipDefaultClasses(boolean skipDefaultClasses) {
         this.skipDefaultClasses = skipDefaultClasses;
@@ -27,6 +29,10 @@ public class ConfigDependencyOutputterCSV {
     public boolean isDiscardInboundDependencies() { return discardInboundDependencies; }
 
     public boolean isDiscardOutboundDependencies() { return discardOutboundDependencies; }
+
+    public boolean isScoreDependencies() { return scoreDependencies; }
+
+    public boolean isOutputGroupMode() { return outputGroupMode; }
 
     public int getMaxNumberOfPackages() {
         return maxNumberOfPackages;
