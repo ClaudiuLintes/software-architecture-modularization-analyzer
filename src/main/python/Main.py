@@ -111,7 +111,7 @@ def main():
         runID=runID,
         startingSeed=args.starting_seed,
         numberOfSeeds=args.num_seeds,
-        savePreprocessData=True,
+        savePreprocessData=False,
         loadFromPreviousStep=True,
     )
 

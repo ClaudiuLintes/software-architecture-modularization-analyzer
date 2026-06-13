@@ -5,12 +5,12 @@
         "commons-lang": "commons-lang-3.4.jar",
         "dependency-finder": "dependency-finder-1.4.3.jar",
         "spring-core": "spring-core-4.3.25.jar",
-        "mockito-core": "mockito-core-1.10.19",
-        "tomcat-catalina": "tomcat-catalina-9.0.62",
-        "ant": "ant-1.9.4",
-        "commons-math": "commons-math-3.4.1",
-        "jhotdraw": "jhotdraw-7.6.2",
-        "jedit": "jedit-4.3.1",
-        "hibernate-core": "hibernate-core-5.2.17"
+        "mockito-core": "mockito-core-1.10.19.jar",
+        "tomcat-catalina": "tomcat-catalina-9.0.62.jar",
+        "ant": "ant-1.9.4.jar",
+        "commons-math": "commons-math-3.4.1.jar",
+        "jhotdraw": "jhotdraw-7.6.2.jar",
+        "jedit": "jedit-4.3.1.jar",
+        "hibernate-core": "hibernate-core-5.2.17.jar"
     }
 }

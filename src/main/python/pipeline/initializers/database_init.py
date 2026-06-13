@@ -16,7 +16,7 @@ TABLES_SCHEMAS = {
     """,
     "extracted_dependencies": """
         dependency_id INTEGER,
-        run_id INTEGER  NOT NULL,
+        run_id INTEGER NOT NULL,
         origin_run_id INTEGER,
         current_class_name TEXT NOT NULL,
         dependency_class_name TEXT NOT NULL,
@@ -26,7 +26,7 @@ TABLES_SCHEMAS = {
         dependency_score REAL,
         
         PRIMARY KEY(dependency_id),
-        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id),
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE,
         CONSTRAINT check_dependency_type CHECK(dependency_type IN ('INBOUND', 'OUTBOUND', 'SELF')),
         CONSTRAINT check_dependency_feature_type CHECK(dependency_feature_type IN ('LAMBDA_EXPRESSION', 'FIELD_ACCESS', 'METHOD_CALL', 'CONSTRUCTOR_CALL', 'EXTENDS_RELATION'))
     """,
@@ -43,7 +43,7 @@ TABLES_SCHEMAS = {
         dependency_score REAL,
         
         PRIMARY KEY(cleaned_dependency_id),
-        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id),
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE,
         CONSTRAINT check_dependency_type CHECK(dependency_type IN ('INBOUND', 'OUTBOUND', 'SELF')),
         CONSTRAINT check_dependency_feature_type CHECK(dependency_feature_type IN ('LAMBDA_EXPRESSION', 'FIELD_ACCESS', 'METHOD_CALL', 'CONSTRUCTOR_CALL', 'EXTENDS_RELATION'))
     """,
@@ -58,7 +58,7 @@ TABLES_SCHEMAS = {
         total_class_score REAL,
         
         PRIMARY KEY(scoring_id),
-        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id)
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE
     """,
     "graphed_dependencies": """
         graphed_dependency_id INTEGER,
@@ -71,7 +71,7 @@ TABLES_SCHEMAS = {
         final_score REAL,
         
         PRIMARY KEY(graphed_dependency_id),
-        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id)
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE
     """,
     "graph_split_dependencies": """
         split_dependency_id INTEGER,
@@ -86,7 +86,7 @@ TABLES_SCHEMAS = {
         final_score REAL,
         
         PRIMARY KEY(split_dependency_id),
-        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id),
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE,
         CONSTRAINT check_split_status CHECK(split_status IN ('APPROVED', 'REJECTED', 'ERROR', 'PENDING'))
     """,
     "clustered_dependencies": """
@@ -100,8 +100,8 @@ TABLES_SCHEMAS = {
         cluster_id INTEGER NOT NULL,
         
         PRIMARY KEY(clustered_dependency_id),
-        FOREIGN KEY(run_id, seed) REFERENCES run_seeds(run_id, seed),
-        CONSTRAINT check_cluster_algorithm CHECK(cluster_algorithm IN ('NeworkX-Louvain', 'IGraph-Leiden', 'SKNetwork-Louvain', 'SKNetwork-Leiden'))
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE,
+        CONSTRAINT check_cluster_algorithm CHECK(cluster_algorithm IN ('NeworkX-Louvain', 'IGraph-Leiden', 'SKNetwork-Louvain', 'SKNetwork-Leiden')),
         CONSTRAINT check_cluster_graph_mode CHECK(cluster_graph_mode IN ('FULL','SPLIT'))
     """,
     "modularity_scores": """
@@ -116,7 +116,7 @@ TABLES_SCHEMAS = {
         without_manual_clustering_modularity_score REAL DEFAULT 0.0,
         
         PRIMARY KEY(modularity_id),
-        FOREIGN KEY(run_id, seed) REFERENCES run_seeds(run_id, seed)
+        FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE
     """,
 }
 
