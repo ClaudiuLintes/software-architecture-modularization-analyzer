@@ -23,7 +23,7 @@ MAIN_CONFIG_PATH = PROJECT_ROOT / "src/main/resources/configs/python/mainConfig.
 RUN_PARAMETERS_PATH = (
     PROJECT_ROOT / "src/main/resources/configs/python/runParameters.json"
 )
-JAVA_JAR_PATH = PROJECT_ROOT / "build/libs/ProiectLicenta-1.0-all.jar"
+JAVA_JAR_PATH = PROJECT_ROOT / "JavaDependencyExtractor-1.0-all.jar"
 TEST_FILES_JSON_PATH = (
     PROJECT_ROOT / "src/main/resources/configs/python/availableTestFiles.json"
 )
