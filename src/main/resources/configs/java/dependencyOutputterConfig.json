@@ -10,5 +10,5 @@
   "maxNumberOfDependencies": -1,
   "runID": 0,
   "databaseBatchSize": 2000,
-  "databasePath": "src/main/resources/database/storage.db"
+  "databasePath": "OutputFiles/Database/storage.db"
 }

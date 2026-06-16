@@ -9,6 +9,9 @@ class ArgumentBuilder:
         with open(path, "r") as f:
             self.data = json.load(f)
 
+    def get_all_test_file_fullnames(self, fileType: str) -> list[str]:
+        return list(self.data[fileType].values())
+
     def get_file_with_version(self, fileName: str, fileType: str):
         if fileType not in self.data:
             raise ValueError("File type doesn't exist in the test file json")

@@ -1,11 +1,5 @@
 from pathlib import Path
 
-import os
-
-print("--- PATH DEBUGGING ---")
-print("Current Working Directory (CWD):", os.getcwd())
-print("----------------------")
-
 try:
     STARTING_DIRECTORY = Path(__file__).resolve().parent
 except NameError:
@@ -18,7 +12,7 @@ while PROJECT_ROOT != PROJECT_ROOT.parent:
     PROJECT_ROOT = PROJECT_ROOT.parent
 print("Project Root Directory:", PROJECT_ROOT)
 
-DATABASE_PATH = PROJECT_ROOT / "src/main/resources/database/storage.db"
+DATABASE_PATH = PROJECT_ROOT / "OutputFiles/Database/storage.db"
 MAIN_CONFIG_PATH = PROJECT_ROOT / "src/main/resources/configs/python/mainConfig.json"
 RUN_PARAMETERS_PATH = (
     PROJECT_ROOT / "src/main/resources/configs/python/runParameters.json"

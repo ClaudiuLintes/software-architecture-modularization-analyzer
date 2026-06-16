@@ -12,8 +12,8 @@ public class Main {
 
     public static void main(String[] args) {
         String configFilePath = "configs/java/dependencyOutputterConfig.json";
-        String inputFilePath = "dependency-finder.jar";
-        String runID="0";
+        String inputFilePath = "TestedFiles/gson-2.6.2.jar";
+        String runID="999999";
 
         if (args.length >=1 ) {
             inputFilePath = args[0];
@@ -39,8 +39,8 @@ public class Main {
         Config config = ConfigLoader.getConfig(configFilePath);
         config.setRunID(Long.parseLong(runID));
 
-        DependencyOutputter dependencyOutputter = new DependencyOutputterSQLite(config);
-        //DependencyOutputterCSV dependencyOutputter = new DependencyOutputterCSV(config);
+        //DependencyOutputter dependencyOutputter = new DependencyOutputterSQLite(config);
+        DependencyOutputterCSV dependencyOutputter = new DependencyOutputterCSV(config);
 
         DependencyProcessor dependencyProcessor = new DependencyProcessor(config);
         dependencyProcessor.processDependencies(inputFilePath,dependencyOutputter);

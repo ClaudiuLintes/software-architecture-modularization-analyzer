@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="jars">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/main/java/app/proiectlicenta/test_samples/jars/dependency-finder.jar!/" />
+      <root url="jar://$PROJECT_DIR$/main/java/app/proiectlicenta/test_samples/jars/FileCompresserBenchmark.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -5,10 +5,10 @@
   "discardInboundDependencies": false,
   "discardOutboundDependencies": false,
   "scoreDependencies": false,
-  "outputGroupMode": true,
+  "outputGroupMode": false,
   "maxNumberOfPackages": -1,
   "maxNumberOfDependencies": -1,
   "runID": 0,
   "databaseBatchSize": 2000,
-  "databasePath": "src/main/resources/database/storage.db"
+  "databasePath": "OutputFiles/Database/storage.db"
 }

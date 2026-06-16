@@ -187,6 +187,7 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                 }
                 processPackageDependencies(packageNode);
             }
+            System.out.println("Number of packages: "  + packageCounter);
             deinitializeDependencyProcessor();
         }
         catch (Exception e) {
