@@ -10,6 +10,7 @@ from sknetwork.clustering import Louvain
 from sknetwork.clustering import Leiden
 from pathlib import Path
 from utils.config_loader import Config
+from utils.step_utility import getSimpleID
 from utils.debug_utility import debug_print, warning_print
 from utils.paths import PROJECT_ROOT
 
@@ -60,6 +61,40 @@ class ClusterObject:
             )
         if self.algModularity is not None:
             self.modularityScoreDF["algorithm_modularity_score"] = self.algModularity
+
+
+def getClusterAlgorithmFromStepID(
+    stepID: str,
+):
+    simpleID = getSimpleID(stepID=stepID)
+
+    dictionary = {
+        "ManualNetworkXClusterer": "Default-Cluster",
+        "NetworkXLouvainClusterer": "NetworkX-Louvain",
+        "SKNetworkLouvainClusterer": "IGraph-Leiden",
+        "IGraphLeidenClusterer": "SKNetwork-Louvain",
+        "SKNetworkLeidenClusterer": "SKNetwork-Leiden",
+    }
+
+    return dictionary[simpleID]
+
+
+def getClusterGraphModeFromStepIDs(
+    stepID: str,
+    stepInputID: str,
+):
+    simpleID = getSimpleID(stepID=stepID)
+    simpleInputID = getSimpleID(stepID=stepInputID)
+
+    dictionary = {
+        "DependencyGrapher": "FULL",
+        "GraphSplitter": "SPLIT",
+    }
+
+    if simpleID == "ManualNetworkXClusterer":
+        return "DEFAULT"
+    else:
+        return dictionary[simpleInputID]
 
 
 def dataFrameToSKNetworkMatrix(

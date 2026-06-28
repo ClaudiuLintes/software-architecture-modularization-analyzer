@@ -2,13 +2,14 @@ from pipeline.base.pipeline_step import PipelineStep
 from utils.debug_utility import debug_print
 from utils.debug_utility import PLOT_FLAGS
 from utils.config_loader import Config
-from utils.step_utility import getSimpleID, getSimpleIDList
 from utils.clustering_utility import (
     dataFrameToSKNetworkMatrix,
     labelsToDataFrame,
     plotClusterGraph,
     getNetworkxClusterObject,
     addRejectedDataframeToCluster,
+    getClusterAlgorithmFromStepID,
+    getClusterGraphModeFromStepIDs,
 )
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -22,9 +23,14 @@ from sknetwork.clustering import Louvain, get_modularity
 class LouvainSKNetworkClusteringStep(PipelineStep):
     debugFlag = "SKNetworkLouvainClusterer"
 
-    def __init__(self, seed=1, *args, **kwargs):
-        self.seed = seed
+    def __init__(self, seed=1, saveClusterResults=True, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.seed = seed
+        self.saveClusterResults = saveClusterResults
+        self.clusterAlgorithm = getClusterAlgorithmFromStepID(stepID=self.stepID)
+        self.clusterGraphMode = getClusterGraphModeFromStepIDs(
+            stepID=self.stepID, stepInputID=self.stepInputsIDs[0]
+        )
 
     def clusterDataWithLouvain(self, approvedGraphDF, rejectedGraphDF):
         adjacencyMatrix, nodes, nodeIndex = dataFrameToSKNetworkMatrix(
@@ -86,7 +92,8 @@ class LouvainSKNetworkClusteringStep(PipelineStep):
         result["ClusteredDataframe"] = processedDependenciesDF
         resultAppend["ModularityScore"] = modularityScoreDF
 
-        self.step_save_data(result, seed=self.seed)
+        if self.saveClusterResults:
+            self.step_save_data(result, seed=self.seed)
         self.step_save_data(resultAppend, seed=self.seed, append=True)
 
         return result | resultAppend

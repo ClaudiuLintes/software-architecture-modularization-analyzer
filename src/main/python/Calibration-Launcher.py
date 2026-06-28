@@ -1,6 +1,7 @@
 import subprocess
 import itertools
-from concurrent.futures import ThreadPoolExecutor
+from tqdm.auto import tqdm
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from utils.paths import PYTHON_MAIN_PATH
 
@@ -34,6 +35,12 @@ parser.add_argument(
     help="Number of seeds to run for clustering algorithms",
 )
 
+parser.add_argument(
+    "--debug",
+    action="store_true",
+    help="Turn on debug mode",
+)
+
 args = parser.parse_args()
 
 
@@ -62,13 +69,14 @@ def generate_calibration_scenarios(file_name, starting_seed, number_of_seeds):
 
     for threshold, multiplier, weight, score, bonus in matrix_combinations:
         scenario = [
+            "--calibration-mode",
             "--file",
             str(file_name),
-            "--starting_seed",
+            "--starting-seed",
             str(starting_seed),
-            "--num_seeds",
+            "--num-seeds",
             str(number_of_seeds),
-            "-s_thresh",
+            "-s-thresh",
             str(threshold),
             "--mult-methods",
             str(multiplier[0]),
@@ -99,7 +107,7 @@ def generate_calibration_scenarios(file_name, starting_seed, number_of_seeds):
         ]
 
         parameter_sets.append(scenario)
-        print(f"Generated {len(parameter_sets)} scenarios")
+    print(f"Generated {len(parameter_sets)} scenarios")
 
     return parameter_sets
 
@@ -111,9 +119,14 @@ parametersSets = generate_calibration_scenarios(
 
 def run_pipeline_instance(args_list):
     command = [sys.executable, "-u", str(PYTHON_MAIN_PATH)] + args_list
-    print(f"Started pipeline instance with command {' '.join(command)}")
 
-    process = subprocess.run(command)
+    if args.debug:
+        print(f"Started pipeline instance with command {' '.join(command)}")
+
+    process = subprocess.run(
+        command,
+        stdout=subprocess.DEVNULL,
+    )
 
     if process.returncode == 0:
         return f"Pipeline instance finished successfuly"
@@ -121,9 +134,28 @@ def run_pipeline_instance(args_list):
         return f"Pipeline instance crashed with exit code {process.returncode}"
 
 
+results = []
+
+print("Running calibration scenarios...")
 with ThreadPoolExecutor(max_workers=4) as executor:
-    results = list(executor.map(run_pipeline_instance, parametersSets))
+    allTasks = {
+        executor.submit(run_pipeline_instance, scenario): scenario
+        for scenario in parametersSets
+    }
+
+    for task in tqdm(
+        as_completed(allTasks),
+        total=len(allTasks),
+        desc="Processing Scenarios",
+        leave=True,
+        unit="scenario",
+    ):
+        try:
+            result = task.result()
+            results.append(result)
+        except Exception as e:
+            results.append(f"Instance generated an exception: {e}")
 
 print("\n===Pipeline=Parallel=Execution=Results===")
-for result in results:
-    print(result)
+# for result in results:
+# print(result)

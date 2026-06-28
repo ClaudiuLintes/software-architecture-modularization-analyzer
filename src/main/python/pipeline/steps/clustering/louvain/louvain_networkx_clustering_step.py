@@ -6,6 +6,8 @@ from utils.clustering_utility import (
     plotClusterGraph,
     getNetworkxClusterObject,
     addRejectedDataframeToCluster,
+    getClusterAlgorithmFromStepID,
+    getClusterGraphModeFromStepIDs,
 )
 import pandas as pd
 import networkx as nx
@@ -16,9 +18,14 @@ import matplotlib.pyplot as plt
 class LouvainNetworkxClusteringStep(PipelineStep):
     debugFlag = "NetworkXLouvainClusterer"
 
-    def __init__(self, seed=1, *args, **kwargs):
-        self.seed = seed
+    def __init__(self, seed=1, saveClusterResults=True, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.seed = seed
+        self.saveClusterResults = saveClusterResults
+        self.clusterAlgorithm = getClusterAlgorithmFromStepID(stepID=self.stepID)
+        self.clusterGraphMode = getClusterGraphModeFromStepIDs(
+            stepID=self.stepID, stepInputID=self.stepInputsIDs[0]
+        )
 
     def clusterDataWithLouvain(self, approvedGraphDF, rejectedGraphDF):
         graph = nx.Graph()
@@ -82,7 +89,8 @@ class LouvainNetworkxClusteringStep(PipelineStep):
         result["ClusteredDataframe"] = processedDependenciesDF
         resultAppend["ModularityScore"] = modularityScoreDF
 
-        self.step_save_data(result, seed=self.seed)
+        if self.saveClusterResults:
+            self.step_save_data(result, seed=self.seed)
         self.step_save_data(resultAppend, seed=self.seed, append=True)
 
         return result | resultAppend

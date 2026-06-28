@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 from pipeline.initializers.database_init import initialize_database
@@ -19,6 +20,34 @@ from pipeline.pipeline_controller import PipelineController
 from pipeline.pipeline_builder import add_clustering_steps, add_preprocessing_steps
 
 
+def get_save_flags(args: argparse.Namespace):
+    # Default Mode -> Save only cluster data at the end
+    savePreprocessData = False
+    saveClusterData = True
+    saveClusterResults = True
+
+    # Calibration Mode -> Save only modularity scores at the end
+    if args.calibration_mode:
+        savePreprocessData = False
+        saveClusterData = True
+        saveClusterResults = False
+
+    # Integrity Mode -> Do not save anything (outside of the possible extracted data by running the extractor)
+    elif args.integrity_checker_mode:
+        savePreprocessData = False
+        saveClusterData = False
+        saveClusterResults = False
+
+    elif args.maintanance_mode:
+        savePreprocessData = True
+        saveClusterData = True
+        saveClusterResults = True
+
+    # Maintanance Mode -> Save everything for maintanance and analysis
+
+    return savePreprocessData, saveClusterData, saveClusterResults
+
+
 def add_pipeline_steps(
     pipeline: PipelineController,
     fileName: str,
@@ -27,6 +56,8 @@ def add_pipeline_steps(
     startingSeed: int,
     numberOfSeeds: int,
     savePreprocessData: bool = False,
+    saveClusterData: bool = True,
+    saveClusterResults: bool = True,
     loadFromPreviousStep: bool = True,
 ):
     pipeline = add_preprocessing_steps(
@@ -44,6 +75,8 @@ def add_pipeline_steps(
         runID=runID,
         startingSeed=startingSeed,
         numberOfSeeds=numberOfSeeds,
+        saveClusterData=saveClusterData,
+        saveClusterResults=saveClusterResults,
         loadFromPreviousStep=loadFromPreviousStep,
     )
     return pipeline
@@ -80,6 +113,10 @@ def main():
     print(f"Number of seeds: {args.num_seeds}")
     print(f"Split threshold: {args.split_threshold}")
     print(f"Debug mode: {args.debug}")
+    print(f"Run Extractor: {args.run_extractor}")
+    print(f"Calibartion Mode: {args.calibration_mode}")
+    print(f"Integrity Checker Mode: {args.integrity_checker_mode}")
+    print(f"Maintanance Mode: {args.maintanance_mode}")
     print("==================================")
 
     if utils.debug_utility.DEBUG:
@@ -95,7 +132,7 @@ def main():
 
     print(f"Run ID = [{runID}]")
 
-    if hasExtractedData is False or args.runExtractor is True:
+    if hasExtractedData is False or args.run_extractor is True:
         dependencyExtractor = JavaDependencyExtractorRunner(
             inputFile=args.filePath, runID=runID
         )
@@ -104,6 +141,8 @@ def main():
 
         update_extracted_data_flag(run_id=runID)
 
+    savePreprocessData, saveClusterData, saveClusterResults = get_save_flags(args=args)
+
     pipeline = add_pipeline_steps(
         pipeline=pipeline,
         fileName=fileName,
@@ -111,12 +150,14 @@ def main():
         runID=runID,
         startingSeed=args.starting_seed,
         numberOfSeeds=args.num_seeds,
-        savePreprocessData=True,
+        savePreprocessData=savePreprocessData,
+        saveClusterData=saveClusterData,
+        saveClusterResults=saveClusterResults,
         loadFromPreviousStep=True,
     )
 
     pipeline.run_pipeline()
-    pipeline.run_clustering()
+    pipeline.run_clustering(args=args)
 
     finish_run(run_id=runID)
 

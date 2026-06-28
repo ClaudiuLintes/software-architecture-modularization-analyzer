@@ -1,6 +1,5 @@
 from pipeline.base.pipeline_step import PipelineStep
 from utils.config_loader import Config
-from utils.step_utility import getSimpleID, getSimpleIDList
 from utils.debug_utility import debug_print
 from utils.debug_utility import PLOT_FLAGS
 from utils.clustering_utility import (
@@ -9,6 +8,8 @@ from utils.clustering_utility import (
     plotClusterGraph,
     getNetworkxClusterObject,
     addRejectedDataframeToCluster,
+    getClusterAlgorithmFromStepID,
+    getClusterGraphModeFromStepIDs,
 )
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -25,9 +26,14 @@ from sknetwork.visualization import visualize_graph, visualize_bigraph
 class LeidenSKNetworkClusteringStep(PipelineStep):
     debugFlag = "SKNetworkLeidenClusterer"
 
-    def __init__(self, seed=1, *args, **kwargs):
-        self.seed = seed
+    def __init__(self, seed=1, saveClusterResults=True, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.seed = seed
+        self.saveClusterResults = saveClusterResults
+        self.clusterAlgorithm = getClusterAlgorithmFromStepID(stepID=self.stepID)
+        self.clusterGraphMode = getClusterGraphModeFromStepIDs(
+            stepID=self.stepID, stepInputID=self.stepInputsIDs[0]
+        )
 
     def clusterDataWithLeiden(self, approvedGraphDF, rejectedGraphDF):
         adjacencyMatrix, nodes, node_index = dataFrameToSKNetworkMatrix(
@@ -92,7 +98,8 @@ class LeidenSKNetworkClusteringStep(PipelineStep):
         result["ClusteredDataframe"] = processedDependenciesDF
         resultAppend["ModularityScore"] = modularityScoreDF
 
-        self.step_save_data(result, seed=self.seed)
+        if self.saveClusterResults:
+            self.step_save_data(result, seed=self.seed)
         self.step_save_data(resultAppend, seed=self.seed, append=True)
 
         return result | resultAppend

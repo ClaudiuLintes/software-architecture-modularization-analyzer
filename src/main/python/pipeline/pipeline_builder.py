@@ -107,6 +107,8 @@ def add_clustering_steps(
     runID: int,
     startingSeed: int,
     numberOfSeeds: int,
+    saveClusterData: bool = True,
+    saveClusterResults: bool = True,
     loadFromPreviousStep: bool = True,
 ):
     steps = []
@@ -119,7 +121,8 @@ def add_clustering_steps(
         fileType=fileType,
         stepID="ManualNetworkXClusterer",
         stepInputsIDs=["DependencyGrapher-0"],
-        saveResults=True,
+        saveResults=saveClusterData,
+        saveClusterResults=saveClusterResults,
         loadFromPreviousStep=loadFromPreviousStep,
     )
 
@@ -136,7 +139,8 @@ def add_clustering_steps(
             stepID="NetworkXLouvainClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -151,7 +155,8 @@ def add_clustering_steps(
             stepID="SKNetworkLouvainClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -166,7 +171,8 @@ def add_clustering_steps(
             stepID="IGraphLeidenClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -181,7 +187,8 @@ def add_clustering_steps(
             stepID="SKNetworkLeidenClusterer",
             stepInputsIDs=["DependencyGrapher-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -196,7 +203,8 @@ def add_clustering_steps(
             stepID="NetworkXLouvainClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -211,7 +219,8 @@ def add_clustering_steps(
             stepID="SKNetworkLouvainClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -226,7 +235,8 @@ def add_clustering_steps(
             stepID="IGraphLeidenClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 
@@ -241,7 +251,8 @@ def add_clustering_steps(
             stepID="SKNetworkLeidenClusterer",
             stepInputsIDs=["GraphSplitter-0"],
             seed=seedIdx,
-            saveResults=True,
+            saveResults=saveClusterData,
+            saveClusterResults=saveClusterResults,
             loadFromPreviousStep=loadFromPreviousStep,
         )
 

@@ -6,6 +6,8 @@ from utils.clustering_utility import (
     plotClusterGraph,
     getNetworkxClusterObject,
     addRejectedDataframeToCluster,
+    getClusterAlgorithmFromStepID,
+    getClusterGraphModeFromStepIDs,
 )
 import pandas as pd
 import networkx as nx
@@ -16,8 +18,13 @@ import matplotlib.pyplot as plt
 class ManualNetworkxClusteringStep(PipelineStep):
     debugFlag = "ManualNetworkXClusterer"
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, saveClusterResults=True, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.saveClusterResults = saveClusterResults
+        self.clusterAlgorithm = getClusterAlgorithmFromStepID(stepID=self.stepID)
+        self.clusterGraphMode = getClusterGraphModeFromStepIDs(
+            stepID=self.stepID, stepInputID=self.stepInputsIDs[0]
+        )
 
     def getManuaPartition(self, dataframe: pd.DataFrame, graph: nx.Graph):
         partition = {}
@@ -93,7 +100,8 @@ class ManualNetworkxClusteringStep(PipelineStep):
         result["ClusteredDataframe"] = processedDependenciesDF
         resultAppend["ModularityScore"] = modularityScoreDF
 
-        self.step_save_data(result)
+        if self.saveClusterResults:
+            self.step_save_data(result)
         self.step_save_data(resultAppend, append=True)
 
         return result | resultAppend

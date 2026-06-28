@@ -16,10 +16,11 @@ def remove_threshold_type(value):
 
 def positive_float_type(value):
     fvalue = float(value)
-    if fvalue <= 0:
+    if fvalue < 0:
         raise argparse.ArgumentTypeError(
-            f"{value} is not a positive float. The value must be >0 "
+            f"{value} is not a positive float. The value must be >=0 "
         )
+    return fvalue
 
 
 class ArgumentBuilder:
@@ -29,6 +30,9 @@ class ArgumentBuilder:
 
     def get_all_test_file_fullnames(self, fileType: str) -> list[str]:
         return list(self.data[fileType].values())
+
+    def get_all_test_file_simplenames(self, fileType: str) -> list[str]:
+        return list(self.data[fileType].keys())
 
     def get_file_with_version(self, fileName: str, fileType: str):
         if fileType not in self.data:
@@ -80,8 +84,37 @@ class ArgumentBuilder:
         parser.add_argument(
             "--run-extractor",
             action="store_true",
-            dest="runExtractor",
             help="Enable running the extractor for the current run",
+        )
+
+        parser.add_argument(
+            "--score-dep-types",
+            action="store_true",
+            default=True,
+            dest="doScoreDependencyTypes",
+            help="Enable/Disable doScoreDependencyTypes",
+        )
+
+        # === Special Running Modes ===
+
+        specialModes = parser.add_mutually_exclusive_group(required=False)
+        specialModes.add_argument(
+            "--calibration-mode",
+            "-cm",
+            action="store_true",
+            help="Enable running the program for calibration (unnecessary data isn't stored (only store modularity scores))",
+        )
+        specialModes.add_argument(
+            "--integrity-checker-mode",
+            "-icm",
+            action="store_true",
+            help="Enable running the program for integrity checking (data is deleted after check is done)",
+        )
+        specialModes.add_argument(
+            "--maintanance-mode",
+            "--mm",
+            action="store_true",
+            help="Enable running the program in maintanance mode (save all data for analyizing it using an external tool)",
         )
 
         # === Extra Configuration ===
@@ -224,15 +257,6 @@ class ArgumentBuilder:
             default=1.0,
             dest="bonus_default",
             help="default class bonus",
-        )
-
-        # Root Level Variables
-        parser.add_argument(
-            "--score-dep-types",
-            action="store_true",
-            default=True,
-            dest="doScoreDependencyTypes",
-            help="Enable/Disable doScoreDependencyTypes",
         )
 
         return parser.parse_args()

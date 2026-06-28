@@ -1,9 +1,13 @@
+import time
+import argparse
+import pandas as pd
+import sys
+from tqdm import tqdm
+
 from utils.debug_utility import debug_print
 from utils.step_utility import getSimpleID
 from utils.config_loader import Config
 from pipeline.base.pipeline_step import PipelineStep
-import time
-from tqdm import tqdm
 
 
 class PipelineController:
@@ -27,9 +31,11 @@ class PipelineController:
     def add_clustering_steps(self, step):
         self.clusteringSteps.extend(step)
 
-    def run_pipeline(self, data: dict | None = None) -> dict:
+    def run_pipeline(self, data: dict | None = None):
 
-        for idx, step in enumerate(tqdm(self.steps, desc="Running Pipeline Steps")):
+        for idx, step in enumerate(
+            tqdm(self.steps, file=sys.stdout, desc="Running Pipeline Steps")
+        ):
 
             if not isinstance(step, PipelineStep):
                 raise TypeError(
@@ -54,9 +60,8 @@ class PipelineController:
             )
             self.pipelineData.update(data)
         debug_print(self.debugFlag, "Pipeline execution completed.")
-        return data
 
-    def run_clustering(self, data: dict | None = None) -> dict:
+    def run_clustering(self, args: argparse.Namespace, data: dict | None = None):
         clusterInputStepIDs = ["DependencyGrapher", "GraphSplitter"]
         clusterInputs = {}
         for stepID in clusterInputStepIDs:
@@ -85,8 +90,10 @@ class PipelineController:
         data["DependencyGrapher"] = graphData
         data["GraphSplitter"] = splitGraphData
 
+        integrityDataRows = []
+
         for idx, step in enumerate(
-            tqdm(self.clusteringSteps, desc="Running clustering steps")
+            tqdm(self.clusteringSteps, file=sys.stdout, desc="Running clustering steps")
         ):
             if not isinstance(step, PipelineStep):
                 raise TypeError(
@@ -97,11 +104,54 @@ class PipelineController:
                 self.debugFlag,
                 f"Running Clustering step {idx+1}: {step.__class__.__name__}",
             )
-            step.run(data[getSimpleID(step.stepInputsIDs[0])])
+            clusterData = step.run(data[getSimpleID(step.stepInputsIDs[0])])
+
+            if args.integrity_checker_mode:
+                integrityDataRows.append(
+                    {
+                        "cluster_algorithm": step.clusterAlgorithm,
+                        "cluster_graph_mode": step.clusterGraphMode,
+                        "number_of_nodes": len(clusterData["ClusteredDataframe"]),
+                    }
+                )
 
             debug_print(self.debugFlag, f"Completed step: {step.__class__.__name__}")
 
             debug_print(self.debugFlag, "Clustering execution completed.")
+
+        if args.integrity_checker_mode:
+            integrityDataframe = pd.DataFrame(integrityDataRows)
+            baseNumberOfNodes = int(
+                integrityDataframe.loc[
+                    integrityDataframe["cluster_algorithm"] == "Default-Cluster",
+                    "number_of_nodes",
+                ].item()
+            )
+            print(f"[I] Running Integrity Checker")
+            print(
+                f"[I] Base Network Extraction: {baseNumberOfNodes} Unique Classes Identified"
+            )
+            print(f"[I] Running Check on available Community Detection Algorithm...")
+            passedIdx = 0
+            nodeLoss = 0
+            for idx, row in integrityDataframe.iterrows():
+                algorithmStatus = f"   -> {row.cluster_algorithm} [{row.cluster_graph_mode}] Complete."
+                resultStatus = "FAILED"
+                if row.number_of_nodes == baseNumberOfNodes:
+                    resultStatus = "PASSED"
+                    passedIdx = passedIdx + 1
+                nodeLoss = baseNumberOfNodes - row.number_of_nodes
+                print(
+                    f"{algorithmStatus:<50} [Found Nodes: {row.number_of_nodes} / {baseNumberOfNodes}] -> {resultStatus}"
+                )
+            if passedIdx == idx + 1:
+                print(
+                    f"[SUCCESS] Node Clustering Invariance verified. Pipeline data loss = {nodeLoss}"
+                )
+            else:
+                print(
+                    f"[FAIL] Node Clustering Invariance has failed. Pipeline data loss = {nodeLoss}"
+                )
 
     def run_single_step(
         self,

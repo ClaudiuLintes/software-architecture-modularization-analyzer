@@ -19,7 +19,6 @@ class ClassScoringStep(PipelineStep):
         )
         self.dependencyScoreWeights = self.runConfig.getDependencyScoreWeights()
 
-
     def groupAndGetAddImportance(self, dependencies: dict[str, pd.DataFrame]):
         processed = {}
 
