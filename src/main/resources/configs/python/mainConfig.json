@@ -14,6 +14,9 @@
             "DependencyExtractorInboundOnly": {
                 "InboundDependenciesDataframe": "InboundDependencies"
             },
+            "DependencyExtractorOutboundOnly": {
+                "OutboundDependenciesDataframe": "OutboundDependencies"
+            },
             "RunInitializationStep": {
                 "RunInitializationDataframe": ""
             },
@@ -25,6 +28,9 @@
             "DataCleaningStepInboundOnly": {
                 "InboundDependenciesDataframe": "InboundDependencies"
             },
+            "DataCleaningStepOutboundOnly": {
+                "OutboundDependenciesDataframe": "OutboundDependencies"
+            },
             "ClassScoringStep": {
                 "ClassScoringDataframe": ""
             },
@@ -34,6 +40,10 @@
             "GraphSplitter": {
                 "ApprovedGraphedDataframe": "ApprovedGraphedData",
                 "RejectedGraphedDataframe": "RejectedGraphedData"
+            },
+            "ManualNetworkXClusterer": {
+                "ClusteredDataframe": "ManualNetworkx",
+                "ModularityScore": "ModularityScore"
             },
             "NetworkXLouvainClusterer": {
                 "ClusteredDataframe": "NetworkxLouvain",
@@ -61,6 +71,7 @@
             "ClassScoringStep": "ClassScoringData",
             "DependencyGrapher": "GraphedData",
             "GraphSplitter": "GraphSplitedData",
+            "ManualNetworkXClusterer": "ClusteredData",
             "NetworkXLouvainClusterer": "ClusteredData",
             "SKNetworkLouvainClusterer": "ClusteredData",
             "IGraphLeidenClusterer": "ClusteredData",
@@ -118,6 +129,13 @@
                     "split_value": "INBOUND"
                 }
             },
+            "DependencyExtractorOutboundOnly": {
+                "OutboundDependenciesDataframe": {
+                    "table_alias": "extracted_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "OUTBOUND"
+                }
+            },
             "DataValidationStep": {
                 "DependencyValidationDataframe": {
                     "table_alias": "validation_results",
@@ -149,6 +167,13 @@
                     "split_value": "INBOUND"
                 }
             },
+            "DataCleaningStepOutboundOnly": {
+                "OutboundDependenciesDataframe": {
+                    "table_alias": "cleaned_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "OUTBOUND"
+                }
+            },
             "ClassScoringStep": {
                 "ClassScoringDataframe": {
                     "table_alias": "class_scoring",
@@ -173,6 +198,18 @@
                     "table_alias": "graph_split_dependencies",
                     "split_column": "split_status",
                     "split_value": "REJECTED"
+                }
+            },
+            "ManualNetworkXClusterer": {
+                "ClusteredDataframe": {
+                    "table_alias": "clustered_dependencies",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "Default-Cluster"
+                },
+                "ModularityScore": {
+                    "table_alias": "modularity_scores",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "Default-Cluster"
                 }
             },
             "NetworkXLouvainClusterer": {

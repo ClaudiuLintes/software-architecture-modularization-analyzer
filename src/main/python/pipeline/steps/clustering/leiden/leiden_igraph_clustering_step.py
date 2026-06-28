@@ -69,6 +69,7 @@ class LeidenIGraphClusteringStep(PipelineStep):
         mergedClusterObject, newClusteredDF = addRejectedDataframeToCluster(
             clusterObject=clusterObject,
             clusteredDF=clusteredDF,
+            approvedGraphDF=approvedGraphDF,
             rejectedGraphDF=rejectedGraphDF,
         )
 

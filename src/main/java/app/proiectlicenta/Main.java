@@ -12,7 +12,7 @@ public class Main {
 
     public static void main(String[] args) {
         String configFilePath = "configs/java/dependencyOutputterConfig.json";
-        String inputFilePath = "TestedFiles/gson-2.6.2.jar";
+        String inputFilePath = "JavaDependencyExtractor-1.0-all.jar";
         String runID="999999";
 
         if (args.length >=1 ) {

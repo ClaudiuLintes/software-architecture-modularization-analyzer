@@ -5,9 +5,13 @@ import igraph as ig
 import numpy as np
 import matplotlib.pyplot as plt
 import community as community_louvain
+import leidenalg
+from sknetwork.clustering import Louvain
+from sknetwork.clustering import Leiden
+from pathlib import Path
 from utils.config_loader import Config
-from utils.step_utility import getSimpleID
-from utils.debug_utility import debug_print
+from utils.debug_utility import debug_print, warning_print
+from utils.paths import PROJECT_ROOT
 
 config = Config()
 debugFlag = "ClusteringUtility"
@@ -146,104 +150,196 @@ def getNetworkxClusterObject(
     return clusterObject
 
 
-def _getRejectedDataframe(clusteredDF, rejectedGraphDF, levels=3):
-    knownClusters = clusteredDF[["class_name", "cluster_id"]].drop_duplicates()
-
-    processedDataframeParts = []
-
-    currentRejectedDF = rejectedGraphDF.drop(
-        columns=["total_score", "unique_methods_score"]
+def _getRejectedDataframe(
+    clusteredDF,
+    approvedGraphDF,
+    rejectedGraphDF,
+    levels=50,
+):
+    # Initialization of the 3 main datastructures, simple clusterDF, entire graph and set of all the nodes inside the graph
+    knownClusteredDF = clusteredDF[["class_name", "cluster_id"]].copy()
+    fullGraphDF = pd.concat([approvedGraphDF, rejectedGraphDF], ignore_index=True)
+    allNodes = set(fullGraphDF["current_class_name"].unique()) | set(
+        fullGraphDF["dependency_class_name"].unique()
     )
 
-    for i in range(levels):
-        # Stop if we don't have any rejected classes left or we reach the level limit
-        if currentRejectedDF.empty:
+    # Main Loop used for the situation when there are unclustered nodes (isolated islands)
+    while True:
+        # The base limited level loop that goes through all the edges and readds the cluster_id based on the general cluster_id score, picking the biggest one
+        for level in range(levels):
+            knownNodeMap = dict(
+                zip(knownClusteredDF["class_name"], knownClusteredDF["cluster_id"])
+            )
+            unassignedNodes = allNodes - set(knownNodeMap.keys())
+
+            # Stop this level execution if everything is clustered
+            if not unassignedNodes:
+                break
+
+            # Map known clusters to both sides of all edges
+            clusteredEdges = fullGraphDF.copy()
+            clusteredEdges["current_cluster"] = clusteredEdges[
+                "current_class_name"
+            ].map(knownNodeMap)
+            clusteredEdges["dependency_cluster"] = clusteredEdges[
+                "dependency_class_name"
+            ].map(knownNodeMap)
+
+            # Bidirectional voting aggregation
+
+            # Get possible outbound uses of rejected classes
+            # [eg. Teacher -> GradingBook,Course ,Teacher uses approved nodes,
+            # where Teacher is current_class_name in removedDF leading to connections]
+            outboundPull = clusteredEdges[
+                clusteredEdges["current_cluster"].isna()
+                & clusteredEdges["dependency_cluster"].notna()
+            ].copy()
+            outboundVotes = (
+                outboundPull.groupby(["current_class_name", "dependency_cluster"])[
+                    "final_score"
+                ]
+                .sum()
+                .reset_index()
+            )
+            outboundVotes.columns = ["class_name", "cluster_id", "cluster_vote_weight"]
+
+            # Get possible removed abstracts and utilites for approved objects [eg. Staff <- Teacher,
+            # Staff's only use, where Staff in current_class_name in removedDF]
+            inboundPull = clusteredEdges[
+                clusteredEdges["dependency_cluster"].isna()
+                & clusteredEdges["current_cluster"].notna()
+            ].copy()
+            inboundVotes = (
+                inboundPull.groupby(["dependency_class_name", "current_cluster"])[
+                    "final_score"
+                ]
+                .sum()
+                .reset_index()
+            )
+            inboundVotes.columns = ["class_name", "cluster_id", "cluster_vote_weight"]
+
+            combinedVotes = pd.concat([outboundVotes, inboundVotes], ignore_index=True)
+
+            # If standard expansion has stalled out on this wave, break out to check for islands
+            if combinedVotes.empty:
+                break
+
+            totalVotes = (
+                combinedVotes.groupby(["class_name", "cluster_id"])[
+                    "cluster_vote_weight"
+                ]
+                .sum()
+                .reset_index()
+            )
+            idxMax = totalVotes.groupby("class_name")["cluster_vote_weight"].idxmax()
+            newAssignedNodes = totalVotes.loc[
+                idxMax, ["class_name", "cluster_id"]
+            ].copy()
+
+            knownClusteredDF = pd.concat(
+                [knownClusteredDF, newAssignedNodes], ignore_index=True
+            )
+
+        # Starting the isolation node verification & recovery
+
+        # Check if there are any remaining unassigned nodes
+        currentMappedNodes = set(knownClusteredDF["class_name"].unique())
+        strandedNodes = allNodes - currentMappedNodes
+
+        # If we don't have any strandedNodes we finnaly stop
+        if not strandedNodes:
             break
 
-        mergedDF = currentRejectedDF.merge(
-            knownClusters.rename(
-                columns={
-                    "class_name": "dependency_class_name",
-                    "cluster_id": "cluster_id",
-                }
-            ),
-            on="dependency_class_name",
-            how="left",
+        # Discover the highest cluster ID currently used across the framework
+        currentMaxID = 0
+        if not knownClusteredDF.empty:
+            currentMaxID = int(knownClusteredDF["cluster_id"].max())
+        newIslandID = currentMaxID + 1
+
+        # Pick the first stranded node to act as a rootNode for this disconnected island
+        rootNode = list(strandedNodes)[0]
+
+        # Add the starting rootNode into the cluster tracking array
+        newIslandDF = pd.DataFrame(
+            [{"class_name": rootNode, "cluster_id": newIslandID}]
         )
-
-        foundCondition = mergedDF["cluster_id"].notna()
-        currentFound = mergedDF[foundCondition].copy()
-        currentRejectedDF = mergedDF[~foundCondition].drop(columns=["cluster_id"])
-
-        # Stop if we don't find anything
-        if currentFound.empty:
-            break
+        knownClusteredDF = pd.concat([knownClusteredDF, newIslandDF], ignore_index=True)
 
         debug_print(
             debugFlag,
-            f"At level {i} | Found {len(currentFound)} classes | Rejected {len(currentRejectedDF)} classes",
+            f"[Island Discovery] Added a rootNode as a start to an island '{rootNode}' into a brand new cluster with ClusterID [{newIslandID}]",
         )
+        # Then the main loop continues, entering the for loop againg to find neighbours for the new island rootNode, and after find other possible islands
 
-        # Get Clusterscore for each cluster for each class
-        currentFound["clusterScore"] = currentFound.groupby(
-            ["current_class_name", "cluster_id"]
-        )["final_score"].transform("sum")
+    final_node_map = dict(
+        zip(knownClusteredDF["class_name"], knownClusteredDF["cluster_id"])
+    )
 
-        # Keep only the clusters with biggest score
-        maxClusterScores = currentFound.groupby("current_class_name")[
-            "clusterScore"
-        ].transform("max")
-        topClustersDF = currentFound[currentFound["clusterScore"] == maxClusterScores]
+    finalGraphDF = fullGraphDF.copy()
+    finalGraphDF["current_cluster_id"] = finalGraphDF["current_class_name"].map(
+        final_node_map
+    )
+    finalGraphDF["dependency_cluster_id"] = finalGraphDF["dependency_class_name"].map(
+        final_node_map
+    )
 
-        # Keep only the row/rows with strongest dependency (neighbours)
-        maxScores = topClustersDF.groupby(["current_class_name", "cluster_id"])[
-            "final_score"
-        ].transform("max")
-        processedCurrentDF = topClustersDF[
-            topClustersDF["final_score"] == maxScores
-        ].reset_index(drop=True)
+    debug_print(debugFlag, f"\n--- Manual Node Readding Complete ---")
+    debug_print(debugFlag, f"Total Graph System Nodes: {len(allNodes)}")
+    debug_print(
+        debugFlag,
+        f"Final Mapped Cluster Count: {knownClusteredDF['cluster_id'].nunique()}",
+    )
 
-        # Save the result from this level
-        processedDataframeParts.append(processedCurrentDF)
+    finalGraphDF = finalGraphDF.rename(columns={"current_cluster_id": "cluster_id"})
 
-        newClusters = (
-            processedCurrentDF[["current_class_name", "cluster_id"]]
-            .rename(
-                columns={"current_class_name": "class_name", "cluster_id": "cluster_id"}
-            )
-            .drop_duplicates()
-        )
+    outputColumns = [
+        "current_class_name",
+        "dependency_class_name",
+        "final_score",
+        "cluster_id",
+    ]
 
-        knownClusters = pd.concat([knownClusters, newClusters]).drop_duplicates(
-            subset=["class_name"]
-        )
-    if not processedDataframeParts:
-        return None
-    return pd.concat(processedDataframeParts).reset_index(drop=True), knownClusters
+    finalGraphDF = finalGraphDF[outputColumns].copy()
+
+    return finalGraphDF, knownClusteredDF
 
 
 def addRejectedDataframeToCluster(
-    clusterObject: ClusterObject, clusteredDF, rejectedGraphDF=None
+    clusterObject: ClusterObject,
+    clusteredDF,
+    approvedGraphDF,
+    rejectedGraphDF=None,
 ):
 
     if rejectedGraphDF is None:
+        if clusterObject.clusterAlgorithm == "Default-Cluster":
+            clusteredDF.insert(0, "cluster_algorithm", clusterObject.clusterAlgorithm)
+            clusterObject.clusterType = "DEFAULT"
+            clusteredDF.insert(1, "cluster_graph_mode", "DEFAULT")
+            return clusterObject, clusteredDF
         clusteredDF.insert(0, "cluster_algorithm", clusterObject.clusterAlgorithm)
+        clusterObject.clusterType = "FULL"
         clusteredDF.insert(1, "cluster_graph_mode", "FULL")
         return clusterObject, clusteredDF
 
     processedRejectedDF, newClusteredDF = _getRejectedDataframe(
-        clusteredDF=clusteredDF, rejectedGraphDF=rejectedGraphDF
+        clusteredDF=clusteredDF,
+        approvedGraphDF=approvedGraphDF,
+        rejectedGraphDF=rejectedGraphDF,
     )
 
     for _, row in processedRejectedDF.iterrows():
         source = row["current_class_name"]
         destination = row["dependency_class_name"]
         weight = row["final_score"]
-        clusterID = row["cluster_id"]
 
         clusterObject.graph.add_edge(source, destination, weight=weight)
 
-        clusterObject.partition[source] = clusterID
+    for _, row in newClusteredDF.iterrows():
+        node_name = row["class_name"]
+        clusterID = row["cluster_id"]
+
+        clusterObject.partition[node_name] = int(clusterID)
 
     graph = clusterObject.graph
     partition = clusterObject.partition
@@ -273,7 +369,7 @@ def plotClusterGraph(clusterObject: ClusterObject, title="Cluster Visualization"
     algModularity = clusterObject.algModularity
 
     pos = nx.spring_layout(graph, seed=42)
-    cluster_ids = [partition[node] for node in graph.nodes()]
+    cluster_ids = [int(partition[node]) for node in graph.nodes()]
 
     num_clusters = max(cluster_ids) + 1
     cmap = plt.cm.get_cmap("tab20", num_clusters)

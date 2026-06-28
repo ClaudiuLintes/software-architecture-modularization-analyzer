@@ -18,6 +18,8 @@ TABLES_SCHEMAS = {
         dependency_id INTEGER,
         run_id INTEGER NOT NULL,
         origin_run_id INTEGER,
+        default_cluster_id INTEGER NOT NULL,
+        current_package_name TEXT NOT NULL,
         current_class_name TEXT NOT NULL,
         dependency_class_name TEXT NOT NULL,
         dependency_feature_name TEXT,
@@ -35,6 +37,8 @@ TABLES_SCHEMAS = {
         dependency_id INTEGER NOT NULL,
         run_id INTEGER NOT NULL,
         origin_run_id INTEGER,
+        default_cluster_id INTEGER NOT NULL,
+        current_package_name TEXT NOT NULL,
         current_class_name TEXT NOT NULL,
         dependency_class_name TEXT NOT NULL,
         dependency_feature_name TEXT,
@@ -64,6 +68,8 @@ TABLES_SCHEMAS = {
         graphed_dependency_id INTEGER,
         run_id INTEGER NOT NULL,
         origin_run_id INTEGER,
+        default_cluster_id INTEGER NOT NULL,
+        current_package_name TEXT NOT NULL,
         current_class_name TEXT NOT NULL,
         dependency_class_name TEXT NOT NULL,
         total_score REAL,
@@ -75,10 +81,11 @@ TABLES_SCHEMAS = {
     """,
     "graph_split_dependencies": """
         split_dependency_id INTEGER,
-        graphed_dependency_id INTEGER,
         origin_run_id INTEGER,
         run_id INTEGER NOT NULL,
         split_status TEXT NOT NULL,
+        default_cluster_id INTEGER NOT NULL,
+        current_package_name TEXT NOT NULL,
         current_class_name TEXT NOT NULL,
         dependency_class_name TEXT NOT NULL,
         total_score REAL,
@@ -93,7 +100,7 @@ TABLES_SCHEMAS = {
         clustered_dependency_id INTEGER,
         run_id INTEGER NOT NULL,
         origin_run_id INTEGER,
-        seed INTEGER NOT NULL,
+        seed INTEGER ,
         cluster_algorithm TEXT NOT NULL,
         cluster_graph_mode TEXT NOT NULL,
         class_name TEXT NOT NULL,
@@ -101,14 +108,14 @@ TABLES_SCHEMAS = {
         
         PRIMARY KEY(clustered_dependency_id),
         FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE,
-        CONSTRAINT check_cluster_algorithm CHECK(cluster_algorithm IN ('NeworkX-Louvain', 'IGraph-Leiden', 'SKNetwork-Louvain', 'SKNetwork-Leiden')),
-        CONSTRAINT check_cluster_graph_mode CHECK(cluster_graph_mode IN ('FULL','SPLIT'))
+        CONSTRAINT check_cluster_algorithm CHECK(cluster_algorithm IN ('Default-Cluster','NetworkX-Louvain', 'IGraph-Leiden', 'SKNetwork-Louvain', 'SKNetwork-Leiden')),
+        CONSTRAINT check_cluster_graph_mode CHECK(cluster_graph_mode IN ('DEFAULT','FULL','SPLIT'))
     """,
     "modularity_scores": """
         modularity_id INTEGER,
         run_id INTEGER NOT NULL,
         origin_run_id INTEGER,
-        seed INTEGER NOT NULL,
+        seed INTEGER ,
         cluster_algorithm TEXT NOT NULL,
         cluster_graph_mode TEXT NOT NULL,
         modularity_score REAL,
@@ -117,6 +124,8 @@ TABLES_SCHEMAS = {
         
         PRIMARY KEY(modularity_id),
         FOREIGN KEY(run_id) REFERENCES pipeline_runs(run_id) ON DELETE CASCADE
+        CONSTRAINT check_cluster_algorithm CHECK(cluster_algorithm IN ('Default-Cluster','NetworkX-Louvain', 'IGraph-Leiden', 'SKNetwork-Louvain', 'SKNetwork-Leiden')),
+        CONSTRAINT check_cluster_graph_mode CHECK(cluster_graph_mode IN ('DEFAULT','FULL','SPLIT'))
     """,
 }
 
@@ -124,6 +133,7 @@ TABLES_SCHEMAS = {
 def initialize_database():
     connection = sqlite3.connect(DATABASE_PATH, timeout=60)
     connection.execute("PRAGMA journal_mode=WAL;")
+    connection.execute("PRAGMA foreign_keys=ON;")
     cursor = connection.cursor()
 
     for table_name, schema in TABLES_SCHEMAS.items():

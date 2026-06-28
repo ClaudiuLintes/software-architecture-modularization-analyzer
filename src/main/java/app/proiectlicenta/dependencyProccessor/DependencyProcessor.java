@@ -5,7 +5,10 @@ import app.proiectlicenta.output.DependencyOutputter;
 import app.proiectlicenta.output.enums.DependencyType;
 import app.proiectlicenta.output.enums.OutputDependencyType;
 import app.proiectlicenta.output.objects.DependencyOutput;
-import com.jeantessier.dependency.*;
+import com.jeantessier.dependency.Node;
+import com.jeantessier.dependency.ClassNode;
+import com.jeantessier.dependency.FeatureNode;
+import com.jeantessier.dependency.PackageNode;
 
 public class DependencyProcessor extends AbstractDependencyProcessor {
     public DependencyProcessor(Config config) {
@@ -44,7 +47,7 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
         }
     }
 
-    private void processClassDependencies(ClassNode classNode){
+    private void processClassDependencies(ClassNode classNode,String packageName, int packageID){
         if(config.isDebug()) {
             System.out.println("Class");
             System.out.println("    " + classNode.getName());
@@ -61,7 +64,7 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                     if(config.isDebug()) {
                         System.out.println("        ->" + node.getName());
                     }
-                    dependencyOutputter.output(new DependencyOutput(config,classNode.getName(),node.getName(),"OUTBOUND", DependencyType.EXTENDS_RELATION,""), OutputDependencyType.OUTBOUND);
+                    dependencyOutputter.output(new DependencyOutput(config,packageID,packageName,classNode.getName(),node.getName(),"OUTBOUND", DependencyType.EXTENDS_RELATION,""), OutputDependencyType.OUTBOUND);
                 }
             }
         }
@@ -77,13 +80,13 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                     if(config.isDebug()) {
                         System.out.println("        <-" + node.getName());
                     }
-                    dependencyOutputter.output(new DependencyOutput(config,classNode.getName(),node.getName(),"INBOUND", DependencyType.EXTENDS_RELATION,""),OutputDependencyType.INBOUND);
+                    dependencyOutputter.output(new DependencyOutput(config,packageID,packageName,classNode.getName(),node.getName(),"INBOUND", DependencyType.EXTENDS_RELATION,""),OutputDependencyType.INBOUND);
                 }
             }
         }
     }
 
-    private void processFeatureDependencies(ClassNode classNode){
+    private void processFeatureDependencies(ClassNode classNode,String packageName,int packageID){
         if(config.isDebug()) {
             System.out.println("Features");
         }
@@ -108,7 +111,7 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                         }
                         // skip java package classes
                         if(((FeatureNode) node).getClassNode().getName().equals(classNode.getName())) {
-                            dependencyOutputter.output(new DependencyOutput(config,classNode.getName(),((FeatureNode) node).getClassNode().getName(),"SELF", getFeatureDependencyType(node),featureNode.getName()),OutputDependencyType.SELF);
+                            dependencyOutputter.output(new DependencyOutput(config,packageID,packageName,classNode.getName(),((FeatureNode) node).getClassNode().getName(),"SELF", getFeatureDependencyType(node),featureNode.getName()),OutputDependencyType.SELF);
                             continue;
                         }
                         // skip self dependencies
@@ -116,7 +119,7 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                             System.out.println("        ->" + node.getName());
                             System.out.println("    FeatureClass: "+((FeatureNode) node).getClassNode().getName());
                         }
-                        dependencyOutputter.output(new DependencyOutput(config,classNode.getName(),((FeatureNode) node).getClassNode().getName(),"OUTBOUND", getFeatureDependencyType(node),featureNode.getName()),OutputDependencyType.OUTBOUND);
+                        dependencyOutputter.output(new DependencyOutput(config,packageID,packageName,classNode.getName(),((FeatureNode) node).getClassNode().getName(),"OUTBOUND", getFeatureDependencyType(node),featureNode.getName()),OutputDependencyType.OUTBOUND);
                     }
                 }
             }
@@ -139,14 +142,14 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                             System.out.println("        ->" + node.getName());
                             System.out.println("    FeatureClass: "+((FeatureNode) node).getClassNode().getName());
                         }
-                        dependencyOutputter.output(new DependencyOutput(config,classNode.getName(),((FeatureNode) node).getClassNode().getName(),"INBOUND", getFeatureDependencyType(node),featureNode.getName()),OutputDependencyType.INBOUND);
+                        dependencyOutputter.output(new DependencyOutput(config,packageID,packageName,classNode.getName(),((FeatureNode) node).getClassNode().getName(),"INBOUND", getFeatureDependencyType(node),featureNode.getName()),OutputDependencyType.INBOUND);
                     }
                 }
             }
         }
     }
 
-    private void processPackageDependencies(PackageNode packageNode){
+    private void processPackageDependencies(PackageNode packageNode,int packageID){
         if(config.isDebug()) {
             System.out.println("==========================================================");
             System.out.println("Package: " + packageNode.getName());
@@ -161,9 +164,9 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
             {
                 continue;
             }
-            processClassDependencies(classNode);
+            processClassDependencies(classNode,packageNode.getName(),packageID);
 
-            processFeatureDependencies(classNode);
+            processFeatureDependencies(classNode,packageNode.getName(),packageID);
         }
 
         if(config.isDebug()) {
@@ -172,11 +175,12 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
     }
 
     @Override
-    public void processDependencies(String inputFilesName, DependencyOutputter dependencyOutputter)
+    public void processDependencies(String inputFileName, DependencyOutputter dependencyOutputter)
     {
         try {
-            initializeDependencyProcessor(inputFilesName, dependencyOutputter);
+            initializeDependencyProcessor(inputFileName, dependencyOutputter);
             int packageCounter = 0;
+            int processedPackageCounter = 0;
             for (PackageNode packageNode : mainNodeFactory.getPackages().values()) {
                 packageCounter++;
                 if (config.getMaxNumberOfPackages() > 0 && packageCounter > config.getMaxNumberOfDependencies()) {
@@ -185,9 +189,11 @@ public class DependencyProcessor extends AbstractDependencyProcessor {
                 if(config.isSkipDefaultClasses()&&(packageNode.getName().startsWith("java.")||packageNode.getName().startsWith("javax."))) {
                     continue; // Skip default java & javafx packages
                 }
-                processPackageDependencies(packageNode);
+                processPackageDependencies(packageNode,processedPackageCounter);
+                processedPackageCounter++;
             }
             System.out.println("Number of packages: "  + packageCounter);
+            System.out.println("Number of processed packages: "  + processedPackageCounter);
             deinitializeDependencyProcessor();
         }
         catch (Exception e) {

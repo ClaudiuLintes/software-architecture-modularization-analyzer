@@ -17,9 +17,6 @@ from IPython.display import SVG
 import numpy as np
 
 from sknetwork.clustering import Louvain, get_modularity
-from sknetwork.linalg import normalize
-from sknetwork.utils import get_membership
-from sknetwork.visualization import visualize_graph, visualize_bigraph
 
 
 class LouvainSKNetworkClusteringStep(PipelineStep):
@@ -55,6 +52,7 @@ class LouvainSKNetworkClusteringStep(PipelineStep):
         mergedClusterObject, newClusteredDF = addRejectedDataframeToCluster(
             clusterObject=clusterObject,
             clusteredDF=clusteredDF,
+            approvedGraphDF=approvedGraphDF,
             rejectedGraphDF=rejectedGraphDF,
         )
 

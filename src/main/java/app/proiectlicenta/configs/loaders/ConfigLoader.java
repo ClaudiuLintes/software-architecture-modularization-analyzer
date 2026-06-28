@@ -23,7 +23,7 @@ public class ConfigLoader {
         config.setMaxNumberOfPackages(-1);
         config.setRunID(0);
         config.setDatabaseBatchSize(2000);
-        config.setDatabasePath("src/main/resources/database/storage.db");
+        config.setDatabasePath("OutputFiles/Database/storage.db");
         return config;
     }
 

@@ -15,7 +15,60 @@ class DataCleaningStep(PipelineStep):
         self.runConfig = RunConfig(run_id=self.runID)
 
     def cleanClassName(self, className: str):
-        return re.split(r"[\$\[]", className)[0]
+        cleanedClassName = (
+            className.replace("[", "").replace("]", "").replace("L", "", 1)
+            if className.startswith("[")
+            else className
+        )
+        # Remove extra details for array classes of type [L...] eg. [Lcom.test.Class]
+
+        cleanedClassName = cleanedClassName.rstrip("[]")
+        # Remove extra details for array classes of type Class[]
+
+        # Keep any proxy generated classes as they are
+        if "$$" in cleanedClassName:
+            return cleanedClassName
+
+        # Remove extra details from inner classes (custom or anonymous)
+        match_value = re.match(r"^([^$]+)\$[0-9a-zA-Z_]+", cleanedClassName)
+        if match_value:
+            return match_value.group(1)
+
+        return cleanedClassName
+
+    def removeNewSelfdependencies(self, dependencies: dict[str, pd.DataFrame]):
+        outboundDF = dependencies["OutboundDependenciesDataframe"]
+        outboundMask = (
+            outboundDF["current_class_name"] == outboundDF["dependency_class_name"]
+        )
+        selfOutboundDependenciesDF = outboundDF[outboundMask]
+
+        inboundDF = dependencies["InboundDependenciesDataframe"]
+        inboundMask = (
+            inboundDF["current_class_name"] == inboundDF["dependency_class_name"]
+        )
+        selfInboundDependenciesDF = inboundDF[inboundMask]
+
+        dependencies["OutboundDependenciesDataframe"] = outboundDF[~outboundMask]
+
+        dependencies["InboundDependenciesDataframe"] = inboundDF[~inboundMask]
+
+        allFoundSelfDependenciesDF = pd.concat(
+            [selfOutboundDependenciesDF, selfInboundDependenciesDF], ignore_index=True
+        )
+
+        allFoundSelfDependenciesDF["dependency_type"] = "SELF"
+
+        if not allFoundSelfDependenciesDF.empty:
+            mergedSelfDependencies = pd.concat(
+                [
+                    dependencies["SelfDependenciesDataframe"],
+                    allFoundSelfDependenciesDF,
+                ],
+                ignore_index=True,
+            )
+            dependencies["SelfDependenciesDataframe"] = mergedSelfDependencies
+        return dependencies
 
     def cleanData(self, dependencies: dict[str, pd.DataFrame]):
         cleaned = {}
@@ -61,6 +114,8 @@ class DataCleaningStep(PipelineStep):
             dependencies[dependencyType] = dependencyDF[originalColumns]
 
         cleaned = dict(zip(dependenciesKeys, dependencies.values()))
+
+        cleaned = self.removeNewSelfdependencies(dependencies=cleaned)
 
         return cleaned
 

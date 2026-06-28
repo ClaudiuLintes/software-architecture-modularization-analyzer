@@ -40,6 +40,22 @@ class GraphSplitterStep(PipelineStep):
         importantClassesDF.insert(0, "split_status", "APPROVED")
         unimportantClassesDF.insert(0, "split_status", "REJECTED")
 
+        sources = set(graphedDF["current_class_name"].unique())
+        destination = set(graphedDF["dependency_class_name"].unique())
+
+        sourcesImportant = set(importantClassesDF["current_class_name"].unique())
+        destinationsImportant = set(
+            importantClassesDF["dependency_class_name"].unique()
+        )
+
+        allNodes = sources.union(destination)
+        allImportantNodes = sourcesImportant.union(destinationsImportant)
+
+        debug_print(
+            self.debugFlag,
+            f"After split with {self.removedPrecentage} removed Precentage, {len(allNodes)} Nodes split into {len(allImportantNodes)} important nodes and {len(allNodes)-len(allImportantNodes)} unimportant classes were found.",
+        )
+
         return importantClassesDF, unimportantClassesDF
 
     def run(self, data):

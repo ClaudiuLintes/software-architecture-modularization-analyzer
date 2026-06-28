@@ -16,6 +16,10 @@ from pipeline.steps.preprocessing.data_processing.graph_splitter_step import (
     GraphSplitterStep,
 )
 
+from pipeline.steps.clustering.manual_clustering_step import (
+    ManualNetworkxClusteringStep,
+)
+
 from pipeline.steps.clustering.louvain.louvain_networkx_clustering_step import (
     LouvainNetworkxClusteringStep,
 )
@@ -106,6 +110,20 @@ def add_clustering_steps(
     loadFromPreviousStep: bool = True,
 ):
     steps = []
+
+    step = ManualNetworkxClusteringStep(
+        runID=runID,
+        dataLoaderClass=SQLDataLoader,
+        dataSaverClass=SQLDataSaver,
+        originalFileName=fileName,
+        fileType=fileType,
+        stepID="ManualNetworkXClusterer",
+        stepInputsIDs=["DependencyGrapher-0"],
+        saveResults=True,
+        loadFromPreviousStep=loadFromPreviousStep,
+    )
+
+    steps.append(step)
 
     for seedIdx in range(startingSeed, startingSeed + numberOfSeeds):
 

@@ -1,0 +1,2 @@
+-r base.txt
+pywinpty==3.0.2

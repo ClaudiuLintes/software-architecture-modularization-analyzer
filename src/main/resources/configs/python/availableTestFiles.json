@@ -2,15 +2,75 @@
     "jar": {
         "gson": "gson-2.6.2.jar",
         "junit": "junit-4.11.jar",
+        "netty-buffer": "netty-buffer-4.1.77.jar",
+        "commons-io": "commons-io-2.11.0.jar",
+        "jackson-core": "jackson-core-2.13.3.jar",
+        "jsoup": "jsoup-1.14.3.jar",
         "commons-lang": "commons-lang-3.4.jar",
         "dependency-finder": "dependency-finder-1.4.3.jar",
         "spring-core": "spring-core-4.3.25.jar",
         "mockito-core": "mockito-core-1.10.19.jar",
         "tomcat-catalina": "tomcat-catalina-9.0.62.jar",
+        "log4j-core": "log4j-core-2.17.1.jar",
         "ant": "ant-1.9.4.jar",
         "commons-math": "commons-math-3.4.1.jar",
+        "h2": "h2-2.1.214.jar",
         "jhotdraw": "jhotdraw-7.6.2.jar",
         "jedit": "jedit-4.3.1.jar",
         "hibernate-core": "hibernate-core-5.2.17.jar"
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "jar-test": {
+        "slf4j-api": "slf4j-api-1.7.36.jar",
+        "dom4j": "dom4j-2.1.3.jar",
+        "snakeyaml": "snakeyaml-1.33.jar",
+        "logback-core": "logback-core-1.2.11.jar",
+        "joda-time": "joda-time-2.10.14.jar",
+        "quartz": "quartz-2.3.2.jar",
+        "pdfbox": "pdfbox-2.0.27.jar",
+        "guava": "guava-31.1.jar",
+        "assertj-core": "assertj-core-3.22.0.jar"
     }
 }

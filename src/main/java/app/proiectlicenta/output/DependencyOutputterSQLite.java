@@ -23,7 +23,7 @@ public class DependencyOutputterSQLite extends DependencyOutputter {
             connection = DriverManager.getConnection("jdbc:sqlite:" + config.getDatabasePath());
             connection.setAutoCommit(false);
 
-            String command_insertSQL= "INSERT INTO extracted_dependencies (run_id,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score) VALUES (?,?,?,?,?,?,?)";
+            String command_insertSQL= "INSERT INTO extracted_dependencies (run_id,default_cluster_id,current_package_name,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score) VALUES (?,?,?,?,?,?,?,?,?)";
             preparedStatement = connection.prepareStatement(command_insertSQL);
             System.out.println("Successfully initialized DependencyOutputterSQLite");
 
@@ -59,22 +59,24 @@ public class DependencyOutputterSQLite extends DependencyOutputter {
     {
         try {
             preparedStatement.setLong(1, config.getRunID());
-            preparedStatement.setString(2, dependencyOutput.getCurrentClassName().replace(",", ""));
-            preparedStatement.setString(3, dependencyOutput.getDependencyClassName().replace(",", ""));
+            preparedStatement.setInt(2, dependencyOutput.getDefaultClusterID());
+            preparedStatement.setString(3, dependencyOutput.getCurrentPackageName());
+            preparedStatement.setString(4, dependencyOutput.getCurrentClassName().replace(",", ""));
+            preparedStatement.setString(5, dependencyOutput.getDependencyClassName().replace(",", ""));
 
             if (dependencyOutput.getDependencyFeatureName() == null) {
-                preparedStatement.setNull(4, java.sql.Types.VARCHAR);
+                preparedStatement.setNull(6, java.sql.Types.VARCHAR);
             }
             else {
-                preparedStatement.setString(4, dependencyOutput.getDependencyFeatureName().replace(",", ""));
+                preparedStatement.setString(6, dependencyOutput.getDependencyFeatureName().replace(",", ""));
             }
 
-            preparedStatement.setString(5, dependencyOutput.getDependencyType().replace(",", ""));
-            preparedStatement.setString(6, dependencyOutput.getDependencyFeatureType().name().replace(",", ""));
+            preparedStatement.setString(7, dependencyOutput.getDependencyType().replace(",", ""));
+            preparedStatement.setString(8, dependencyOutput.getDependencyFeatureType().name().replace(",", ""));
             if (dependencyOutput.getDependencyScore() == null) {
-                preparedStatement.setNull(7, java.sql.Types.REAL);
+                preparedStatement.setNull(9, java.sql.Types.REAL);
             } else {
-                preparedStatement.setDouble(7, dependencyOutput.getDependencyScore());
+                preparedStatement.setDouble(9, dependencyOutput.getDependencyScore());
             }
 
             preparedStatement.addBatch();

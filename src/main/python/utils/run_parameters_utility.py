@@ -52,9 +52,13 @@ class RunConfig:
 
     def getClassNameBonus(self, className):
         bonusWeight = self.data["classNameBonus"].get("default", 1.0)
-        if "$" in className:
+        if (
+            "$" in className
+            and not className.split(".")[-1].startswith("$")
+            and "$$" not in className
+        ):
             bonusWeight = self.data["classNameBonus"].get("innerClass", 1.5)
-        elif "[]" in className:
+        elif "[" in className or "]" in className:
             bonusWeight = self.data["classNameBonus"].get("arrayClass", 1.2)
         return bonusWeight
 

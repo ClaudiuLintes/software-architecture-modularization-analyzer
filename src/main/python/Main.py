@@ -95,7 +95,7 @@ def main():
 
     print(f"Run ID = [{runID}]")
 
-    if hasExtractedData is False:
+    if hasExtractedData is False or args.runExtractor is True:
         dependencyExtractor = JavaDependencyExtractorRunner(
             inputFile=args.filePath, runID=runID
         )
@@ -111,7 +111,7 @@ def main():
         runID=runID,
         startingSeed=args.starting_seed,
         numberOfSeeds=args.num_seeds,
-        savePreprocessData=False,
+        savePreprocessData=True,
         loadFromPreviousStep=True,
     )
 

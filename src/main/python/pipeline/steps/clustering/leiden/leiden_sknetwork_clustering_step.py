@@ -39,7 +39,7 @@ class LeidenSKNetworkClusteringStep(PipelineStep):
 
         clusterAlgorithm = Leiden(
             random_state=self.seed
-        )  # From tests the seed setting seems to not work !
+        )  # From tests the seed setting seems to not work (modularity not consistent) !
         labels = clusterAlgorithm.fit_predict(adjacencyMatrix)
 
         clusteredDF = labelsToDataFrame(nodes, labels)
@@ -57,6 +57,7 @@ class LeidenSKNetworkClusteringStep(PipelineStep):
         mergedClusterObject, newClusteredDF = addRejectedDataframeToCluster(
             clusterObject=clusterObject,
             clusteredDF=clusteredDF,
+            approvedGraphDF=approvedGraphDF,
             rejectedGraphDF=rejectedGraphDF,
         )
 

@@ -17,7 +17,14 @@ class DataGraphingStep(PipelineStep):
 
         dependenciesDF = dependencies["InboundDependenciesDataframe"]
         processedDependenciesDF = (
-            dependenciesDF.groupby(["current_class_name", f"dependency_class_name"])
+            dependenciesDF.groupby(
+                [
+                    "default_cluster_id",
+                    "current_package_name",
+                    "current_class_name",
+                    "dependency_class_name",
+                ]
+            )
             .agg(
                 total_score=("dependency_score", "sum"),
                 unique_methods_score=(f"dependency_feature_name", "nunique"),

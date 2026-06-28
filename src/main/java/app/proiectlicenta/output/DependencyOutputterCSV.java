@@ -36,7 +36,7 @@ public class DependencyOutputterCSV extends DependencyOutputter {
         }
 
         private void writeHeader() throws IOException {
-            bufferedWriter.write("dependency_id,run_id,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score\n");
+            bufferedWriter.write("dependency_id,run_id,default_cluster_id,current_package_name,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score\n");
 
             if(DEBUG_ENABLED) {
                 System.out.println("Outputted "+dependencyType+" Header");
@@ -83,7 +83,7 @@ public class DependencyOutputterCSV extends DependencyOutputter {
     }
 
     private void writeGroupHeader() throws IOException {
-        groupBufferWriter.write("dependency_id,run_id,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score\n");
+        groupBufferWriter.write("dependency_id,run_id,default_cluster_id,current_package_name,current_class_name,dependency_class_name,dependency_feature_name,dependency_type,dependency_feature_type,dependency_score\n");
     }
 
     private void writeHeaders() throws IOException{
@@ -160,6 +160,8 @@ public class DependencyOutputterCSV extends DependencyOutputter {
 
         result += currentDependencyID++ + ",";
         result += config.getRunID() + ",";
+        result += dependencyOutput.getDefaultClusterID() + ",";;
+        result += dependencyOutput.getCurrentPackageName().replace(",","") + ",";
         result += dependencyOutput.getCurrentClassName().replace(",","") + ",";
         result += dependencyOutput.getDependencyClassName().replace(",","") + ",";
         result += dependencyOutput.getDependencyFeatureName().replace(",","") + ",";

@@ -48,13 +48,14 @@ class LouvainNetworkxClusteringStep(PipelineStep):
         clusterObject = getNetworkxClusterObject(
             graphObject=graph,
             partitionObject=partition,
-            clusterAlgorithm="NeworkX-Louvain",
+            clusterAlgorithm="NetworkX-Louvain",
             modularity=modularityScore,
         )
 
         mergedClusterObject, newClusteredDF = addRejectedDataframeToCluster(
             clusterObject=clusterObject,
             clusteredDF=clusteredDF,
+            approvedGraphDF=approvedGraphDF,
             rejectedGraphDF=rejectedGraphDF,
         )
 
