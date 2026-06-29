@@ -2,7 +2,6 @@ import sys
 
 DEBUG = False  # master switch
 
-"""
 DEBUG_FLAGS = {
     "ClusteringUtility": True,
     "StepUtility": True,
@@ -22,10 +21,6 @@ DEBUG_FLAGS = {
     "IGraphLeidenClusterer": True,
     "SKNetworkLeidenClusterer": True,
 }
-"""
-
-DEBUG_FLAGS = {"ClusteringUtility": True}
-
 
 PLOT_FLAGS = {
     "ManualNetworkxClusters": False,

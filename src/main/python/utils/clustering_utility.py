@@ -124,13 +124,9 @@ def _convertToNetworkx(graph, nodeNames=None):
         return graph
 
     if isinstance(graph, ig.Graph):
-        newGraph = nx.Graph()
-        edges = graph.get_edgelist()
-        newGraph.add_edges_from(edges)
-        if "name" in graph.vs.attributes():
-            mapping = {i: graph.vs[i]["name"] for i in range(graph.vcount())}
-            newGraph = nx.relabel_nodes(newGraph, mapping)
-        return newGraph
+        sparse_matrix = graph.get_adjacency_sparse(attribute="weight")
+        node_names = graph.vs["name"] if "name" in graph.vs.attributes() else None
+        return _convertToNetworkx(graph=sparse_matrix, nodeNames=node_names)
 
     if isinstance(graph, csr_matrix):
         newGraph = nx.from_scipy_sparse_array(graph)
@@ -185,7 +181,7 @@ def getNetworkxClusterObject(
     return clusterObject
 
 
-def _getRejectedDataframe(
+def _reAddRejectedDataframe(
     clusteredDF,
     approvedGraphDF,
     rejectedGraphDF,
@@ -351,13 +347,15 @@ def addRejectedDataframeToCluster(
             clusteredDF.insert(0, "cluster_algorithm", clusterObject.clusterAlgorithm)
             clusterObject.clusterType = "DEFAULT"
             clusteredDF.insert(1, "cluster_graph_mode", "DEFAULT")
+            clusterObject.updatemodularityScoreDF()
             return clusterObject, clusteredDF
         clusteredDF.insert(0, "cluster_algorithm", clusterObject.clusterAlgorithm)
         clusterObject.clusterType = "FULL"
         clusteredDF.insert(1, "cluster_graph_mode", "FULL")
+        clusterObject.updatemodularityScoreDF()
         return clusterObject, clusteredDF
 
-    processedRejectedDF, newClusteredDF = _getRejectedDataframe(
+    processedRejectedDF, newClusteredDF = _reAddRejectedDataframe(
         clusteredDF=clusteredDF,
         approvedGraphDF=approvedGraphDF,
         rejectedGraphDF=rejectedGraphDF,

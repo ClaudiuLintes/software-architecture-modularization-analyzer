@@ -50,15 +50,23 @@ class LeidenIGraphClusteringStep(PipelineStep):
         graph.vs["name"] = nodes
         graph.es["weight"] = weights
 
+        graph.simplify(combine_edges="sum")
+        consolidated_weights = graph.es["weight"]
+
         partition = leidenalg.find_partition(
-            graph, leidenalg.ModularityVertexPartition, weights=weights, seed=self.seed
+            graph,
+            leidenalg.ModularityVertexPartition,
+            weights=consolidated_weights,
+            seed=self.seed,
         )
 
         clusteredDF = pd.DataFrame(
             {"class_name": graph.vs["name"], "cluster_id": partition.membership}
         )
 
-        modularityScore = partition.modularity
+        modularityScore = graph.modularity(
+            partition.membership, weights=consolidated_weights
+        )
         debug_print(
             self.debugFlag,
             f"Leiden clustering completed with modularity score: {modularityScore}",
