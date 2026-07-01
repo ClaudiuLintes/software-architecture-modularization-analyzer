@@ -21,15 +21,15 @@ parser.add_argument(
     help="Name of the file to process",
 )
 parser.add_argument(
-    "--starting_seed",
-    "-s_seed",
+    "--starting-seed",
+    "-s-seed",
     type=int,
     default=1,
     help="Starting seed for clustering algorithms",
 )
 parser.add_argument(
-    "--num_seeds",
-    "-n_seeds",
+    "--num-seeds",
+    "-n-seeds",
     type=int,
     default=1,
     help="Number of seeds to run for clustering algorithms",

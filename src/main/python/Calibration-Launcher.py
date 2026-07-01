@@ -19,16 +19,16 @@ parser.add_argument(
     help="Name of the file to process",
 )
 parser.add_argument(
-    "--starting_seed",
-    "-s_seed",
+    "--starting-seed",
+    "-s-seed",
     type=int,
     default=1,
     dest="startingSeed",
     help="Starting seed for clustering algorithms",
 )
 parser.add_argument(
-    "--num_seeds",
-    "-n_seeds",
+    "--num-seeds",
+    "-n-seeds",
     type=int,
     default=10,
     dest="numberOfSeeds",
@@ -41,30 +41,29 @@ parser.add_argument(
     help="Turn on debug mode",
 )
 
+calibrationSet = parser.add_mutually_exclusive_group(required=True)
+calibrationSet.add_argument(
+    "--calibration-set-one", "-c1", action="store_true", help="Use calibration set one"
+)
+calibrationSet.add_argument(
+    "--calibration-set-two", "-c2", action="store_true", help="Use calibration set two"
+)
+
 args = parser.parse_args()
 
 
-def generate_calibration_scenarios(file_name, starting_seed, number_of_seeds):
-    thresholds = ["0.1", "0.2", "0.3", "0.4", "0.5"]
-    multipliers = [["1.0", "2.0"], ["3.0", "5.0"], ["3.0", "9.0"]]
-    weights = [
-        ["1.0", "0.25", "0.25"],
-        ["1.0", "0.5", "0.25"],
-        ["1.0", "0.25", "0"],
-        ["1.0", "0.5", "0"],
-        ["1.0", "0.1", "0"],
-    ]
-    scores = [
-        ["1.0", "1.0", "1.0", "1.0", "1.0"],
-        ["2.0", "2.0", "3.0", "5.0", "10.0"],
-        ["1.0", "1.0", "3.0", "10.0", "15.0"],
-    ]
-    bonus = [["1.0", "1.0", "1.0"], ["1.5", "1.2", "1.0"], ["2.5", "2.0", "1.0"]]
+def generate_calibration_scenarios(
+    file_name, starting_seed, number_of_seeds, dict_of_parameters
+):
 
     parameter_sets = []
 
     matrix_combinations = itertools.product(
-        thresholds, multipliers, weights, scores, bonus
+        dict_of_parameters["thresholds"],
+        dict_of_parameters["multipliers"],
+        dict_of_parameters["weights"],
+        dict_of_parameters["scores"],
+        dict_of_parameters["bonus"],
     )
 
     for threshold, multiplier, weight, score, bonus in matrix_combinations:
@@ -112,9 +111,65 @@ def generate_calibration_scenarios(file_name, starting_seed, number_of_seeds):
     return parameter_sets
 
 
-parametersSets = generate_calibration_scenarios(
-    args.fileName, args.startingSeed, args.numberOfSeeds
-)
+calibration_one = {}
+
+calibration_one["thresholds"] = ["0.1", "0.2", "0.3", "0.4", "0.5"]
+calibration_one["multipliers"] = [["1.0", "2.0"], ["3.0", "5.0"], ["3.0", "9.0"]]
+calibration_one["weights"] = [
+    ["1.0", "0.25", "0.25"],
+    ["1.0", "0.5", "0.25"],
+    ["1.0", "0.25", "0"],
+    ["1.0", "0.5", "0"],
+    ["1.0", "0.1", "0"],
+]
+calibration_one["scores"] = [
+    ["1.0", "1.0", "1.0", "1.0", "1.0"],
+    ["2.0", "2.0", "3.0", "5.0", "10.0"],
+    ["1.0", "1.0", "3.0", "10.0", "15.0"],
+]
+calibration_one["bonus"] = [
+    ["1.0", "1.0", "1.0"],
+    ["1.5", "1.2", "1.0"],
+    ["2.5", "2.0", "1.0"],
+]
+
+calibration_two = {}
+
+calibration_two["thresholds"] = ["0.05", "0.15", "0.25", "0.35"]
+calibration_two["multipliers"] = [
+    ["1.0", "1.0"],
+    ["2.0", "1.0"],
+    ["1.0", "1.5"],
+    ["1.0", "5.0"],
+]
+calibration_two["weights"] = [
+    ["1.0", "0", "0"],
+    ["1.0", "0.1", "0"],
+    ["1.0", "0.5", "0"],
+]
+calibration_two["scores"] = [
+    ["1.0", "1.0", "1.0", "1.0", "1.0"],
+    ["1.0", "1.0", "3.0", "10.0", "15.0"],
+    ["1.0", "1.0", "5.0", "15.0", "20.0"],
+    ["1.0", "1.0", "10.0", "20.0", "30.0"],
+]
+calibration_two["bonus"] = [
+    ["1.0", "1.0", "1.0"],
+    ["2.5", "2.0", "1.0"],
+    ["3.0", "2.5", "1.0"],
+    ["5.0", "3.0", "1.0"],
+]
+
+if args.calibration_set_one:
+    parametersSets = generate_calibration_scenarios(
+        args.fileName, args.startingSeed, args.numberOfSeeds, calibration_one
+    )
+elif args.calibration_set_two:
+    parametersSets = generate_calibration_scenarios(
+        args.fileName, args.startingSeed, args.numberOfSeeds, calibration_two
+    )
+else:
+    raise ValueError("No calibration set selected")
 
 
 def run_pipeline_instance(args_list):
