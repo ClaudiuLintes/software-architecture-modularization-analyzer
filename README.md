@@ -1,5 +1,5 @@
 # UPT Repository Link:
-[https://gitlab.upt.ro/claudiu.lintes/ProiectLicenta](https://gitlab.upt.ro/claudiu.lintes/ProiectLicenta)
+[https://gitlab.upt.ro/claudiu.lintes/bachelorproject](https://gitlab.upt.ro/claudiu.lintes/bachelorproject)
 
 # General Requirements:
 - Java: JDK-25 (Oracle OpenJDK 25 Used)
