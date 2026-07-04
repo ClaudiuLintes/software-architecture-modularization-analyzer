@@ -1,0 +1,109 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : netty-buffer-4.1.77.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 1
+  Number_Of_Packages            : 7
+  Number_Of_Clusters            : 7
+  Modularization_Quality_Score  : 0.5929940479594489
+  MojoFM_Score                  : 54.08
+  General_Cluster_Purity_Mean   : 0.48839316893424034
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 1.0, "arrayClass": 1.0, "default": 1.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.default.package
+ 02.io.netty.buffer
+ 03.io.netty.buffer.search
+ 04.io.netty.util
+ 05.io.netty.util.concurrent
+ 06.io.netty.util.internal
+ 07.io.netty.util.internal.logging
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] B [default.package] --> [io.netty.buffer.search]
+  [MOVE] io.netty.buffer.AbstractDerivedByteBuf [io.netty.buffer] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.ByteBufAllocator [io.netty.buffer] --> [io.netty.util]
+  [MOVE] io.netty.buffer.ByteBufConvertible [io.netty.buffer] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.DuplicatedByteBuf [io.netty.buffer] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.HeapByteBufUtil [io.netty.buffer] --> [io.netty.util.internal]
+  [MOVE] io.netty.buffer.ReadOnlyByteBuf [io.netty.buffer] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.SlicedByteBuf [io.netty.buffer] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.UnpooledDuplicatedByteBuf [io.netty.buffer] --> [io.netty.util]
+  [MOVE] io.netty.buffer.UnpooledSlicedByteBuf [io.netty.buffer] --> [io.netty.util]
+  [MOVE] io.netty.buffer.WrappedCompositeByteBuf [io.netty.buffer] --> [default.package]
+  [MOVE] io.netty.buffer.AdvancedLeakAwareCompositeByteBuf [io.netty.util] --> [io.netty.util.internal.logging]
+  [MOVE] io.netty.buffer.ByteBuf [io.netty.util] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.ByteBufHolder [io.netty.util] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.ByteBufProcessor [io.netty.util] --> [io.netty.buffer.search]
+  [MOVE] io.netty.util.ByteProcessor [io.netty.util] --> [io.netty.buffer.search]
+  [MOVE] io.netty.util.NettyRuntime [io.netty.util] --> [io.netty.buffer]
+  [MOVE] io.netty.util.ReferenceCountUtil [io.netty.util] --> [default.package]
+  [MOVE] io.netty.util.ReferenceCounted [io.netty.util] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.util.ResourceLeakTracker [io.netty.util] --> [io.netty.util.internal.logging]
+  [MOVE] io.netty.buffer.ByteBufUtil [io.netty.util.concurrent] --> [io.netty.util]
+  [MOVE] io.netty.buffer.PooledByteBufAllocator [io.netty.util.concurrent] --> [io.netty.buffer]
+  [MOVE] io.netty.util.concurrent.EventExecutor [io.netty.util.concurrent] --> [io.netty.buffer]
+  [MOVE] io.netty.util.concurrent.FastThreadLocal [io.netty.util.concurrent] --> [io.netty.util]
+  [MOVE] io.netty.buffer.AbstractByteBufAllocator [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.buffer.AbstractPooledDerivedByteBuf [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.buffer.AbstractReferenceCountedByteBuf [io.netty.util.internal] --> [default.package]
+  [MOVE] io.netty.buffer.AbstractUnpooledSlicedByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.ByteBufInputStream [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.ByteBufOutputStream [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.CompositeByteBuf [io.netty.util.internal] --> [default.package]
+  [MOVE] io.netty.buffer.DefaultByteBufHolder [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.EmptyByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.FixedCompositeByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.PoolArena [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.buffer.PoolChunk [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.buffer.PoolChunkList [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.buffer.PooledByteBuf [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.buffer.PooledByteBufAllocatorMetric [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.buffer.PooledDirectByteBuf [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.buffer.PooledDuplicatedByteBuf [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.buffer.PooledSlicedByteBuf [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.buffer.ReadOnlyByteBufferBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.ReadOnlyUnsafeDirectByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.SimpleLeakAwareByteBuf [io.netty.util.internal] --> [io.netty.util.internal.logging]
+  [MOVE] io.netty.buffer.SimpleLeakAwareCompositeByteBuf [io.netty.util.internal] --> [io.netty.util.internal.logging]
+  [MOVE] io.netty.buffer.SwappedByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.Unpooled [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.UnreleasableByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.buffer.WrappedByteBuf [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.util.internal.EmptyArrays [io.netty.util.internal] --> [io.netty.util.concurrent]
+  [MOVE] io.netty.util.internal.LongCounter [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.util.internal.MathUtil [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.util.internal.ObjectPool [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.util.internal.ObjectUtil [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.util.internal.RecyclableArrayList [io.netty.util.internal] --> [default.package]
+  [MOVE] io.netty.util.internal.ReferenceCountUpdater [io.netty.util.internal] --> [default.package]
+  [MOVE] io.netty.util.internal.StringUtil [io.netty.util.internal] --> [io.netty.util]
+  [MOVE] io.netty.util.internal.SystemPropertyUtil [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.util.internal.ThreadExecutorMap [io.netty.util.internal] --> [io.netty.buffer]
+  [MOVE] io.netty.buffer.AbstractByteBuf [io.netty.util.internal.logging] --> [io.netty.util]
+  [MOVE] io.netty.buffer.PoolThreadCache [io.netty.util.internal.logging] --> [io.netty.buffer]
+  [MOVE] io.netty.util.internal.logging.InternalLogger [io.netty.util.internal.logging] --> [io.netty.buffer]
+  [MOVE] io.netty.util.internal.logging.InternalLoggerFactory [io.netty.util.internal.logging] --> [io.netty.buffer]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 105
+ >Required Class Migrations: 64
+ >Codebase Mobility Rate   : 60.95%
+====================================================================================================

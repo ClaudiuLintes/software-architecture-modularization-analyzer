@@ -1,0 +1,109 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : commons-io-2.11.0.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 6
+  Number_Of_Packages            : 11
+  Number_Of_Clusters            : 16
+  Modularization_Quality_Score  : 0.7529947429419347
+  MojoFM_Score                  : 72.79
+  General_Cluster_Purity_Mean   : 0.7982051840523253
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.partitioned.igraph-leiden.cluster.13
+ 02.com.custom.generated.partitioned.igraph-leiden.cluster.14
+ 03.com.custom.generated.partitioned.igraph-leiden.cluster.15
+ 04.com.custom.generated.partitioned.igraph-leiden.cluster.4
+ 05.com.custom.generated.partitioned.igraph-leiden.cluster.7
+ 06.default.package
+ 07.org.apache.commons.io
+ 08.org.apache.commons.io.comparator
+ 09.org.apache.commons.io.file
+ 10.org.apache.commons.io.filefilter
+ 11.org.apache.commons.io.function
+ 12.org.apache.commons.io.input
+ 13.org.apache.commons.io.input.buffer
+ 14.org.apache.commons.io.monitor
+ 15.org.apache.commons.io.output
+ 16.org.apache.commons.io.serialization
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] C [default.package] --> [org.apache.commons.io.filefilter]
+  [MOVE] org.apache.commons.io.ByteOrderMark [org.apache.commons.io] --> [org.apache.commons.io.input]
+  [MOVE] org.apache.commons.io.EndianUtils [org.apache.commons.io] --> [org.apache.commons.io.input]
+  [MOVE] org.apache.commons.io.FileCleaner [org.apache.commons.io] --> [default.package]
+  [MOVE] org.apache.commons.io.FileCleaningTracker [org.apache.commons.io] --> [default.package]
+  [MOVE] org.apache.commons.io.FileDeleteStrategy [org.apache.commons.io] --> [default.package]
+  [MOVE] org.apache.commons.io.FileSystem [org.apache.commons.io] --> [org.apache.commons.io.filefilter]
+  [MOVE] org.apache.commons.io.FilenameUtils [org.apache.commons.io] --> [org.apache.commons.io.filefilter]
+  [MOVE] org.apache.commons.io.IOCase [org.apache.commons.io] --> [org.apache.commons.io.filefilter]
+  [MOVE] org.apache.commons.io.IOExceptionList [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.7]
+  [MOVE] org.apache.commons.io.IOExceptionWithCause [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.IOIndexedException [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.7]
+  [MOVE] org.apache.commons.io.TaggedIOException [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.monitor.FileEntry [org.apache.commons.io] --> [org.apache.commons.io.monitor]
+  [MOVE] org.apache.commons.io.output.FilterCollectionWriter [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.7]
+  [MOVE] org.apache.commons.io.output.ProxyCollectionWriter [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.7]
+  [MOVE] org.apache.commons.io.output.ProxyOutputStream [org.apache.commons.io] --> [org.apache.commons.io.output]
+  [MOVE] org.apache.commons.io.output.ProxyWriter [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.output.TaggedOutputStream [org.apache.commons.io] --> [org.apache.commons.io.output]
+  [MOVE] org.apache.commons.io.output.TaggedWriter [org.apache.commons.io] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.monitor.FileAlterationObserver [org.apache.commons.io.comparator] --> [org.apache.commons.io.monitor]
+  [MOVE] org.apache.commons.io.FileUtils [org.apache.commons.io.filefilter] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.file.CountingPathVisitor [org.apache.commons.io.filefilter] --> [org.apache.commons.io.file]
+  [MOVE] org.apache.commons.io.filefilter.PathVisitorFileFilter [org.apache.commons.io.filefilter] --> [org.apache.commons.io.file]
+  [MOVE] org.apache.commons.io.IOUtils [org.apache.commons.io.function] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.function.IOConsumer [org.apache.commons.io.function] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.function.IOFunction [org.apache.commons.io.function] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.function.IOSupplier [org.apache.commons.io.function] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.ThresholdingOutputStream [org.apache.commons.io.function] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.input.AbstractCharacterFilterReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.13]
+  [MOVE] org.apache.commons.io.input.CharacterFilterReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.13]
+  [MOVE] org.apache.commons.io.input.CharacterSetFilterReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.13]
+  [MOVE] org.apache.commons.io.input.CircularInputStream [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.15]
+  [MOVE] org.apache.commons.io.input.CloseShieldReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.input.ClosedReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.input.InfiniteCircularInputStream [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.15]
+  [MOVE] org.apache.commons.io.input.ProxyReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.input.QueueInputStream [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.14]
+  [MOVE] org.apache.commons.io.input.TaggedReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.input.Tailer [org.apache.commons.io.input] --> [org.apache.commons.io.function]
+  [MOVE] org.apache.commons.io.input.TailerListener [org.apache.commons.io.input] --> [org.apache.commons.io.function]
+  [MOVE] org.apache.commons.io.input.TailerListenerAdapter [org.apache.commons.io.input] --> [org.apache.commons.io.function]
+  [MOVE] org.apache.commons.io.input.TeeReader [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.input.UnsynchronizedByteArrayInputStream [org.apache.commons.io.input] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.AbstractByteArrayOutputStream [org.apache.commons.io.input] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.QueueOutputStream [org.apache.commons.io.input] --> [com.custom.generated.partitioned.igraph-leiden.cluster.14]
+  [MOVE] org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream [org.apache.commons.io.input] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.AppendableWriter [org.apache.commons.io.output] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.ByteArrayOutputStream [org.apache.commons.io.output] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.CloseShieldWriter [org.apache.commons.io.output] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.output.ClosedWriter [org.apache.commons.io.output] --> [com.custom.generated.partitioned.igraph-leiden.cluster.4]
+  [MOVE] org.apache.commons.io.output.NullOutputStream [org.apache.commons.io.output] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.NullPrintStream [org.apache.commons.io.output] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.StringBuilderWriter [org.apache.commons.io.output] --> [org.apache.commons.io]
+  [MOVE] org.apache.commons.io.output.TeeWriter [org.apache.commons.io.output] --> [com.custom.generated.partitioned.igraph-leiden.cluster.7]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 158
+ >Required Class Migrations: 55
+ >Codebase Mobility Rate   : 34.81%
+====================================================================================================

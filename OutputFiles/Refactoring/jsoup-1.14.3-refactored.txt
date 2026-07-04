@@ -1,0 +1,105 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : jsoup-1.14.3.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 3
+  Number_Of_Packages            : 8
+  Number_Of_Clusters            : 6
+  Modularization_Quality_Score  : 0.5190395950364992
+  MojoFM_Score                  : 45.16
+  General_Cluster_Purity_Mean   : 0.5032464096749811
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.org.jsoup.internal
+ 02.org.jsoup.nodes
+ 03.org.jsoup.parser
+ 04.org.jsoup.select
+ 05.org.merged.igraph-leiden.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> org.jsoup.helper
+      >> org.w3c.dom
+ 06.org.merged.igraph-leiden.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> org.jsoup
+      >> org.jsoup.safety
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] org.jsoup.Connection [org.jsoup] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.HttpStatusException [org.jsoup] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.SerializationException [org.jsoup] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.UncheckedIOException [org.jsoup] --> [org.jsoup.internal]
+  [MOVE] org.jsoup.UnsupportedMimeTypeException [org.jsoup] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.Jsoup [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.helper.ChangeNotifyingArrayList [org.jsoup.helper] --> [org.jsoup.select]
+  [MOVE] org.jsoup.helper.CookieUtil [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.helper.HttpConnection [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.helper.Validate [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.internal.ConstrainableInputStream [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.internal.StringUtil [org.jsoup.helper] --> [org.jsoup.select]
+  [MOVE] org.jsoup.nodes.Attribute [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.Attributes [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.DocumentType [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.Entities [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.LeafNode [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.NodeUtils [org.jsoup.helper] --> [org.jsoup.select]
+  [MOVE] org.jsoup.nodes.TextNode [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.XmlDeclaration [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.parser.CharacterReader [org.jsoup.helper] --> [org.jsoup.internal]
+  [MOVE] org.jsoup.parser.HtmlTreeBuilder [org.jsoup.helper] --> [org.jsoup.parser]
+  [MOVE] org.jsoup.parser.Tag [org.jsoup.helper] --> [org.jsoup.select]
+  [MOVE] org.jsoup.parser.Token [org.jsoup.helper] --> [org.jsoup.parser]
+  [MOVE] org.jsoup.parser.TokenQueue [org.jsoup.helper] --> [org.jsoup.select]
+  [MOVE] org.jsoup.parser.Tokeniser [org.jsoup.helper] --> [org.jsoup.internal]
+  [MOVE] org.jsoup.parser.TreeBuilder [org.jsoup.helper] --> [org.jsoup.parser]
+  [MOVE] org.jsoup.parser.XmlTreeBuilder [org.jsoup.helper] --> [org.jsoup.parser]
+  [MOVE] org.jsoup.safety.Safelist [org.jsoup.helper] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.helper.package-info [org.jsoup.internal] --> [org.jsoup.nodes]
+  [MOVE] org.jsoup.internal.NonnullByDefault [org.jsoup.internal] --> [org.jsoup.nodes]
+  [MOVE] org.jsoup.internal.Normalizer [org.jsoup.internal] --> [org.jsoup.select]
+  [MOVE] org.jsoup.nodes.package-info [org.jsoup.internal] --> [org.jsoup.nodes]
+  [MOVE] org.jsoup.package-info [org.jsoup.internal] --> [org.jsoup.nodes]
+  [MOVE] org.jsoup.select.package-info [org.jsoup.internal] --> [org.jsoup.nodes]
+  [MOVE] org.jsoup.nodes.CDataNode [org.jsoup.nodes] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.DataNode [org.jsoup.nodes] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.EntitiesData [org.jsoup.nodes] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.PseudoTextElement [org.jsoup.nodes] --> [org.jsoup.select]
+  [MOVE] org.jsoup.parser.ParseError [org.jsoup.parser] --> [org.jsoup.internal]
+  [MOVE] org.jsoup.parser.ParseErrorList [org.jsoup.parser] --> [org.jsoup.internal]
+  [MOVE] org.jsoup.parser.Parser [org.jsoup.parser] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.parser.TokeniserState [org.jsoup.parser] --> [org.jsoup.internal]
+  [MOVE] org.jsoup.safety.Whitelist [org.jsoup.safety] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.helper.DataUtil [org.jsoup.select] --> [org.merged.igraph-leiden.cluster.2]
+  [MOVE] org.jsoup.helper.W3CDom [org.jsoup.select] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.Comment [org.jsoup.select] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.nodes.Document [org.jsoup.select] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.jsoup.safety.Cleaner [org.jsoup.select] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.w3c.dom.DOMImplementation [org.w3c.dom] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.w3c.dom.Document [org.w3c.dom] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.w3c.dom.DocumentType [org.w3c.dom] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.w3c.dom.Element [org.w3c.dom] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.w3c.dom.Node [org.w3c.dom] --> [org.merged.igraph-leiden.cluster.0]
+  [MOVE] org.w3c.dom.NodeList [org.w3c.dom] --> [org.merged.igraph-leiden.cluster.0]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 70
+ >Required Class Migrations: 55
+ >Codebase Mobility Rate   : 78.57%
+====================================================================================================

@@ -95,6 +95,13 @@ class ArgumentBuilder:
             help="Enable/Disable doScoreDependencyTypes",
         )
 
+        parser.add_argument(
+            "--store-clean",
+            "-sc",
+            action="store_true",
+            help="Enable storing the clean dependencies data",
+        )
+
         # === Special Running Modes ===
 
         specialModes = parser.add_mutually_exclusive_group(required=False)

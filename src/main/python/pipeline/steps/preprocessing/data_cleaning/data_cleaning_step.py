@@ -111,6 +111,12 @@ class DataCleaningStep(PipelineStep):
                 axis=1
             )
 
+            dependencyDF["current_package_name"] = (
+                dependencyDF["current_package_name"]
+                .replace("", pd.NA)
+                .fillna("default.package")
+            )
+
             dependencies[dependencyType] = dependencyDF[originalColumns]
 
         cleaned = dict(zip(dependenciesKeys, dependencies.values()))

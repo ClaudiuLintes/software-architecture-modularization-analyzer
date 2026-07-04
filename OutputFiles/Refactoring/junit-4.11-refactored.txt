@@ -1,0 +1,177 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : junit-4.11.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 2
+  Number_Of_Packages            : 18
+  Number_Of_Clusters            : 8
+  Modularization_Quality_Score  : 0.6704305606282723
+  MojoFM_Score                  : 47.48
+  General_Cluster_Purity_Mean   : 0.4175919137504508
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.merged.igraph-leiden.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> org.junit.experimental.categories
+      >> org.junit.runner
+      >> org.junit.runner.manipulation
+      >> org.junit.runners
+ 02.com.custom.generated.merged.igraph-leiden.cluster.1
+   >> Contains Bundled Legacy Packages:
+      >> org.junit.rules
+      >> org.junit.runners.model
+ 03.com.custom.generated.merged.igraph-leiden.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> org.junit.experimental.theories
+      >> org.junit.experimental.theories.internal
+      >> org.junit.experimental.theories.suppliers
+      >> org.junit.internal.runners.model
+ 04.com.custom.generated.merged.igraph-leiden.cluster.4
+   >> Contains Bundled Legacy Packages:
+      >> org.junit.experimental.max
+      >> org.junit.internal
+      >> org.junit.internal.runners
+      >> org.junit.runner.notification
+ 05.junit.framework
+ 06.junit.runner
+ 07.org.hamcrest
+ 08.org.junit
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] junit.framework.JUnit4TestAdapter [junit.framework] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] junit.framework.JUnit4TestAdapterCache [junit.framework] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] junit.framework.JUnit4TestCaseFacade [junit.framework] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] junit.runner.Version [junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.hamcrest.MatcherAssert [org.hamcrest] --> [org.junit]
+  [MOVE] org.junit.Assert [org.hamcrest] --> [org.junit]
+  [MOVE] org.junit.rules.ExpectedException [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.ExpectedExceptionMatcherBuilder [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.FixMethodOrder [org.junit] --> [org.hamcrest]
+  [MOVE] org.junit.Test [org.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.experimental.theories.Theories [org.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.internal.MethodSorter [org.junit] --> [org.hamcrest]
+  [MOVE] org.junit.rules.ErrorCollector [org.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.runners.BlockJUnit4ClassRunner [org.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.runners.model.TestClass [org.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.categories.Category [org.junit.experimental.categories] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.experimental.max.CouldNotReadCoreException [org.junit.experimental.max] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.experimental.theories.ParameterSignature [org.junit.experimental.theories] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.ParameterSupplier [org.junit.experimental.theories] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.ParametersSuppliedBy [org.junit.experimental.theories] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.PotentialAssignment [org.junit.experimental.theories] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.Theory [org.junit.experimental.theories] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.internal.ParameterizedAssertionError [org.junit.experimental.theories.internal] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.suppliers.TestedOn [org.junit.experimental.theories.suppliers] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.suppliers.TestedOnSupplier [org.junit.experimental.theories.suppliers] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.internal.ArrayComparisonFailure [org.junit.internal] --> [org.junit]
+  [MOVE] org.junit.internal.JUnitSystem [org.junit.internal] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.internal.RealSystem [org.junit.internal] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runners.MethodSorters [org.junit.internal] --> [org.hamcrest]
+  [MOVE] org.junit.experimental.max.MaxCore [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.builders.JUnit3Builder [org.junit.internal.runners] --> [junit.runner]
+  [MOVE] org.junit.internal.builders.SuiteMethodBuilder [org.junit.internal.runners] --> [junit.runner]
+  [MOVE] org.junit.internal.requests.FilterRequest [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.ClassRoadie [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.ErrorReportingRunner [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.FailedBefore [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.internal.runners.InitializationError [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.JUnit38ClassRunner [org.junit.internal.runners] --> [junit.framework]
+  [MOVE] org.junit.internal.runners.JUnit4ClassRunner [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.MethodRoadie [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.internal.runners.MethodValidator [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.SuiteMethod [org.junit.internal.runners] --> [junit.framework]
+  [MOVE] org.junit.internal.runners.TestClass [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.runners.TestMethod [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runner.JUnitCore [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runner.Request [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runners.AllTests [org.junit.internal.runners] --> [junit.framework]
+  [MOVE] org.junit.runners.model.RunnerBuilder [org.junit.internal.runners] --> [junit.runner]
+  [MOVE] org.junit.internal.runners.model.ReflectiveCallable [org.junit.internal.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.rules.MethodRule [org.junit.rules] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.RuleChain [org.junit.rules] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.TemporaryFolder [org.junit.rules] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.TestRule [org.junit.rules] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.Timeout [org.junit.rules] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.experimental.ParallelComputer [org.junit.runner] --> [junit.runner]
+  [MOVE] org.junit.experimental.categories.Categories [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.experimental.max.MaxHistory [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.experimental.results.FailureList [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.experimental.results.PrintableResult [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.internal.TextListener [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.internal.builders.AnnotatedBuilder [org.junit.runner] --> [junit.runner]
+  [MOVE] org.junit.internal.builders.IgnoredClassRunner [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.requests.ClassRequest [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.internal.requests.SortingRequest [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.rules.TestName [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.runner.Computer [org.junit.runner] --> [junit.runner]
+  [MOVE] org.junit.runner.Describable [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.Description [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.Result [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runner.RunWith [org.junit.runner] --> [junit.runner]
+  [MOVE] org.junit.runner.Runner [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.manipulation.Filter [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.notification.Failure [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runner.notification.RunNotifier [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runners.ParentRunner [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runners.Suite [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.manipulation.Filterable [org.junit.runner.manipulation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.manipulation.NoTestsRemainException [org.junit.runner.manipulation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.manipulation.Sortable [org.junit.runner.manipulation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.manipulation.Sorter [org.junit.runner.manipulation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runner.notification.RunListener [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.runner.notification.StoppedByUserException [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.experimental.runners.Enclosed [org.junit.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runners.JUnit4 [org.junit.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.internal.AllMembersSupplier [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.experimental.theories.internal.Assignments [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.internal.builders.AllDefaultPossibilitiesBuilder [org.junit.runners.model] --> [junit.runner]
+  [MOVE] org.junit.internal.builders.IgnoredBuilder [org.junit.runners.model] --> [junit.runner]
+  [MOVE] org.junit.internal.builders.JUnit4Builder [org.junit.runners.model] --> [junit.runner]
+  [MOVE] org.junit.internal.builders.NullBuilder [org.junit.runners.model] --> [junit.runner]
+  [MOVE] org.junit.internal.runners.model.EachTestNotifier [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.junit.internal.runners.model.MultipleFailureException [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.internal.runners.rules.RuleFieldValidator [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.internal.runners.statements.ExpectException [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.internal.runners.statements.Fail [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.internal.runners.statements.FailOnTimeout [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.internal.runners.statements.InvokeMethod [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.internal.runners.statements.RunAfters [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.internal.runners.statements.RunBefores [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.ExternalResource [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.RunRules [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.TestWatcher [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.TestWatchman [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.rules.Verifier [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.runners.Parameterized [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.runners.model.FrameworkField [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.runners.model.FrameworkMember [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.runners.model.FrameworkMethod [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.runners.model.InitializationError [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runners.model.MultipleFailureException [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.junit.runners.model.NoGenericTypeParametersValidator [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.junit.runners.model.RunnerScheduler [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.junit.runners.model.Statement [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 150
+ >Required Class Migrations: 113
+ >Codebase Mobility Rate   : 75.33%
+====================================================================================================

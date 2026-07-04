@@ -1,0 +1,380 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : quartz-2.3.2.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : NetworkX-Louvain
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 10
+  Number_Of_Packages            : 43
+  Number_Of_Clusters            : 16
+  Modularization_Quality_Score  : 0.5984323597047574
+  MojoFM_Score                  : 36.53
+  General_Cluster_Purity_Mean   : 0.4356707642983945
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.merged.networkx-louvain.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz
+      >> org.quartz.impl.calendar
+ 02.com.custom.generated.merged.networkx-louvain.cluster.1
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz.spi
+      >> org.terracotta.quartz.collections
+      >> org.terracotta.quartz.wrappers
+      >> org.terracotta.toolkit.builder
+      >> org.terracotta.toolkit.cluster
+      >> org.terracotta.toolkit.collections
+      >> org.terracotta.toolkit.internal.concurrent.locks
+      >> org.terracotta.toolkit.store
+ 03.com.custom.generated.merged.networkx-louvain.cluster.10
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz.utils.counter
+      >> org.quartz.utils.counter.sampled
+ 04.com.custom.generated.merged.networkx-louvain.cluster.11
+   >> Contains Bundled Legacy Packages:
+      >> org.terracotta.toolkit.atomic
+      >> org.terracotta.toolkit.concurrent.locks
+      >> org.terracotta.toolkit.rejoin
+ 05.com.custom.generated.merged.networkx-louvain.cluster.15
+   >> Contains Bundled Legacy Packages:
+      >> org.jboss.naming
+      >> org.jboss.system
+ 06.com.custom.generated.merged.networkx-louvain.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz.core
+      >> org.quartz.ee.jta
+      >> org.quartz.management
+      >> org.slf4j
+ 07.com.custom.generated.merged.networkx-louvain.cluster.4
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz.impl
+      >> org.quartz.jobs
+      >> org.quartz.simpl
+      >> org.quartz.xml
+      >> org.w3c.dom
+      >> org.xml.sax
+ 08.com.custom.generated.merged.networkx-louvain.cluster.5
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz.impl.jdbcjobstore
+      >> org.terracotta.quartz
+      >> org.terracotta.toolkit
+ 09.com.custom.generated.merged.networkx-louvain.cluster.6
+   >> Contains Bundled Legacy Packages:
+      >> oracle.sql
+      >> org.quartz.core.jmx
+      >> org.quartz.impl.jdbcjobstore.oracle
+      >> org.quartz.impl.matchers
+      >> weblogic.jdbc.vendor.oracle
+ 10.com.custom.generated.merged.networkx-louvain.cluster.9
+   >> Contains Bundled Legacy Packages:
+      >> org.quartz.utils
+      >> weblogic.jdbc.jts
+ 11.com.mchange.v2.c3p0
+ 12.com.zaxxer.hikari
+ 13.commonj.work
+ 14.default.package
+ 15.org.jboss.logging
+ 16.org.terracotta.toolkit.internal
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] com.mchange.v2.c3p0.C3P0ProxyConnection [com.mchange.v2.c3p0] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] com.mchange.v2.c3p0.ComboPooledDataSource [com.mchange.v2.c3p0] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] org.quartz.impl.jdbcjobstore.CUBRIDDelegate [com.mchange.v2.c3p0] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.utils.C3p0PoolingConnectionProvider [com.mchange.v2.c3p0] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] com.zaxxer.hikari.HikariDataSource [com.zaxxer.hikari] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] Z [default.package] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] oracle.sql.BLOB [oracle.sql] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.jboss.logging.Logger [org.jboss.logging] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.jboss.naming.NonSerializableFactory [org.jboss.naming] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.jboss.system.ServiceMBean [org.jboss.system] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.jboss.system.ServiceMBeanSupport [org.jboss.system] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.ee.jmx.jboss.QuartzService [org.jboss.system] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.ee.jmx.jboss.QuartzServiceMBean [org.jboss.system] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.Calendar [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.CalendarIntervalScheduleBuilder [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.CalendarIntervalTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.CronExpression [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.CronScheduleBuilder [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.CronTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.DailyTimeIntervalScheduleBuilder [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.DailyTimeIntervalTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.DateBuilder [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.DisallowConcurrentExecution [org.quartz] --> [org.jboss.logging]
+  [MOVE] org.quartz.ExecuteInJTATransaction [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.InterruptableJob [org.quartz] --> [org.jboss.logging]
+  [MOVE] org.quartz.Job [org.quartz] --> [org.jboss.logging]
+  [MOVE] org.quartz.JobDataMap [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.JobDetail [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.JobExecutionContext [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.JobExecutionException [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.JobKey [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.JobListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.JobPersistenceException [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.ListenerManager [org.quartz] --> [default.package]
+  [MOVE] org.quartz.Matcher [org.quartz] --> [default.package]
+  [MOVE] org.quartz.ObjectAlreadyExistsException [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.PersistJobDataAfterExecution [org.quartz] --> [org.jboss.logging]
+  [MOVE] org.quartz.ScheduleBuilder [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.Scheduler [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.SchedulerConfigException [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.SchedulerContext [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.SchedulerException [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.SchedulerFactory [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.SchedulerListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.SchedulerMetaData [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.SimpleScheduleBuilder [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.SimpleTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.StatefulJob [org.quartz] --> [org.jboss.logging]
+  [MOVE] org.quartz.TimeOfDay [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.Trigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.TriggerKey [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.TriggerListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.UnableToInterruptJobException [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.ValueSet [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.core.jmx.JobDataMapSupport [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.core.jmx.JobExecutionContextSupport [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.impl.matchers.AndMatcher [org.quartz] --> [default.package]
+  [MOVE] org.quartz.impl.matchers.KeyMatcher [org.quartz] --> [default.package]
+  [MOVE] org.quartz.impl.matchers.NotMatcher [org.quartz] --> [default.package]
+  [MOVE] org.quartz.impl.matchers.OrMatcher [org.quartz] --> [default.package]
+  [MOVE] org.quartz.impl.triggers.CalendarIntervalTriggerImpl [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.triggers.CoreTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.triggers.CronTriggerImpl [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.triggers.DailyTimeIntervalTriggerImpl [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.triggers.SimpleTriggerImpl [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.listeners.BroadcastJobListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.listeners.BroadcastSchedulerListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.listeners.BroadcastTriggerListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.listeners.JobChainingJobListener [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.listeners.JobListenerSupport [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.listeners.SchedulerListenerSupport [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.listeners.TriggerListenerSupport [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.terracotta.quartz.collections.TimeTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.wrappers.FiredTrigger [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.wrappers.JobWrapper [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.wrappers.TriggerFacade [org.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.quartz.core.ErrorLogger [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.JobRunShellFactory [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.ListenerManagerImpl [org.quartz.core] --> [default.package]
+  [MOVE] org.quartz.core.NullSampledStatisticsImpl [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.core.QuartzSchedulerMBeanImpl [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.core.QuartzSchedulerResources [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.QuartzScheduler_Stub [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.core.RemotableQuartzScheduler [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.core.SampledStatistics [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.core.SampledStatisticsImpl [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.ee.jta.JTAJobRunShell [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.ee.jta.JTAJobRunShellFactory [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.helpers.VersionPrinter [org.quartz.core] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.jmx.QuartzSchedulerMBean [org.quartz.core.jmx] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.ee.jta.UserTransactionHelper [org.quartz.ee.jta] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.JobBuilder [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.core.jmx.JobDetailSupport [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.ee.jmx.jboss.JBoss4RMIRemoteMBeanScheduler [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.ee.servlet.QuartzInitializerListener [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.ee.servlet.QuartzInitializerServlet [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.impl.JobDetailImpl [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.QuartzServer [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.RemoteMBeanScheduler [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.impl.RemoteScheduler [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.impl.SchedulerDetailsSetter [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.SchedulerRepository [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.StdJobRunShellFactory [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.StdScheduler [org.quartz.impl] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.calendar.AnnualCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.BaseCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.CalendarComparator [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.CronCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.DailyCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.HolidayCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.MonthlyCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.calendar.WeeklyCalendar [org.quartz.impl.calendar] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.jdbcjobstore.AttributeRestoringConnectionInvocationHandler [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.CacheDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.CalendarIntervalTriggerPersistenceDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.jdbcjobstore.Constants [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.DB2v6Delegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.DB2v7Delegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.DB2v8Delegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.DBSemaphore [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.DailyTimeIntervalTriggerPersistenceDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.jdbcjobstore.DriverDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.FiredTriggerRecord [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.HSQLDBDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.JTANonClusteredSemaphore [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.JobStoreCMT [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.JobStoreTX [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.LockException [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.MSSQLDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.NoSuchDelegateException [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.PostgreSQLDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.SchedulerStateRecord [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.Semaphore [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.SimplePropertiesTriggerProperties [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.jdbcjobstore.SimpleSemaphore [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.StdJDBCConstants [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.StdRowLockSemaphore [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.SybaseDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.TablePrefixAware [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.TriggerStatus [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.UpdateLockRowSemaphore [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.Util [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.WebLogicDelegate [org.quartz.impl.jdbcjobstore] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate [org.quartz.impl.jdbcjobstore.oracle] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.matchers.EverythingMatcher [org.quartz.impl.matchers] --> [default.package]
+  [MOVE] org.quartz.impl.matchers.GroupMatcher [org.quartz.impl.matchers] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.matchers.NameMatcher [org.quartz.impl.matchers] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.matchers.StringMatcher [org.quartz.impl.matchers] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.jobs.FileScanListener [org.quartz.jobs] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.management.ManagementRESTServiceConfiguration [org.quartz.management] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.simpl.JobWrapper [org.quartz.simpl] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.simpl.TriggerWrapperComparator [org.quartz.simpl] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.TriggerBuilder [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.TriggerUtils [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.commonj.WorkManagerThreadExecutor [org.quartz.spi] --> [commonj.work]
+  [MOVE] org.quartz.core.ExecutingJobsManager [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.core.JobRunShell [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.QuartzScheduler [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.QuartzSchedulerThread [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.core.SchedulerSignalerImpl [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.quartz.core.jmx.CronTriggerSupport [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.core.jmx.SimpleTriggerSupport [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.core.jmx.TriggerSupport [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.ee.jta.JTAAnnotationAwareJobRunShellFactory [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.DefaultThreadExecutor [org.quartz.spi] --> [commonj.work]
+  [MOVE] org.quartz.impl.DirectSchedulerFactory [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.JobExecutionContextImpl [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.impl.StdSchedulerFactory [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.impl.jdbcjobstore.CronTriggerPersistenceDelegate [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.JobStoreSupport [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.impl.jdbcjobstore.PointbaseDelegate [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.SimplePropertiesTriggerPersistenceDelegateSupport [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.impl.jdbcjobstore.SimpleTriggerPersistenceDelegate [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.StdJDBCDelegate [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.jdbcjobstore.oracle.OracleDelegate [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.impl.triggers.AbstractTrigger [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.quartz.plugins.SchedulerPluginWithUserTransactionSupport [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.plugins.history.LoggingJobHistoryPlugin [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.plugins.history.LoggingTriggerHistoryPlugin [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.plugins.interrupt.JobInterruptMonitorPlugin [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.plugins.management.ShutdownHookPlugin [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.plugins.xml.XMLSchedulingDataProcessorPlugin [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.simpl.CascadingClassLoadHelper [org.quartz.spi] --> [com.zaxxer.hikari]
+  [MOVE] org.quartz.simpl.HostnameInstanceIdGenerator [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.simpl.InitThreadContextClassLoadHelper [org.quartz.spi] --> [com.zaxxer.hikari]
+  [MOVE] org.quartz.simpl.LoadingLoaderClassLoadHelper [org.quartz.spi] --> [com.zaxxer.hikari]
+  [MOVE] org.quartz.simpl.PropertySettingJobFactory [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.simpl.RAMJobStore [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.simpl.SimpleClassLoadHelper [org.quartz.spi] --> [com.zaxxer.hikari]
+  [MOVE] org.quartz.simpl.SimpleInstanceIdGenerator [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.simpl.SimpleJobFactory [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.simpl.SimpleThreadPool [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.simpl.SimpleTimeBroker [org.quartz.spi] --> [com.mchange.v2.c3p0]
+  [MOVE] org.quartz.simpl.SystemPropertyInstanceIdGenerator [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.simpl.ThreadContextClassLoadHelper [org.quartz.spi] --> [com.zaxxer.hikari]
+  [MOVE] org.quartz.simpl.TriggerWrapper [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.simpl.ZeroSizeThreadPool [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.spi.ClassLoadHelper [org.quartz.spi] --> [com.zaxxer.hikari]
+  [MOVE] org.quartz.spi.InstanceIdGenerator [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.15]
+  [MOVE] org.quartz.spi.JobFactory [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.spi.JobStore [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.spi.MutableTrigger [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.spi.OperableTrigger [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.spi.SchedulerPlugin [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.spi.SchedulerSignaler [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.quartz.spi.ThreadExecutor [org.quartz.spi] --> [commonj.work]
+  [MOVE] org.quartz.spi.ThreadPool [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.spi.TimeBroker [org.quartz.spi] --> [com.mchange.v2.c3p0]
+  [MOVE] org.quartz.spi.TriggerFiredBundle [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.spi.TriggerFiredResult [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.xml.XMLSchedulingDataProcessor [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.terracotta.quartz.AbstractTerracottaJobStore [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.terracotta.quartz.ClusteredJobStore [org.quartz.spi] --> [org.terracotta.toolkit.internal]
+  [MOVE] org.terracotta.quartz.DefaultClusteredJobStore [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.TerracottaJobStoreExtensions [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.terracotta.quartz.wrappers.TriggerWrapper [org.quartz.spi] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.quartz.utils.CircularLossyQueue [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.ClassUtils [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.utils.ConnectionProvider [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] org.quartz.utils.DBConnectionManager [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.quartz.utils.DirtyFlagMap [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.utils.HikariCpPoolingConnectionProvider [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] org.quartz.utils.JNDIConnectionProvider [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] org.quartz.utils.Key [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.quartz.utils.PoolingConnectionProvider [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] org.quartz.utils.PropertiesParser [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.quartz.utils.StringKeyDirtyFlagMap [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.quartz.utils.weblogic.WeblogicConnectionProvider [org.quartz.utils] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] org.quartz.utils.counter.Counter [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.CounterConfig [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.CounterImpl [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.CounterManager [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.CounterManagerImpl [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.SampledCounter [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.SampledCounterConfig [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.SampledCounterImpl [org.quartz.utils.counter] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.SampledRateCounter [org.quartz.utils.counter.sampled] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.SampledRateCounterConfig [org.quartz.utils.counter.sampled] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.SampledRateCounterImpl [org.quartz.utils.counter.sampled] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.utils.counter.sampled.TimeStampedCounterValue [org.quartz.utils.counter.sampled] --> [com.custom.generated.merged.networkx-louvain.cluster.10]
+  [MOVE] org.quartz.xml.ValidationException [org.quartz.xml] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.slf4j.Logger [org.slf4j] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.slf4j.LoggerFactory [org.slf4j] --> [com.custom.generated.merged.networkx-louvain.cluster.2]
+  [MOVE] org.terracotta.quartz.TerracottaJobStore [org.terracotta.quartz] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.terracotta.quartz.collections.SerializationHelper [org.terracotta.quartz.collections] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.wrappers.DefaultWrapperFactory [org.terracotta.quartz.wrappers] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.wrappers.JobFacade [org.terracotta.quartz.wrappers] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.wrappers.WrapperFactory [org.terracotta.quartz.wrappers] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.TerracottaToolkitBuilder [org.terracotta.toolkit] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.terracotta.toolkit.Toolkit [org.terracotta.toolkit] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.ToolkitFactory [org.terracotta.toolkit] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.terracotta.toolkit.ToolkitFeatureTypeInternal [org.terracotta.toolkit] --> [com.custom.generated.merged.networkx-louvain.cluster.11]
+  [MOVE] org.terracotta.toolkit.atomic.ToolkitTransaction [org.terracotta.toolkit.atomic] --> [com.custom.generated.merged.networkx-louvain.cluster.11]
+  [MOVE] org.terracotta.toolkit.atomic.ToolkitTransactionController [org.terracotta.toolkit.atomic] --> [com.custom.generated.merged.networkx-louvain.cluster.11]
+  [MOVE] org.terracotta.toolkit.atomic.ToolkitTransactionType [org.terracotta.toolkit.atomic] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.builder.ToolkitStoreConfigBuilder [org.terracotta.toolkit.builder] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.cluster.ClusterEvent [org.terracotta.toolkit.cluster] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.cluster.ClusterInfo [org.terracotta.toolkit.cluster] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.cluster.ClusterListener [org.terracotta.toolkit.cluster] --> [org.terracotta.toolkit.internal]
+  [MOVE] org.terracotta.toolkit.cluster.ClusterNode [org.terracotta.toolkit.cluster] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.quartz.collections.TimeTriggerSet [org.terracotta.toolkit.collections] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.collections.ToolkitSet [org.terracotta.toolkit.collections] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.collections.ToolkitSortedSet [org.terracotta.toolkit.collections] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.concurrent.locks.ToolkitLock [org.terracotta.toolkit.concurrent.locks] --> [com.custom.generated.merged.networkx-louvain.cluster.11]
+  [MOVE] org.terracotta.quartz.TransactionControllingLock [org.terracotta.toolkit.internal] --> [com.custom.generated.merged.networkx-louvain.cluster.11]
+  [MOVE] org.terracotta.quartz.collections.ToolkitDSHolder [org.terracotta.toolkit.internal] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.internal.ToolkitInternal [org.terracotta.toolkit.internal] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.internal.concurrent.locks.ToolkitLockTypeInternal [org.terracotta.toolkit.internal.concurrent.locks] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.rejoin.RejoinException [org.terracotta.toolkit.rejoin] --> [com.custom.generated.merged.networkx-louvain.cluster.11]
+  [MOVE] org.terracotta.quartz.collections.SerializedToolkitStore [org.terracotta.toolkit.store] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.store.ToolkitConfigFields [org.terracotta.toolkit.store] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.terracotta.toolkit.store.ToolkitStore [org.terracotta.toolkit.store] --> [com.custom.generated.merged.networkx-louvain.cluster.1]
+  [MOVE] org.w3c.dom.Node [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.w3c.dom.NodeList [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.xml.sax.ErrorHandler [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] org.xml.sax.InputSource [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.4]
+  [MOVE] weblogic.jdbc.jts.Driver [weblogic.jdbc.jts] --> [com.custom.generated.merged.networkx-louvain.cluster.9]
+  [MOVE] weblogic.jdbc.vendor.oracle.OracleThinBlob [weblogic.jdbc.vendor.oracle] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 283
+ >Required Class Migrations: 279
+ >Codebase Mobility Rate   : 98.59%
+====================================================================================================

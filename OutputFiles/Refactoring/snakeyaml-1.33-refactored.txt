@@ -1,0 +1,178 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : snakeyaml-1.33.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : SPLIT
+  Cluster_Seed_Used             : 3
+  Number_Of_Packages            : 19
+  Number_Of_Clusters            : 8
+  Modularization_Quality_Score  : 0.5953753886382408
+  MojoFM_Score                  : 53.21
+  General_Cluster_Purity_Mean   : 0.5400624894085551
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.org.yaml.snakeyaml.external.com.google.gdata.util.common.base
+ 02.org.yaml.snakeyaml.merged.igraph-leiden.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> org.yaml.snakeyaml.parser
+      >> org.yaml.snakeyaml.tokens
+ 03.org.yaml.snakeyaml.merged.igraph-leiden.cluster.1
+   >> Contains Bundled Legacy Packages:
+      >> org.yaml.snakeyaml.constructor
+      >> org.yaml.snakeyaml.error
+      >> org.yaml.snakeyaml.extensions.compactnotation
+      >> org.yaml.snakeyaml.nodes
+      >> org.yaml.snakeyaml.resolver
+ 04.org.yaml.snakeyaml.merged.igraph-leiden.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> org.yaml.snakeyaml.comments
+      >> org.yaml.snakeyaml.emitter
+      >> org.yaml.snakeyaml.events
+ 05.org.yaml.snakeyaml.merged.igraph-leiden.cluster.3
+   >> Contains Bundled Legacy Packages:
+      >> org.yaml.snakeyaml.introspector
+      >> org.yaml.snakeyaml.util
+ 06.org.yaml.snakeyaml.merged.igraph-leiden.cluster.4
+   >> Contains Bundled Legacy Packages:
+      >> org.yaml.snakeyaml
+      >> org.yaml.snakeyaml.external.biz.base64Coder
+      >> org.yaml.snakeyaml.reader
+      >> org.yaml.snakeyaml.representer
+ 07.org.yaml.snakeyaml.scanner
+ 08.org.yaml.snakeyaml.serializer
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] org.yaml.snakeyaml.LoaderOptions [org.yaml.snakeyaml] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.comments.CommentEventsCollector [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.comments.CommentLine [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.comments.CommentType [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.composer.Composer [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.emitter.Emitter [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.scanner.ScannerImpl [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.scanner]
+  [MOVE] org.yaml.snakeyaml.serializer.Serializer [org.yaml.snakeyaml.comments] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.Construct [org.yaml.snakeyaml.constructor] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.CustomClassLoaderConstructor [org.yaml.snakeyaml.constructor] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.DuplicateKeyException [org.yaml.snakeyaml.constructor] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.emitter.Emitable [org.yaml.snakeyaml.emitter] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.emitter.EmitterState [org.yaml.snakeyaml.emitter] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.emitter.ScalarAnalysis [org.yaml.snakeyaml.emitter] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.DumperOptions [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.Yaml [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.composer.ComposerException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.constructor.AbstractConstruct [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.BaseConstructor [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.Constructor [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.ConstructorException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.constructor.SafeConstructor [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.emitter.EmitterException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.env.EnvScalarConstructor [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.error.Mark [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.error.MarkedYAMLException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.error.MissingEnvironmentVariableException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.error.YAMLException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.extensions.compactnotation.CompactConstructor [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.introspector.FieldProperty [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.introspector.MethodProperty [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.introspector.PropertySubstitute [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.introspector.PropertyUtils [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.nodes.Tag [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.parser.ParserException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.parser.ParserImpl [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.reader.ReaderException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.reader.StreamReader [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.scanner]
+  [MOVE] org.yaml.snakeyaml.representer.SafeRepresenter [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.scanner.ScannerException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.scanner]
+  [MOVE] org.yaml.snakeyaml.serializer.SerializerException [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.tokens.DirectiveToken [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.Token [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.util.UriEncoder [org.yaml.snakeyaml.error] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.events.AliasEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.CollectionEndEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.CollectionStartEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.CommentEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.DocumentEndEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.DocumentStartEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.Event [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.ImplicitTuple [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.MappingEndEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.MappingStartEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.NodeEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.ScalarEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.SequenceEndEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.SequenceStartEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.StreamEndEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.events.StreamStartEvent [org.yaml.snakeyaml.events] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.extensions.compactnotation.CompactData [org.yaml.snakeyaml.extensions.compactnotation] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.extensions.compactnotation.PackageCompactConstructor [org.yaml.snakeyaml.extensions.compactnotation] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder [org.yaml.snakeyaml.external.biz.base64Coder] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.introspector.BeanAccess [org.yaml.snakeyaml.introspector] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.introspector.GenericProperty [org.yaml.snakeyaml.introspector] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.introspector.MissingProperty [org.yaml.snakeyaml.introspector] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.introspector.Property [org.yaml.snakeyaml.introspector] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.TypeDescription [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.nodes.AnchorNode [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.CollectionNode [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.MappingNode [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.Node [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.NodeId [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.NodeTuple [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.ScalarNode [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.nodes.SequenceNode [org.yaml.snakeyaml.nodes] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.parser.Parser [org.yaml.snakeyaml.parser] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.2]
+  [MOVE] org.yaml.snakeyaml.parser.Production [org.yaml.snakeyaml.parser] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.parser.VersionTagsTuple [org.yaml.snakeyaml.parser] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.reader.UnicodeReader [org.yaml.snakeyaml.reader] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.representer.BaseRepresenter [org.yaml.snakeyaml.representer] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.representer.Represent [org.yaml.snakeyaml.representer] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.representer.Representer [org.yaml.snakeyaml.representer] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.4]
+  [MOVE] org.yaml.snakeyaml.resolver.Resolver [org.yaml.snakeyaml.resolver] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.resolver.ResolverTuple [org.yaml.snakeyaml.resolver] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.scanner.Scanner [org.yaml.snakeyaml.scanner] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.AliasToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.AnchorToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.BlockEndToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.BlockEntryToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.BlockMappingStartToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.BlockSequenceStartToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.CommentToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.DocumentEndToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.DocumentStartToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.FlowEntryToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.FlowMappingEndToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.FlowMappingStartToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.FlowSequenceEndToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.FlowSequenceStartToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.KeyToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.ScalarToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.StreamEndToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.StreamStartToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.TagToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.TagTuple [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.tokens.ValueToken [org.yaml.snakeyaml.tokens] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.util.ArrayStack [org.yaml.snakeyaml.util] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.0]
+  [MOVE] org.yaml.snakeyaml.util.ArrayUtils [org.yaml.snakeyaml.util] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+  [MOVE] org.yaml.snakeyaml.util.EnumUtils [org.yaml.snakeyaml.util] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.1]
+  [MOVE] org.yaml.snakeyaml.util.PlatformFeatureDetector [org.yaml.snakeyaml.util] --> [org.yaml.snakeyaml.merged.igraph-leiden.cluster.3]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 118
+ >Required Class Migrations: 111
+ >Codebase Mobility Rate   : 94.07%
+====================================================================================================

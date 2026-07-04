@@ -1,0 +1,655 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : mockito-core-1.10.19.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 4
+  Number_Of_Packages            : 72
+  Number_Of_Clusters            : 18
+  Modularization_Quality_Score  : 0.7294930400381583
+  MojoFM_Score                  : 34.24
+  General_Cluster_Purity_Mean   : 0.4722193521903731
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.merged.igraph-leiden.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito
+      >> org.mockito.configuration
+      >> org.mockito.exceptions
+      >> org.mockito.exceptions.misusing
+      >> org.mockito.internal.configuration
+      >> org.mockito.internal.configuration.injection
+      >> org.mockito.internal.configuration.injection.filter
+      >> org.mockito.internal.configuration.plugins
+      >> org.mockito.internal.creation.cglib
+      >> org.mockito.internal.invocation
+      >> org.mockito.internal.stubbing.answers
+      >> org.mockito.internal.stubbing.defaultanswers
+      >> org.mockito.internal.util
+      >> org.mockito.internal.util.io
+      >> org.mockito.internal.util.reflection
+      >> org.mockito.mock
+      >> org.mockito.stubbing
+      >> org.objenesis
+ 02.com.custom.generated.merged.igraph-leiden.cluster.1
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.cglib.beans
+      >> org.mockito.cglib.core
+      >> org.mockito.cglib.util
+ 03.com.custom.generated.merged.igraph-leiden.cluster.10
+   >> Contains Bundled Legacy Packages:
+      >> junit.framework
+      >> org.mockito.exceptions.base
+      >> org.mockito.exceptions.verification
+      >> org.mockito.internal.junit
+ 04.com.custom.generated.merged.igraph-leiden.cluster.12
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.cglib.reflect
+      >> org.mockito.internal.creation.util
+      >> org.mockito.internal.invocation.realmethod
+ 05.com.custom.generated.merged.igraph-leiden.cluster.13
+   >> Contains Bundled Legacy Packages:
+      >> org.junit.rules
+      >> org.junit.runners.model
+      >> org.mockito.junit
+ 06.com.custom.generated.merged.igraph-leiden.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.internal
+      >> org.mockito.internal.debugging
+      >> org.mockito.internal.exceptions
+      >> org.mockito.internal.exceptions.util
+      >> org.mockito.internal.handler
+      >> org.mockito.internal.stubbing
+      >> org.mockito.internal.verification
+      >> org.mockito.invocation
+      >> org.mockito.listeners
+ 07.com.custom.generated.merged.igraph-leiden.cluster.3
+   >> Contains Bundled Legacy Packages:
+      >> org.hamcrest
+      >> org.mockito.internal.matchers
+      >> org.mockito.internal.matchers.apachecommons
+      >> org.mockito.internal.progress
+ 08.com.custom.generated.merged.igraph-leiden.cluster.4
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.asm.signature
+      >> org.mockito.asm.util
+ 09.com.custom.generated.merged.igraph-leiden.cluster.5
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.internal.invocation.finder
+      >> org.mockito.internal.reporting
+      >> org.mockito.internal.util.collections
+      >> org.mockito.internal.verification.api
+      >> org.mockito.verification
+ 10.com.custom.generated.merged.igraph-leiden.cluster.6
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.asm.tree
+      >> org.mockito.asm.tree.analysis
+ 11.com.custom.generated.merged.igraph-leiden.cluster.7
+   >> Contains Bundled Legacy Packages:
+      >> org.junit.internal.runners
+      >> org.junit.runner
+      >> org.junit.runner.manipulation
+      >> org.junit.runner.notification
+      >> org.junit.runners
+      >> org.mockito.internal.runners
+      >> org.mockito.internal.runners.util
+      >> org.mockito.internal.util.junit
+      >> org.mockito.runners
+ 12.com.custom.generated.merged.igraph-leiden.cluster.8
+   >> Contains Bundled Legacy Packages:
+      >> org.mockito.cglib.proxy
+      >> org.mockito.internal.creation.instance
+ 13.com.custom.generated.merged.igraph-leiden.cluster.9
+   >> Contains Bundled Legacy Packages:
+      >> org.apache.tools.ant
+      >> org.apache.tools.ant.types
+      >> org.mockito.cglib.transform
+ 14.org.mockito.asm
+ 15.org.mockito.cglib.transform.impl
+ 16.org.mockito.exceptions.stacktrace
+ 17.org.mockito.internal.listeners
+ 18.org.mockito.plugins
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] junit.framework.ComparisonFailure [junit.framework] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.apache.tools.ant.BuildException [org.apache.tools.ant] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.apache.tools.ant.DirectoryScanner [org.apache.tools.ant] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.apache.tools.ant.Task [org.apache.tools.ant] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.apache.tools.ant.types.FileSet [org.apache.tools.ant.types] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.AbstractProcessTask [org.apache.tools.ant.types] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.hamcrest.BaseMatcher [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.hamcrest.Description [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.hamcrest.Matcher [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.hamcrest.SelfDescribing [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.hamcrest.StringDescription [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.ArgumentMatcher [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.invocation.ArgumentsComparator [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.matchers.And [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Any [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.ArrayEquals [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.CapturingMatcher [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.CompareTo [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Contains [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.EndsWith [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Equals [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.EqualsWithDelta [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Find [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.InstanceOf [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.MatchersPrinter [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.matchers.Matches [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Not [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.NotNull [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Null [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Or [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Same [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.StartsWith [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.VarargCapturingMatcher [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.apachecommons.ReflectionEquals [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.verification.argumentmatching.ArgumentMatchingTool [org.hamcrest] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.junit.internal.runners.JUnit4ClassRunner [org.junit.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.rules.MethodRule [org.junit.rules] --> [com.custom.generated.merged.igraph-leiden.cluster.13]
+  [MOVE] org.junit.runner.Runner [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.runners.MockitoJUnitRunner [org.junit.runner] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.runner.manipulation.Filterable [org.junit.runner.manipulation] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.runner.notification.Failure [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.runner.notification.RunListener [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.runner.notification.RunNotifier [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.runners.JUnit44RunnerImpl [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.runners.JUnit45AndHigherRunnerImpl [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.runners.util.FrameworkUsageValidator [org.junit.runner.notification] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.runners.BlockJUnit4ClassRunner [org.junit.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.junit.runners.model.Statement [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.13]
+  [MOVE] org.mockito.internal.junit.JUnitRule [org.junit.runners.model] --> [com.custom.generated.merged.igraph-leiden.cluster.13]
+  [MOVE] org.mockito.InOrder [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.Incubating [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.Mock [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.MockSettings [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.MockingDetails [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.MockitoDebugger [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.ReturnValues [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.matchers.AnyVararg [org.mockito] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.asm.AnnotationVisitor [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.ClassAdapter [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.ClassReader [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.ClassVisitor [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.FieldVisitor [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.MethodAdapter [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.MethodVisitor [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.Opcodes [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.Type [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.asm.tree.AnnotationNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.tree.ClassNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.tree.FieldInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.FieldNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.tree.FrameNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.IincInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.InnerClassNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.tree.InsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.IntInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.JumpInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.LabelNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.LdcInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.LineNumberNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.LocalVariableNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.LookupSwitchInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.MethodInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.MethodNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.MultiANewArrayInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.TableSwitchInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.TryCatchBlockNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.TypeInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.VarInsnNode [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.Analyzer [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.BasicInterpreter [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.BasicValue [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.BasicVerifier [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.Frame [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.SimpleVerifier [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.SourceInterpreter [org.mockito.asm] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.signature.SignatureReader [org.mockito.asm.signature] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.signature.SignatureVisitor [org.mockito.asm.signature] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.CheckSignatureAdapter [org.mockito.asm.signature] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.TraceClassVisitor [org.mockito.asm.signature] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.TraceMethodVisitor [org.mockito.asm.signature] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.TraceSignatureVisitor [org.mockito.asm.signature] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.tree.AbstractInsnNode [org.mockito.asm.tree] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.InsnList [org.mockito.asm.tree] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.MemberNode [org.mockito.asm.tree] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.tree.analysis.AnalyzerException [org.mockito.asm.tree.analysis] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.Interpreter [org.mockito.asm.tree.analysis] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.SmallSet [org.mockito.asm.tree.analysis] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.SourceValue [org.mockito.asm.tree.analysis] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.Subroutine [org.mockito.asm.tree.analysis] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.tree.analysis.Value [org.mockito.asm.tree.analysis] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.mockito.asm.util.ASMifiable [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.ASMifierAbstractVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.ASMifierAnnotationVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.ASMifierClassVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.ASMifierFieldVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.ASMifierMethodVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.AbstractVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.CheckAnnotationAdapter [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.CheckClassAdapter [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.CheckFieldAdapter [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.CheckMethodAdapter [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.TraceAbstractVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.TraceAnnotationVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.TraceFieldVisitor [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.asm.util.Traceable [org.mockito.asm.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.core.DebuggingClassWriter [org.mockito.asm.util] --> [org.mockito.asm]
+  [MOVE] org.mockito.cglib.beans.BeanMap [org.mockito.cglib.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.BeanMapEmitter [org.mockito.cglib.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.BulkBean [org.mockito.cglib.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.BulkBeanEmitter [org.mockito.cglib.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.BulkBeanException [org.mockito.cglib.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.BeanCopier [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.BeanGenerator [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.beans.ImmutableBean [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.AbstractClassGenerator [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Block [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.ClassEmitter [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.ClassGenerator [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.core.ClassInfo [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.ClassNameReader [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.core.ClassesKey [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.CodeEmitter [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.CodeGenerationException [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.CollectionUtils [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Constants [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Customizer [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.DefaultGeneratorStrategy [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.core.DefaultNamingPolicy [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.core.DuplicatesPredicate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.EmitUtils [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.GeneratorStrategy [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.core.KeyFactory [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Local [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.LocalVariablesSorter [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.core.MethodInfo [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.MethodInfoTransformer [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.MethodWrapper [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.NamingPolicy [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.core.ObjectSwitchCallback [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Predicate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.ProcessArrayCallback [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.ProcessSwitchCallback [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.ReflectUtils [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.RejectModifierPredicate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Signature [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.Transformer [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.TypeUtils [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.core.VisibilityPredicate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.InterfaceMaker [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.UndeclaredThrowableException [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.reflect.ConstructorDelegate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.reflect.MethodDelegate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.reflect.MulticastDelegate [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.util.ParallelSorter [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.util.ParallelSorterEmitter [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.util.StringSwitcher [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.internal.creation.cglib.MockitoNamingPolicy [org.mockito.cglib.core] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.Callback [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.CallbackFilter [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.CallbackGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.CallbackHelper [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.CallbackInfo [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.Dispatcher [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.DispatcherGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.Enhancer [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.Factory [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.cglib.proxy.FixedValue [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.FixedValueGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.InvocationHandler [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.InvocationHandlerGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.LazyLoader [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.LazyLoaderGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.MethodInterceptor [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.MethodInterceptorGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.Mixin [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.MixinBeanEmitter [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.MixinEmitter [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.MixinEverythingEmitter [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.NoOp [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.NoOpGenerator [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.Proxy [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.proxy.ProxyRefDispatcher [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.internal.creation.cglib.CglibMockMaker [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.cglib.ClassImposterizer [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.internal.creation.cglib.DelegatingMockitoMethodProxy [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.internal.creation.cglib.SerializableMockitoMethodProxy [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.internal.creation.cglib.SerializableNoOp [org.mockito.cglib.proxy] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.cglib.proxy.MethodProxy [org.mockito.cglib.reflect] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.cglib.reflect.FastClass [org.mockito.cglib.reflect] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.cglib.reflect.FastClassEmitter [org.mockito.cglib.reflect] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.reflect.FastConstructor [org.mockito.cglib.reflect] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.cglib.reflect.FastMember [org.mockito.cglib.reflect] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.cglib.reflect.FastMethod [org.mockito.cglib.reflect] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.cglib.transform.AbstractClassFilterTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.AbstractClassLoader [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.AbstractClassTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.AbstractTransformTask [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.AnnotationVisitorTee [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.ClassEmitterTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.ClassFilter [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.ClassFilterTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.ClassReaderGenerator [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.ClassTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.ClassTransformerChain [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.ClassTransformerFactory [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.ClassTransformerTee [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.ClassVisitorTee [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.FieldVisitorTee [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.MethodFilter [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.MethodFilterTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.MethodVisitorTee [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] org.mockito.cglib.transform.TransformingClassGenerator [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.TransformingClassLoader [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.impl.AccessFieldTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.AddDelegateTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.AddInitTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.AddPropertyTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.AddStaticInitTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.FieldProviderTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.InterceptFieldTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.UndeclaredThrowableStrategy [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.9]
+  [MOVE] org.mockito.cglib.transform.impl.UndeclaredThrowableTransformer [org.mockito.cglib.transform] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.transform.impl.InterceptFieldFilter [org.mockito.cglib.transform.impl] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.cglib.util.SorterTemplate [org.mockito.cglib.util] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.mockito.configuration.AnnotationEngine [org.mockito.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.configuration.IMockitoConfiguration [org.mockito.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.PrintableInvocation [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.configuration.injection.filter.FinalMockCandidateFilter [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.scanner.InjectMocksScanner [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.OngoingStubbingImpl [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.stubbing.answers.AnswersValidator [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.ReturnsArgumentAt [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.verification.checkers.AtLeastXNumberOfInvocationsChecker [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.AtLeastXNumberOfInvocationsInOrderChecker [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.invocation.DescribedInvocation [org.mockito.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.exceptions.base.MockitoAssertionError [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.base.MockitoException [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.base.MockitoSerializationIssue [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.verification.NeverWantedButInvoked [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.verification.NoInteractionsWanted [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.verification.SmartNullPointerException [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.verification.TooLittleActualInvocations [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.verification.TooManyActualInvocations [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.verification.VerificationInOrderFailure [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.InOrderImpl [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.configuration.injection.ConstructorInjection [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.PropertyAndSetterInjection [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.plugins.PluginFinder [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.instance.InstantationException [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.invocation.SerializableMethod [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.ReturnsElementsOf [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.io.IOUtil [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.FieldReader [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.verification.AtLeast [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.AtMost [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.Calls [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.Times [org.mockito.exceptions.base] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.exceptions.misusing.CannotStubVoidMethodWithReturnValue [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.CannotVerifyStubOnlyMock [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.FriendlyReminderException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.InvalidUseOfMatchersException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.MissingMethodInvocationException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.MockitoConfigurationException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.NotAMockException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.NullInsteadOfMockException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.UnfinishedStubbingException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.UnfinishedVerificationException [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.misusing.WrongTypeOfReturnValue [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.plugins.PluginLoader [org.mockito.exceptions.misusing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.junit.FriendlyExceptionMaker [org.mockito.exceptions.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.InternalMockHandler [org.mockito.internal] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.MockitoAnnotations [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.CaptorAnnotationProcessor [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.ClassPathLoader [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.DefaultAnnotationEngine [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.DefaultInjectionEngine [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.FieldAnnotationProcessor [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.GlobalConfiguration [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.InjectingAnnotationEngine [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.MockAnnotationProcessor [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.MockitoAnnotationsMockAnnotationProcessor [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.SpyAnnotationEngine [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.instance.ObjenesisInstantiator [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.internal.exceptions.stacktrace.ConditionalStackTraceFilter [org.mockito.internal.configuration] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.MockInjectionStrategy [org.mockito.internal.configuration.injection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.filter.MockCandidateFilter [org.mockito.internal.configuration.injection.filter] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.filter.OngoingInjecter [org.mockito.internal.configuration.injection.filter] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.filter.TypeBasedCandidateFilter [org.mockito.internal.configuration.injection.filter] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.plugins.PluginRegistry [org.mockito.internal.configuration.plugins] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.plugins.Plugins [org.mockito.internal.configuration.plugins] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.cglib.CGLIBHacker [org.mockito.internal.creation.cglib] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.instance.ConstructorInstantiator [org.mockito.internal.creation.instance] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.internal.creation.instance.Instantiator [org.mockito.internal.creation.instance] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.internal.creation.util.MockitoMethodProxy [org.mockito.internal.creation.util] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.internal.creation.util.SearchingClassLoader [org.mockito.internal.creation.util] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+  [MOVE] org.mockito.Mockito [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.Reporter [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.MockSettingsImpl [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.debugging.FindingsListener [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.debugging.Localized [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.debugging.LocationImpl [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.debugging.LoggingListener [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.debugging.MockitoDebuggerImpl [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.debugging.VerboseMockInvocationLogger [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.debugging.WarningsCollector [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.debugging.WarningsFinder [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.debugging.WarningsPrinterImpl [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.invocation.InvocationImpl [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.matchers.LocalizedMatcher [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.progress.MockingProgressImpl [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.ReturnsSmartNulls [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.runners.ConsoleSpammingMockitoJUnitRunner [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.runners.VerboseMockitoJUnitRunner [org.mockito.internal.debugging] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.exceptions.ExceptionIncludingMockitoWarnings [org.mockito.internal.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.exceptions.VerificationAwareInvocation [org.mockito.internal.exceptions] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.exceptions.util.ScenarioPrinter [org.mockito.internal.exceptions.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.handler.MockHandlerFactory [org.mockito.internal.handler] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.handler.MockHandlerImpl [org.mockito.internal.handler] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.handler.NullResultGuardian [org.mockito.internal.handler] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.util.MockUtil [org.mockito.internal.handler] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.DelegatingMethod [org.mockito.internal.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.invocation.AbstractAwareMethod [org.mockito.internal.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.invocation.CapturesArgumensFromInvocation [org.mockito.internal.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.invocation.MockitoMethod [org.mockito.internal.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.MockitoCore [org.mockito.internal.invocation.finder] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.invocation.finder.AllInvocationsFinder [org.mockito.internal.invocation.finder] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.invocation.finder.VerifiableInvocationsFinder [org.mockito.internal.invocation.finder] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.InOrderWrapper [org.mockito.internal.invocation.finder] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.creation.cglib.MethodInterceptorFilter [org.mockito.internal.invocation.realmethod] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.invocation.realmethod.CleanTraceRealMethod [org.mockito.internal.invocation.realmethod] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.internal.invocation.realmethod.DefaultRealMethod [org.mockito.internal.invocation.realmethod] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.internal.invocation.realmethod.RealMethod [org.mockito.internal.invocation.realmethod] --> [com.custom.generated.merged.igraph-leiden.cluster.12]
+  [MOVE] org.mockito.exceptions.verification.junit.JUnitTool [org.mockito.internal.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.junit.JUnitDetecter [org.mockito.internal.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.junit.JUnitTool [org.mockito.internal.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.handler.InvocationNotifierHandler [org.mockito.internal.listeners] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.listeners.NotifiedMethodInvocationReport [org.mockito.internal.listeners] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.matchers.CapturesArguments [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.CompareEqual [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.ContainsExtraTypeInformation [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.Equality [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.matchers.GreaterOrEqual [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.GreaterThan [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.LessOrEqual [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.LessThan [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.MatcherDecorator [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.VarargMatcher [org.mockito.internal.matchers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.Matchers [org.mockito.internal.matchers.apachecommons] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.matchers.apachecommons.EqualsBuilder [org.mockito.internal.matchers.apachecommons] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.AdditionalMatchers [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.ArgumentCaptor [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.invocation.MatchersBinder [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.progress.ArgumentMatcherStorage [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.progress.ArgumentMatcherStorageImpl [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.progress.IOngoingStubbing [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.progress.MockingProgress [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.progress.SequenceNumber [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.progress.ThreadSafeMockingProgress [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.stubbing.InvocationContainerImpl [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.stubbing.DeprecatedOngoingStubbing [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.stubbing.OngoingStubbing [org.mockito.internal.progress] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.exceptions.Discrepancy [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.exceptions.Pluralizer [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.invocation.InvocationMatcher [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.reporting.Discrepancy [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.reporting.Pluralizer [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.reporting.SmartPrinter [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.AtLeastDiscrepancy [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.MissingInvocationChecker [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.MissingInvocationInOrderChecker [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.NonGreedyNumberOfInvocationsInOrderChecker [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.NumberOfInvocationsChecker [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.checkers.NumberOfInvocationsInOrderChecker [org.mockito.internal.reporting] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.runners.RunnerImpl [org.mockito.internal.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.runners.RunnerFactory [org.mockito.internal.runners.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.runners.util.RunnerProvider [org.mockito.internal.runners.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.runners.util.TestMethodsFinder [org.mockito.internal.runners.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.stubbing.ConsecutiveStubbing [org.mockito.internal.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.stubbing.InvocationContainer [org.mockito.internal.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.stubbing.answers.ReturnsElementsOf [org.mockito.internal.stubbing.answers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.AdditionalAnswers [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.Answers [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.configuration.DefaultMockitoConfiguration [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.ClonesArguments [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.Answers [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.ForwardsInvocations [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.GloballyConfiguredAnswer [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.ReturnsDeepStubs [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.ReturnsEmptyValues [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.ReturnsMocks [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.defaultanswers.ReturnsMoreEmptyValues [org.mockito.internal.stubbing.defaultanswers] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.exceptions.verification.ArgumentsAreDifferent [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.verification.WantedButNotInvoked [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.exceptions.verification.junit.ArgumentsAreDifferent [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.configuration.injection.MockInjection [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.SpyOnInjectedFieldsHandler [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.filter.NameBasedCandidateFilter [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.injection.scanner.MockScanner [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.cglib.AcrossJVMSerializationFeature [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.invocation.UnusedStubsFinder [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.progress.HandyReturnValues [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.reporting.PrintSettings [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.stubbing.StubberImpl [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.MethodInfo [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.ThrowsException [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.Checks [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.ConsoleMockitoLogger [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.util.Decamelizer [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] org.mockito.internal.util.DefaultMockingDetails [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.MockCreationValidator [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.MockNameImpl [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.MockitoLogger [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.util.ObjectMethodsGuru [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.Primitives [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.RemoveFirstLine [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.10]
+  [MOVE] org.mockito.internal.util.SimpleMockitoLogger [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.util.StringJoiner [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.Timer [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.util.collections.HashCodeAndEqualsMockWrapper [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.collections.HashCodeAndEqualsSafeSet [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.FieldInitializer [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.Fields [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.util.reflection.GenericMetadataSupport [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.InstanceField [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.DefaultRegisteredInvocations [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.verification.VerificationDataImpl [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.VerificationOverTimeImpl [org.mockito.internal.util] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.invocation.ArgumentsProcessor [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.invocation.InvocationsFinder [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.util.collections.ArrayUtils [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.util.collections.IdentitySet [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.util.collections.Iterables [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.collections.ListUtil [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.util.collections.Sets [org.mockito.internal.util.collections] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.plugins.PluginFileReader [org.mockito.internal.util.io] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.junit.JUnitFailureHacker [org.mockito.internal.util.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.util.reflection.AccessibilityChanger [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.BeanPropertySetter [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.Constructors [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.FieldCopier [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.FieldInitializationReport [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.FieldSetter [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.GenericMaster [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.LenientCopyTool [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.util.reflection.Whitebox [org.mockito.internal.util.reflection] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.internal.verification.InOrderContextImpl [org.mockito.internal.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.RegisteredInvocations [org.mockito.internal.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.verification.SingleRegisteredInvocation [org.mockito.internal.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.verification.VerificationModeFactory [org.mockito.internal.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.api.InOrderContext [org.mockito.internal.verification.api] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.api.VerificationData [org.mockito.internal.verification.api] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.api.VerificationDataInOrder [org.mockito.internal.verification.api] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.api.VerificationDataInOrderImpl [org.mockito.internal.verification.api] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.api.VerificationInOrderMode [org.mockito.internal.verification.api] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.invocation.InvocationMarker [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.invocation.StubInfoImpl [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.invocation.Invocation [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.invocation.InvocationOnMock [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.invocation.Location [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.invocation.MockHandler [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.invocation.StubInfo [org.mockito.invocation] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.junit.MockitoJUnit [org.mockito.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.13]
+  [MOVE] org.mockito.junit.MockitoJUnitRule [org.mockito.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.13]
+  [MOVE] org.mockito.junit.MockitoRule [org.mockito.junit] --> [com.custom.generated.merged.igraph-leiden.cluster.13]
+  [MOVE] org.mockito.listeners.InvocationListener [org.mockito.listeners] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.listeners.MethodInvocationReport [org.mockito.listeners] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.creation.instance.InstantiatorProvider [org.mockito.mock] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.creation.settings.CreationSettings [org.mockito.mock] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.mock.MockCreationSettings [org.mockito.mock] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.mock.MockName [org.mockito.mock] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.mock.SerializableMode [org.mockito.mock] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.configuration.plugins.DefaultPluginSwitch [org.mockito.plugins] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.exceptions.stacktrace.StackTraceFilter [org.mockito.plugins] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.plugins.MockMaker [org.mockito.plugins] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.plugins.PluginSwitch [org.mockito.plugins] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.runners.MockitoJUnit44Runner [org.mockito.runners] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] org.mockito.BDDMockito [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.BaseStubbing [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.stubbing.StubbedInvocationMatcher [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.stubbing.VoidMethodStubbableImpl [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.stubbing.answers.AnswerReturnValuesAdapter [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.CallsRealMethods [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.DoesNothing [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.internal.stubbing.answers.Returns [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.stubbing.Answer [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.stubbing.Stubber [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.mockito.stubbing.VoidMethodStubbable [org.mockito.stubbing] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] org.mockito.internal.verification.MockAwareVerificationMode [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.NoMoreInteractions [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.verification.Only [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.verification.After [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.verification.Timeout [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.verification.VerificationAfterDelay [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.verification.VerificationMode [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.verification.VerificationWithTimeout [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.verification.VerificationWrapper [org.mockito.verification] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] org.mockito.internal.stubbing.answers.ThrowsExceptionClass [org.objenesis] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.objenesis.ObjenesisHelper [org.objenesis] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.objenesis.ObjenesisStd [org.objenesis] --> [com.custom.generated.merged.igraph-leiden.cluster.8]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 539
+ >Required Class Migrations: 519
+ >Codebase Mobility Rate   : 96.29%
+====================================================================================================

@@ -1,0 +1,287 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : dom4j-2.1.3.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : NetworkX-Louvain
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 5
+  Number_Of_Packages            : 26
+  Number_Of_Clusters            : 11
+  Modularization_Quality_Score  : 0.5915067958865914
+  MojoFM_Score                  : 36.45
+  General_Cluster_Purity_Mean   : 0.49755887846789637
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.merged.networkx-louvain.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> org.dom4j.io
+      >> org.xml.sax.ext
+      >> org.xml.sax.helpers
+ 02.com.custom.generated.merged.networkx-louvain.cluster.3
+   >> Contains Bundled Legacy Packages:
+      >> org.dom4j.jaxb
+      >> org.gjt.xpp
+      >> org.xml.sax
+ 03.com.custom.generated.merged.networkx-louvain.cluster.5
+   >> Contains Bundled Legacy Packages:
+      >> org.dom4j.datatype
+      >> org.xmlpull.v1
+ 04.com.custom.generated.merged.networkx-louvain.cluster.6
+   >> Contains Bundled Legacy Packages:
+      >> com.sun.msv.datatype
+      >> com.sun.msv.datatype.xsd
+      >> org.dom4j.bean
+      >> org.relaxng.datatype
+ 05.com.custom.generated.merged.networkx-louvain.cluster.7
+   >> Contains Bundled Legacy Packages:
+      >> org.dom4j.rule
+      >> org.dom4j.rule.pattern
+      >> org.dom4j.xpath
+      >> org.jaxen
+      >> org.jaxen.dom4j
+      >> org.jaxen.pattern
+      >> org.jaxen.saxpath
+ 06.com.custom.generated.merged.networkx-louvain.cluster.8
+   >> Contains Bundled Legacy Packages:
+      >> org.dom4j.dom
+      >> org.w3c.dom
+ 07.org.dom4j
+ 08.org.dom4j.dtd
+ 09.org.dom4j.swing
+ 10.org.dom4j.tree
+ 11.org.dom4j.util
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] com.sun.msv.datatype.DatabindableDatatype [com.sun.msv.datatype] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] com.sun.msv.datatype.SerializationContext [com.sun.msv.datatype] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] com.sun.msv.datatype.xsd.DatatypeFactory [com.sun.msv.datatype.xsd] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] com.sun.msv.datatype.xsd.TypeIncubator [com.sun.msv.datatype.xsd] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] com.sun.msv.datatype.xsd.XSDatatype [com.sun.msv.datatype.xsd] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.datatype.DatatypeAttribute [com.sun.msv.datatype.xsd] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.datatype.DatatypeElement [com.sun.msv.datatype.xsd] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.Attribute [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.Branch [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.Document [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.DocumentException [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.DocumentType [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.Element [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.ElementHandler [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.ElementPath [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.Entity [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.IllegalAddException [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.InvalidXPathException [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.Node [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.NodeFilter [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.ProcessingInstruction [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.Visitor [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.VisitorSupport [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.XPath [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.XPathException [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.bean.BeanMetaData [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.datatype.DatatypeElementFactory [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.datatype.NamedTypeResolver [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.io.SAXEventRecorder [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.STAXEventReader [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.io.STAXEventWriter [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.rule.Mode [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.Pattern [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.Stylesheet [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.pattern.DefaultPattern [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.swing.BranchTreeNode [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.swing.LeafTreeNode [org.dom4j] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.swing.XMLTableColumnDefinition [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.swing.XMLTableDefinition [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.swing.XMLTableModel [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.util.NodeComparator [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.ProxyDocumentFactory [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.XMLErrorHandler [org.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.bean.BeanAttributeList [org.dom4j.bean] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.datatype.InvalidSchemaException [org.dom4j.datatype] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.dom.DOMAttribute [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMAttributeNodeMap [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMCDATA [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMComment [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMDocument [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMDocumentType [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMElement [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMEntityReference [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMNamespace [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMNodeHelper [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMProcessingInstruction [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.dom.DOMText [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.io.DOMSAXContentHandler [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.jaxb.JAXBSupport [org.dom4j.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXContentHandler [org.dom4j.dtd] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.DocumentHelper [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.datatype.DatatypeDocumentFactory [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.io.DOMDocumentResult [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.DOMWriter [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.DispatchHandler [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.DocumentInputSource [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.DocumentResult [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.DocumentSource [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.ElementModifier [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.ElementStack [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.HTMLWriter [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.JAXPHelper [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.OutputFormat [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.PruningDispatchHandler [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.PruningElementStack [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.SAXHelper [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXModifier [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXModifyContentHandler [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.SAXModifyElementHandler [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.io.SAXModifyException [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXModifyReader [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXReader [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXValidator [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.SAXWriter [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.XMLResult [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.io.XPPReader [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.jaxb.JAXBModifier [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.jaxb.JAXBReader [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.jaxb.JAXBWriter [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.tree.AbstractDocument [org.dom4j.io] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.AbstractElement [org.dom4j.io] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.jaxb.JAXBObjectHandler [org.dom4j.jaxb] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.jaxb.JAXBObjectModifier [org.dom4j.jaxb] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.jaxb.JAXBRuntimeException [org.dom4j.jaxb] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.rule.Action [org.dom4j.rule] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.NullAction [org.dom4j.rule] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.Rule [org.dom4j.rule] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.RuleSet [org.dom4j.rule] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.RuleManager [org.dom4j.rule.pattern] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.rule.pattern.NodeTypePattern [org.dom4j.rule.pattern] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.Namespace [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.bean.BeanAttribute [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.bean.BeanDocumentFactory [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.bean.BeanElement [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.io.DOMReader [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.tree.AbstractAttribute [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.tree.AbstractBranch [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.AbstractCDATA [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.AbstractCharacterData [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.AbstractComment [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.AbstractDocumentType [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.AbstractEntity [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.AbstractNode [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.AbstractProcessingInstruction [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.AbstractText [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.BackedList [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.tree.BaseElement [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.tree.ContentListFacade [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.tree.DefaultAttribute [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.tree.DefaultCDATA [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.DefaultComment [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.DefaultDocument [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.DefaultDocumentType [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.DefaultElement [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.tree.DefaultEntity [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.DefaultNamespace [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.tree.DefaultProcessingInstruction [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.DefaultText [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.FlyweightAttribute [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.tree.FlyweightCDATA [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.FlyweightComment [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.FlyweightEntity [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.FlyweightProcessingInstruction [org.dom4j.tree] --> [org.dom4j.swing]
+  [MOVE] org.dom4j.tree.FlyweightText [org.dom4j.tree] --> [org.dom4j]
+  [MOVE] org.dom4j.tree.NamespaceCache [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.tree.NamespaceStack [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.tree.QNameCache [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.tree.SingleIterator [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.xpp.ProxyXmlStartTag [org.dom4j.tree] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.DocumentFactory [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.QName [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.datatype.SchemaParser [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.dom.DOMDocumentFactory [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.dom4j.io.XMLWriter [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.util.AttributeHelper [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.IndexedDocumentFactory [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.IndexedElement [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.NonLazyDocumentFactory [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.NonLazyElement [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.StringUtils [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.dom4j.util.UserDataAttribute [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.dom4j.util.UserDataDocumentFactory [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.util.UserDataElement [org.dom4j.util] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.dom4j.xpath.DefaultNamespaceContext [org.dom4j.xpath] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.xpath.DefaultXPath [org.dom4j.xpath] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.gjt.xpp.XmlPullParser [org.gjt.xpp] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.gjt.xpp.XmlPullParserFactory [org.gjt.xpp] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.gjt.xpp.XmlStartTag [org.gjt.xpp] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.jaxen.Context [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.ContextSupport [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.JaxenException [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.NamespaceContext [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.SimpleNamespaceContext [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.SimpleVariableContext [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.VariableContext [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.XPath [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.XPathFunctionContext [org.jaxen] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.dom4j.DocumentNavigator [org.jaxen.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.dom4j.Dom4jXPath [org.jaxen.dom4j] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.pattern.Pattern [org.jaxen.pattern] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.pattern.PatternParser [org.jaxen.pattern] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.dom4j.xpath.XPathPattern [org.jaxen.saxpath] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.jaxen.saxpath.SAXPathException [org.jaxen.saxpath] --> [com.custom.generated.merged.networkx-louvain.cluster.7]
+  [MOVE] org.relaxng.datatype.DatatypeException [org.relaxng.datatype] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.relaxng.datatype.ValidationContext [org.relaxng.datatype] --> [com.custom.generated.merged.networkx-louvain.cluster.6]
+  [MOVE] org.w3c.dom.Attr [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.CDATASection [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.Comment [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.DOMException [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.DOMImplementation [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.Document [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.w3c.dom.DocumentType [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.Element [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.EntityReference [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.NamedNodeMap [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.Node [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.NodeList [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.ProcessingInstruction [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.w3c.dom.Text [org.w3c.dom] --> [com.custom.generated.merged.networkx-louvain.cluster.8]
+  [MOVE] org.xml.sax.Attributes [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.ContentHandler [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.DTDHandler [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.EntityResolver [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.xml.sax.ErrorHandler [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.xml.sax.InputSource [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.xml.sax.SAXException [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.SAXNotSupportedException [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.SAXParseException [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.xml.sax.XMLFilter [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.xml.sax.XMLReader [org.xml.sax] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.xml.sax.ext.DeclHandler [org.xml.sax.ext] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.ext.LexicalHandler [org.xml.sax.ext] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.ext.Locator2 [org.xml.sax.ext] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.helpers.AttributesImpl [org.xml.sax.helpers] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.helpers.DefaultHandler [org.xml.sax.helpers] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.helpers.LocatorImpl [org.xml.sax.helpers] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.helpers.XMLFilterImpl [org.xml.sax.helpers] --> [com.custom.generated.merged.networkx-louvain.cluster.0]
+  [MOVE] org.xml.sax.helpers.XMLReaderFactory [org.xml.sax.helpers] --> [com.custom.generated.merged.networkx-louvain.cluster.3]
+  [MOVE] org.dom4j.io.XPP3Reader [org.xmlpull.v1] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.xmlpull.v1.XmlPullParser [org.xmlpull.v1] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+  [MOVE] org.xmlpull.v1.XmlPullParserFactory [org.xmlpull.v1] --> [com.custom.generated.merged.networkx-louvain.cluster.5]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 228
+ >Required Class Migrations: 211
+ >Codebase Mobility Rate   : 92.54%
+====================================================================================================

@@ -41,7 +41,10 @@ def add_preprocessing_steps(
     fileType: str,
     savePreprocessData: bool = False,
     loadFromPreviousStep: bool = True,
+    saveCleanData: bool = False,
 ):
+    if savePreprocessData:
+        saveCleanData = True
     step = DataCleaningStep(
         runID=runID,
         dataLoaderClass=SQLDataLoader,
@@ -50,7 +53,7 @@ def add_preprocessing_steps(
         fileType=fileType,
         stepID="DataCleaningStep-0",
         stepInputsIDs=["DependencyExtractor-0"],
-        saveResults=savePreprocessData,
+        saveResults=saveCleanData,
         loadFromPreviousStep=False,
     )
 

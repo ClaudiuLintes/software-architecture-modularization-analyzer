@@ -56,6 +56,7 @@ def add_pipeline_steps(
     startingSeed: int,
     numberOfSeeds: int,
     savePreprocessData: bool = False,
+    saveCleanData: bool = False,
     saveClusterData: bool = True,
     saveClusterResults: bool = True,
     loadFromPreviousStep: bool = True,
@@ -66,6 +67,7 @@ def add_pipeline_steps(
         fileType=fileType,
         runID=runID,
         savePreprocessData=savePreprocessData,
+        saveCleanData=saveCleanData,
         loadFromPreviousStep=loadFromPreviousStep,
     )
     pipeline = add_clustering_steps(
@@ -154,6 +156,7 @@ def main():
         saveClusterData=saveClusterData,
         saveClusterResults=saveClusterResults,
         loadFromPreviousStep=True,
+        saveCleanData=args.store_clean,
     )
 
     pipeline.run_pipeline()

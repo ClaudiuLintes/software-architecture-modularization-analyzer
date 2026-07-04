@@ -1,0 +1,80 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : gson-2.6.2.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : NetworkX-Louvain
+  Cluster_Graphing_Mode_Used    : SPLIT
+  Cluster_Seed_Used             : 7
+  Number_Of_Packages            : 6
+  Number_Of_Clusters            : 6
+  Modularization_Quality_Score  : 0.34022048080295214
+  MojoFM_Score                  : 46.3
+  General_Cluster_Purity_Mean   : 0.4632218954934771
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.25}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.google.gson
+ 02.com.google.gson.annotations
+ 03.com.google.gson.internal
+ 04.com.google.gson.internal.bind.util
+ 05.com.google.gson.reflect
+ 06.com.google.gson.stream
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] com.google.gson.ExclusionStrategy [com.google.gson] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.FieldAttributes [com.google.gson] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.FieldNamingPolicy [com.google.gson] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.FieldNamingStrategy [com.google.gson] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.InstanceCreator [com.google.gson] --> [com.google.gson.internal]
+  [MOVE] com.google.gson.JsonArray [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.JsonDeserializationContext [com.google.gson] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.JsonElement [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.JsonNull [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.JsonObject [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.JsonPrimitive [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.JsonSerializationContext [com.google.gson] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.LongSerializationPolicy [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.TypeAdapter [com.google.gson] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.TypeAdapterFactory [com.google.gson] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.internal.bind.JsonTreeReader [com.google.gson] --> [com.google.gson.internal.bind.util]
+  [MOVE] com.google.gson.internal.bind.JsonTreeWriter [com.google.gson] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.annotations.Expose [com.google.gson.annotations] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.annotations.JsonAdapter [com.google.gson.annotations] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.annotations.SerializedName [com.google.gson.annotations] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.annotations.Since [com.google.gson.annotations] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.annotations.Until [com.google.gson.annotations] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.internal. [com.google.gson.internal] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.internal.JsonReaderInternalAccess [com.google.gson.internal] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.internal.LazilyParsedNumber [com.google.gson.internal] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.internal.LinkedTreeMap [com.google.gson.internal] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.internal.Primitives [com.google.gson.internal] --> [com.google.gson.reflect]
+  [MOVE] com.google.gson.DefaultDateTypeAdapter [com.google.gson.internal.bind.util] --> [com.google.gson]
+  [MOVE] com.google.gson.internal.bind.util.ISO8601Utils [com.google.gson.internal.bind.util] --> [com.google.gson]
+  [MOVE] com.google.gson.Gson [com.google.gson.reflect] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.internal.ConstructorConstructor [com.google.gson.reflect] --> [com.google.gson.internal]
+  [MOVE] com.google.gson.internal.bind.MapTypeAdapterFactory [com.google.gson.reflect] --> [com.google.gson.annotations]
+  [MOVE] com.google.gson.internal.bind.ObjectTypeAdapter [com.google.gson.reflect] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper [com.google.gson.reflect] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.internal.bind.TypeAdapters [com.google.gson.reflect] --> [com.google.gson.stream]
+  [MOVE] com.google.gson.stream.JsonToken [com.google.gson.stream] --> [com.google.gson.internal.bind.util]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 60
+ >Required Class Migrations: 36
+ >Codebase Mobility Rate   : 60.00%
+====================================================================================================

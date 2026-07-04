@@ -17,7 +17,16 @@
         "h2": "h2-2.1.214.jar",
         "jhotdraw": "jhotdraw-7.6.2.jar",
         "jedit": "jedit-4.3.1.jar",
-        "hibernate-core": "hibernate-core-5.2.17.jar"
+        "hibernate-core": "hibernate-core-5.2.17.jar",
+        "slf4j-api": "slf4j-api-1.7.36.jar",
+        "dom4j": "dom4j-2.1.3.jar",
+        "snakeyaml": "snakeyaml-1.33.jar",
+        "logback-core": "logback-core-1.2.11.jar",
+        "joda-time": "joda-time-2.10.14.jar",
+        "quartz": "quartz-2.3.2.jar",
+        "pdfbox": "pdfbox-2.0.27.jar",
+        "guava": "guava-31.1.jar",
+        "assertj-core": "assertj-core-3.22.0.jar"
     },
     "jar-test": {
         "slf4j-api": "slf4j-api-1.7.36.jar",

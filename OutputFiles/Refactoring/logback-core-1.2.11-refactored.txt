@@ -1,0 +1,340 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : logback-core-1.2.11.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : SPLIT
+  Cluster_Seed_Used             : 2
+  Number_Of_Packages            : 30
+  Number_Of_Clusters            : 14
+  Modularization_Quality_Score  : 0.669923843354608
+  MojoFM_Score                  : 34.48
+  General_Cluster_Purity_Mean   : 0.4894986075851221
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.ch.qos.logback.core.html
+ 02.ch.qos.logback.core.joran.event.stax
+ 03.ch.qos.logback.core.net.ssl
+ 04.ch.qos.logback.core.pattern
+ 05.ch.qos.logback.core.pattern.color
+ 06.ch.qos.logback.core.rolling.helper
+ 07.ch.qos.logback.core.subst
+ 08.com.custom.generated.merged.igraph-leiden.cluster.0
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core.joran.action
+      >> ch.qos.logback.core.joran.conditional
+      >> ch.qos.logback.core.joran.spi
+      >> ch.qos.logback.core.joran.util
+      >> ch.qos.logback.core.joran.util.beans
+      >> ch.qos.logback.core.util
+      >> org.xml.sax
+ 09.com.custom.generated.merged.igraph-leiden.cluster.1
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core
+      >> ch.qos.logback.core.boolex
+      >> ch.qos.logback.core.encoder
+      >> org.codehaus.janino
+ 10.com.custom.generated.merged.igraph-leiden.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core.net
+      >> ch.qos.logback.core.net.server
+ 11.com.custom.generated.merged.igraph-leiden.cluster.3
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core.helpers
+      >> ch.qos.logback.core.spi
+ 12.com.custom.generated.merged.igraph-leiden.cluster.5
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core.recovery
+      >> ch.qos.logback.core.status
+ 13.com.custom.generated.merged.igraph-leiden.cluster.6
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core.joran
+      >> ch.qos.logback.core.joran.event
+      >> ch.qos.logback.core.sift
+      >> org.xml.sax.helpers
+ 14.com.custom.generated.merged.igraph-leiden.cluster.7
+   >> Contains Bundled Legacy Packages:
+      >> ch.qos.logback.core.pattern.parser
+      >> ch.qos.logback.core.pattern.util
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] ch.qos.logback.core.Appender [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.AppenderBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.AsyncAppenderBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.ConsoleAppender [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.Context [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.ContextBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.CoreConstants [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.FileAppender [ch.qos.logback.core] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.Layout [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.LayoutBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.LifeCycleManager [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.LogbackException [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.PropertyDefinerBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.UnsynchronizedAppenderBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.hook.ShutdownHookBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.util.ConfigurationWatchListUtil [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.layout.EchoLayout [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.net.AbstractSocketAppender [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.SyslogAppenderBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.property.FileExistsPropertyDefiner [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.property.ResourceExistsPropertyDefiner [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.read.ListAppender [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.recovery.ResilientOutputStreamBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.rolling.RollingFileAppender [ch.qos.logback.core] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.RollingPolicyBase [ch.qos.logback.core] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.RolloverFailure [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.rolling.helper.Compressor [ch.qos.logback.core] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.sift.SiftingAppenderBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.AppenderAttachableImpl [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.ContextAwareBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.spi.ContextAwareImpl [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.status.OnPrintStreamStatusListenerBase [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.StatusUtil [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.util.ContextUtil [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.util.StatusListenerConfigHelper [ch.qos.logback.core] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.boolex.EvaluationException [ch.qos.logback.core.boolex] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.boolex.EventEvaluator [ch.qos.logback.core.boolex] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.boolex.EventEvaluatorBase [ch.qos.logback.core.boolex] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.boolex.Matcher [ch.qos.logback.core.boolex] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.filter.EvaluatorFilter [ch.qos.logback.core.boolex] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.OutputStreamAppender [ch.qos.logback.core.encoder] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.encoder.EchoEncoder [ch.qos.logback.core.encoder] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.encoder.Encoder [ch.qos.logback.core.encoder] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.encoder.EncoderBase [ch.qos.logback.core.encoder] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.encoder.LayoutWrappingEncoder [ch.qos.logback.core.encoder] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.pattern.PatternLayoutEncoderBase [ch.qos.logback.core.encoder] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.BasicStatusManager [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.helpers.CyclicBuffer [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.helpers.NOPAppender [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.helpers.ThrowableToStringArray [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.helpers.Transform [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.read.CyclicBufferAppender [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.sift.AppenderTracker [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.CyclicBufferTracker [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.status.ViewStatusMessagesServletBase [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.util.StatusPrinter [ch.qos.logback.core.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.html.CssBuilder [ch.qos.logback.core.html] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.joran.GenericConfigurator [ch.qos.logback.core.joran] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.JoranConfiguratorBase [ch.qos.logback.core.joran] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.sift.SiftingJoranConfiguratorBase [ch.qos.logback.core.joran] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.action.ActionUtil [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.ContextPropertyAction [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.IADataForBasicProperty [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.IADataForComplexProperty [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.ImplicitAction [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.NOPAction [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.NestedBasicPropertyIA [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.SimpleRuleStore [ch.qos.logback.core.joran.action] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.conditional.Condition [ch.qos.logback.core.joran.conditional] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.conditional.ElseAction [ch.qos.logback.core.joran.conditional] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.conditional.IfAction [ch.qos.logback.core.joran.conditional] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.conditional.IfState [ch.qos.logback.core.joran.conditional] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.conditional.ThenAction [ch.qos.logback.core.joran.conditional] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.conditional.ThenOrElseActionBase [ch.qos.logback.core.joran.conditional] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.IncludeAction [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.conditional.ThenActionState [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.event.BodyEvent [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.event.EndEvent [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.event.InPlayListener [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.event.SaxEvent [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.event.SaxEventRecorder [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.event.StartEvent [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.spi.InterpretationContext [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.Interpreter [ch.qos.logback.core.joran.event] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.event.stax.StaxEventRecorder [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.spi.ActionException [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.ConfigurationWatchList [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.joran.spi.ConsoleTarget [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.joran.spi.DefaultClass [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.DefaultNestedComponentRegistry [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.ElementPath [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.spi.ElementSelector [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.spi.EventPlayer [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.spi.HostClassAndPropertyDouble [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.JoranException [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.spi.NoAutoStart [ch.qos.logback.core.joran.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.joran.spi.NoAutoStartUtil [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.RuleStore [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.joran.util.PropertySetter [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.net.ssl.SSLNestedComponentRegistryRules [ch.qos.logback.core.joran.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.rolling.DefaultTimeBasedFileNamingAndTriggeringPolicy [ch.qos.logback.core.joran.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP [ch.qos.logback.core.joran.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.joran.util.StringToObjectConverter [ch.qos.logback.core.joran.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.util.beans.BeanDescription [ch.qos.logback.core.joran.util.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.util.beans.BeanUtil [ch.qos.logback.core.joran.util.beans] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.net.AutoFlushingObjectWriter [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.LoginAuthenticator [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.net.ObjectWriter [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ObjectWriterFactory [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.QueueFactory [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.SocketConnector [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.SyslogOutputStream [ch.qos.logback.core.net] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.net.server.AbstractServerSocketAppender [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.Client [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.ClientVisitor [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.ConcurrentServerRunner [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.RemoteReceiverClient [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.RemoteReceiverServerListener [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.RemoteReceiverServerRunner [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.RemoteReceiverStreamClient [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.ServerListener [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.ServerRunner [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.ServerSocketListener [ch.qos.logback.core.net.server] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.AbstractSSLSocketAppender [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.server.SSLServerSocketAppenderBase [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.KeyManagerFactoryFactoryBean [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.KeyStoreFactoryBean [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.SSLComponent [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.SSLConfiguration [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.SSLContextFactoryBean [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.SecureRandomFactoryBean [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.net.ssl.TrustManagerFactoryFactoryBean [ch.qos.logback.core.net.ssl] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.html.HTMLLayoutBase [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.net.SMTPAppenderBase [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.pattern.Converter [ch.qos.logback.core.pattern] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.pattern.ConverterUtil [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.LiteralConverter [ch.qos.logback.core.pattern] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.pattern.PatternLayoutBase [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.PostCompileProcessor [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.Compiler [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.FormattingNode [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.Parser [ch.qos.logback.core.pattern] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.rolling.helper.FileNamePattern [ch.qos.logback.core.pattern] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.helper.TimeBasedArchiveRemover [ch.qos.logback.core.pattern] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.pattern.parser.CompositeNode [ch.qos.logback.core.pattern.parser] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.Node [ch.qos.logback.core.pattern.parser] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.SimpleKeywordNode [ch.qos.logback.core.pattern.parser] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.Token [ch.qos.logback.core.pattern.parser] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.joran.action.PropertyAction [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.pattern.parser.OptionTokenizer [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.parser.TokenStream [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.util.AlmostAsIsEscapeUtil [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.util.AsIsEscapeUtil [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.util.IEscapeUtil [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.util.RegularEscapeUtil [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.pattern.util.RestrictedEscapeUtil [ch.qos.logback.core.pattern.util] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.recovery.RecoveryCoordinator [ch.qos.logback.core.recovery] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.recovery.ResilientFileOutputStream [ch.qos.logback.core.recovery] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.recovery.ResilientSyslogOutputStream [ch.qos.logback.core.recovery] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.rolling.helper.FileStoreUtil [ch.qos.logback.core.rolling.helper] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.rolling.helper.MonoTypedConverter [ch.qos.logback.core.rolling.helper] --> [ch.qos.logback.core.pattern]
+  [MOVE] ch.qos.logback.core.sift.AbstractAppenderFactoryUsingJoran [ch.qos.logback.core.sift] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.sift.AppenderFactory [ch.qos.logback.core.sift] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] ch.qos.logback.core.sift.DefaultDiscriminator [ch.qos.logback.core.sift] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.filter.AbstractMatcherFilter [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.filter.Filter [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.hook.ShutdownHook [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.util.beans.BeanDescriptionCache [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.util.beans.BeanDescriptionFactory [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.rolling.RollingPolicy [ch.qos.logback.core.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.TimeBasedFileNamingAndTriggeringPolicy [ch.qos.logback.core.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.TriggeringPolicy [ch.qos.logback.core.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.TriggeringPolicyBase [ch.qos.logback.core.spi] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.sift.AbstractDiscriminator [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.sift.Discriminator [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.spi.AbstractComponentTracker [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.AppenderAttachable [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.ComponentTracker [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.ContextAware [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.spi.DeferredProcessingAware [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.FilterAttachable [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.FilterReply [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.spi.LifeCycle [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.spi.LogbackLock [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.spi.PreSerializationTransformer [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.spi.PropertyContainer [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.spi.PropertyDefiner [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.spi.ScanException [ch.qos.logback.core.spi] --> [com.custom.generated.merged.igraph-leiden.cluster.7]
+  [MOVE] ch.qos.logback.core.status.ErrorStatus [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.InfoStatus [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.NopStatusListener [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.OnConsoleStatusListener [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.OnErrorConsoleStatusListener [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.Status [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.StatusBase [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.StatusListener [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.StatusListenerAsList [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.StatusManager [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.status.WarnStatus [ch.qos.logback.core.status] --> [com.custom.generated.merged.igraph-leiden.cluster.5]
+  [MOVE] ch.qos.logback.core.util.OptionHelper [ch.qos.logback.core.subst] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.hook.DelayingShutdownHook [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.conditional.PropertyWrapperForScripts [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.net.DefaultSocketConnector [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy [ch.qos.logback.core.util] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy [ch.qos.logback.core.util] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.TimeBasedRollingPolicy [ch.qos.logback.core.util] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.rolling.helper.RenameUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.spi.FilterAttachableImpl [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.util.AggregationType [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.util.COWArrayList [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.util.CachingDateFormatter [ch.qos.logback.core.util] --> [ch.qos.logback.core.pattern]
+  [MOVE] ch.qos.logback.core.util.CharSequenceState [ch.qos.logback.core.util] --> [ch.qos.logback.core.pattern]
+  [MOVE] ch.qos.logback.core.util.CharSequenceToRegexMapper [ch.qos.logback.core.util] --> [ch.qos.logback.core.pattern]
+  [MOVE] ch.qos.logback.core.util.CloseUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.util.ContentTypeUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.util.DatePatternToRegexUtil [ch.qos.logback.core.util] --> [ch.qos.logback.core.pattern]
+  [MOVE] ch.qos.logback.core.util.DefaultInvocationGate [ch.qos.logback.core.util] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.util.DelayStrategy [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.util.Duration [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.util.DynamicClassLoadingException [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.util.EnvUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.util.ExecutorServiceUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.util.FileSize [ch.qos.logback.core.util] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.util.FileUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.util.FixedDelay [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.util.IncompatibleClassException [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.util.InterruptUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.util.InvocationGate [ch.qos.logback.core.util] --> [ch.qos.logback.core.rolling.helper]
+  [MOVE] ch.qos.logback.core.util.JNDIUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.3]
+  [MOVE] ch.qos.logback.core.util.Loader [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.util.LocationUtil [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] ch.qos.logback.core.util.PropertySetterException [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.util.StringCollectionUtil [ch.qos.logback.core.util] --> [ch.qos.logback.core.net.ssl]
+  [MOVE] ch.qos.logback.core.util.SystemInfo [ch.qos.logback.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.boolex.JaninoEventEvaluatorBase [org.codehaus.janino] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.conditional.PropertyEvalScriptBuilder [org.codehaus.janino] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.codehaus.janino.ClassBodyEvaluator [org.codehaus.janino] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] org.codehaus.janino.ScriptEvaluator [org.codehaus.janino] --> [com.custom.generated.merged.igraph-leiden.cluster.1]
+  [MOVE] ch.qos.logback.core.joran.action.AbstractEventEvaluatorAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.Action [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.AppenderAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.AppenderRefAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.ConversionRuleAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.DefinePropertyAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.NestedComplexPropertyIA [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.NewRuleAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.ParamAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.ShutdownHookAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.StatusListenerAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.action.TimestampAction [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] ch.qos.logback.core.joran.spi.CAI_WithLocatorSupport [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.xml.sax.Attributes [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.0]
+  [MOVE] org.xml.sax.InputSource [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.xml.sax.Locator [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.xml.sax.SAXParseException [org.xml.sax] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.xml.sax.helpers.AttributesImpl [org.xml.sax.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.xml.sax.helpers.DefaultHandler [org.xml.sax.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+  [MOVE] org.xml.sax.helpers.LocatorImpl [org.xml.sax.helpers] --> [com.custom.generated.merged.igraph-leiden.cluster.6]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 309
+ >Required Class Migrations: 258
+ >Codebase Mobility Rate   : 83.50%
+====================================================================================================

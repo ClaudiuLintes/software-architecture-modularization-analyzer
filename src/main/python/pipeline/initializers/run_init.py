@@ -71,4 +71,4 @@ def finish_run(run_id):
     )
     connection.commit()
     connection.close()
-    print(f"Succesfully finished Run ID = [{run_id}].")
+    print(f"Successfully finished Run ID = [{run_id}].")

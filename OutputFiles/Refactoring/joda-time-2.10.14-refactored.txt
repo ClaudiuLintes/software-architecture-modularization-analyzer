@@ -1,0 +1,138 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : joda-time-2.10.14.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 9
+  Number_Of_Packages            : 8
+  Number_Of_Clusters            : 9
+  Modularization_Quality_Score  : 0.5199269846195402
+  MojoFM_Score                  : 61.01
+  General_Cluster_Purity_Mean   : 0.5292184297920778
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.partitioned.igraph-leiden.cluster.8
+ 02.default.package
+ 03.org.joda.time
+ 04.org.joda.time.base
+ 05.org.joda.time.chrono
+ 06.org.joda.time.convert
+ 07.org.joda.time.field
+ 08.org.joda.time.format
+ 09.org.joda.time.tz
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] org.joda.time.DateTimeFieldType [org.joda.time] --> [org.joda.time.format]
+  [MOVE] org.joda.time.DurationFieldType [org.joda.time] --> [org.joda.time.base]
+  [MOVE] org.joda.time.IllegalFieldValueException [org.joda.time] --> [org.joda.time.field]
+  [MOVE] org.joda.time.JodaTimePermission [org.joda.time] --> [org.joda.time.convert]
+  [MOVE] org.joda.time.PeriodType [org.joda.time] --> [org.joda.time.base]
+  [MOVE] org.joda.time.ReadWritableInstant [org.joda.time] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.ReadWritableInterval [org.joda.time] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.ReadWritablePeriod [org.joda.time] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.ReadableDuration [org.joda.time] --> [org.joda.time.base]
+  [MOVE] org.joda.time.ReadableInstant [org.joda.time] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.ReadableInterval [org.joda.time] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.ReadablePartial [org.joda.time] --> [default.package]
+  [MOVE] org.joda.time.ReadablePeriod [org.joda.time] --> [org.joda.time.base]
+  [MOVE] org.joda.time.UTCDateTimeZone [org.joda.time] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.field.AbstractPartialFieldProperty [org.joda.time] --> [default.package]
+  [MOVE] org.joda.time.field.BaseDateTimeField [org.joda.time] --> [org.joda.time.field]
+  [MOVE] org.joda.time.field.FieldUtils [org.joda.time] --> [org.joda.time.base]
+  [MOVE] org.joda.time.field.ImpreciseDateTimeField [org.joda.time] --> [org.joda.time.field]
+  [MOVE] org.joda.time.field.MillisDurationField [org.joda.time] --> [org.joda.time.base]
+  [MOVE] org.joda.time.field.PreciseDateTimeField [org.joda.time] --> [org.joda.time.field]
+  [MOVE] org.joda.time.field.PreciseDurationDateTimeField [org.joda.time] --> [org.joda.time.field]
+  [MOVE] org.joda.time.field.UnsupportedDateTimeField [org.joda.time] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.field.UnsupportedDurationField [org.joda.time] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.MutableInterval [org.joda.time.base] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.base.BaseLocal [org.joda.time.base] --> [org.joda.time]
+  [MOVE] org.joda.time.DateTime [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.DateTimeUtils [org.joda.time.chrono] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.Instant [org.joda.time.chrono] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.Interval [org.joda.time.chrono] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.LocalDate [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.LocalDateTime [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.LocalTime [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.MonthDay [org.joda.time.chrono] --> [default.package]
+  [MOVE] org.joda.time.MutableDateTime [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.Period [org.joda.time.chrono] --> [org.joda.time.base]
+  [MOVE] org.joda.time.TimeOfDay [org.joda.time.chrono] --> [default.package]
+  [MOVE] org.joda.time.YearMonth [org.joda.time.chrono] --> [default.package]
+  [MOVE] org.joda.time.YearMonthDay [org.joda.time.chrono] --> [default.package]
+  [MOVE] org.joda.time.base.AbstractInstant [org.joda.time.chrono] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.base.BaseDateTime [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.base.BaseInterval [org.joda.time.chrono] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.base.BasePeriod [org.joda.time.chrono] --> [org.joda.time.base]
+  [MOVE] org.joda.time.base.BaseSingleFieldPeriod [org.joda.time.chrono] --> [org.joda.time.base]
+  [MOVE] org.joda.time.chrono.BasicChronology [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicDayOfMonthDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicDayOfYearDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicMonthOfYearDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicSingleEraDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicWeekOfWeekyearDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicWeekyearDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.BasicYearDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.GJDayOfWeekDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.GJEraDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.GJLocaleSymbols [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.GJMonthOfYearDateTimeField [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.chrono.GJYearOfEraDateTimeField [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.chrono.ISOYearOfEraDateTimeField [org.joda.time.chrono] --> [org.joda.time]
+  [MOVE] org.joda.time.chrono.IslamicChronology [org.joda.time.chrono] --> [org.joda.time.field]
+  [MOVE] org.joda.time.convert.AbstractConverter [org.joda.time.chrono] --> [org.joda.time.convert]
+  [MOVE] org.joda.time.convert.CalendarConverter [org.joda.time.chrono] --> [org.joda.time.convert]
+  [MOVE] org.joda.time.convert.ReadableInstantConverter [org.joda.time.chrono] --> [org.joda.time.convert]
+  [MOVE] org.joda.time.base.BaseDuration [org.joda.time.convert] --> [org.joda.time.base]
+  [MOVE] org.joda.time.base.BasePartial [org.joda.time.convert] --> [default.package]
+  [MOVE] org.joda.time.field.PreciseDurationField [org.joda.time.field] --> [org.joda.time]
+  [MOVE] org.joda.time.DateMidnight [org.joda.time.format] --> [org.joda.time]
+  [MOVE] org.joda.time.Days [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.Hours [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.Minutes [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.Months [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.MutablePeriod [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.Partial [org.joda.time.format] --> [default.package]
+  [MOVE] org.joda.time.Seconds [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.Weeks [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.Years [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.base.AbstractDateTime [org.joda.time.format] --> [org.joda.time]
+  [MOVE] org.joda.time.base.AbstractDuration [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.base.AbstractInterval [org.joda.time.format] --> [org.joda.time.tz]
+  [MOVE] org.joda.time.base.AbstractPartial [org.joda.time.format] --> [default.package]
+  [MOVE] org.joda.time.base.AbstractPeriod [org.joda.time.format] --> [org.joda.time.base]
+  [MOVE] org.joda.time.format.ISOPeriodFormat [org.joda.time.format] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.format.PeriodFormat [org.joda.time.format] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.format.PeriodFormatter [org.joda.time.format] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.format.PeriodFormatterBuilder [org.joda.time.format] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.format.PeriodParser [org.joda.time.format] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.format.PeriodPrinter [org.joda.time.format] --> [com.custom.generated.partitioned.igraph-leiden.cluster.8]
+  [MOVE] org.joda.time.tz.CachedDateTimeZone [org.joda.time.tz] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.tz.FixedDateTimeZone [org.joda.time.tz] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.tz.Provider [org.joda.time.tz] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.tz.UTCProvider [org.joda.time.tz] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.tz.ZoneInfoLogger [org.joda.time.tz] --> [org.joda.time.chrono]
+  [MOVE] org.joda.time.tz.ZoneInfoProvider [org.joda.time.tz] --> [org.joda.time.chrono]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 166
+ >Required Class Migrations: 91
+ >Codebase Mobility Rate   : 54.82%
+====================================================================================================

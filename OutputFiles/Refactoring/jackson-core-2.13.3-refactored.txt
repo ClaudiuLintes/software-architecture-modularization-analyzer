@@ -1,0 +1,127 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : jackson-core-2.13.3.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : IGraph-Leiden
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 3
+  Number_Of_Packages            : 11
+  Number_Of_Clusters            : 9
+  Modularization_Quality_Score  : 0.5418679936253262
+  MojoFM_Score                  : 39.39
+  General_Cluster_Purity_Mean   : 0.5103954428471713
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.com.custom.generated.merged.igraph-leiden.cluster.2
+   >> Contains Bundled Legacy Packages:
+      >> com.fasterxml.jackson.core.base
+      >> default.package
+ 02.com.custom.generated.merged.igraph-leiden.cluster.4
+   >> Contains Bundled Legacy Packages:
+      >> com.fasterxml.jackson.core
+      >> com.fasterxml.jackson.core.type
+ 03.com.fasterxml.jackson.core.async
+ 04.com.fasterxml.jackson.core.exc
+ 05.com.fasterxml.jackson.core.filter
+ 06.com.fasterxml.jackson.core.format
+ 07.com.fasterxml.jackson.core.io
+ 08.com.fasterxml.jackson.core.sym
+ 09.com.fasterxml.jackson.core.util
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] com.fasterxml.jackson.core.Base64Variants [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.FormatSchema [com.fasterxml.jackson.core] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.JacksonException [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.exc]
+  [MOVE] com.fasterxml.jackson.core.JsonEncoding [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.JsonProcessingException [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.exc]
+  [MOVE] com.fasterxml.jackson.core.JsonToken [com.fasterxml.jackson.core] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.ObjectCodec [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.SerializableString [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.TSFBuilder [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.TreeCodec [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.Version [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.format]
+  [MOVE] com.fasterxml.jackson.core.Versioned [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.json.DupDetector [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.json.JsonReadFeature [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.json.JsonWriteContext [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.json.JsonWriteFeature [com.fasterxml.jackson.core] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.base.GeneratorBase [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.base.ParserBase [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.base.ParserMinimalBase [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.json.JsonGeneratorImpl [com.fasterxml.jackson.core.base] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.json.ReaderBasedJsonParser [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.json.UTF8DataInputJsonParser [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.json.UTF8StreamJsonParser [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.json.async.NonBlockingJsonParserBase [com.fasterxml.jackson.core.base] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.format.DataFormatDetector [com.fasterxml.jackson.core.format] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.format.InputAccessor [com.fasterxml.jackson.core.format] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.format.MatchStrength [com.fasterxml.jackson.core.format] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.JsonFactoryBuilder [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.JsonLocation [com.fasterxml.jackson.core.io] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.JsonPointer [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.JsonStreamContext [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.TokenStreamFactory [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.format.DataFormatMatcher [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.io.BigDecimalParser [com.fasterxml.jackson.core.io] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.io.CharTypes [com.fasterxml.jackson.core.io] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.io.ContentReference [com.fasterxml.jackson.core.io] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.io.DataOutputAsStream [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.io.InputDecorator [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.io.JsonEOFException [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.exc]
+  [MOVE] com.fasterxml.jackson.core.io.MergedStream [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.io.NumberInput [com.fasterxml.jackson.core.io] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.io.OutputDecorator [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.io.UTF32Reader [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.json.ByteSourceJsonBootstrapper [com.fasterxml.jackson.core.io] --> [com.fasterxml.jackson.core.util]
+  [MOVE] com.fasterxml.jackson.core.json.JsonReadContext [com.fasterxml.jackson.core.io] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.type.WritableTypeId [com.fasterxml.jackson.core.type] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.Base64Variant [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.JsonGenerator [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.JsonParser [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.PrettyPrinter [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.exc.StreamReadException [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.exc]
+  [MOVE] com.fasterxml.jackson.core.filter.FilteringGeneratorDelegate [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.filter.FilteringParserDelegate [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.io.IOContext [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.io.JsonStringEncoder [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.io.SegmentedStringWriter [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.json.async.NonBlockingJsonParser [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.util.BufferRecycler [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.util.BufferRecyclers [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.util.ByteArrayBuilder [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.util.DefaultIndenter [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.util.DefaultPrettyPrinter [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.util.Instantiatable [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.util.JsonGeneratorDelegate [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.util.JsonParserDelegate [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.util.JsonParserSequence [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.filter]
+  [MOVE] com.fasterxml.jackson.core.util.MinimalPrettyPrinter [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.util.RequestPayload [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.exc]
+  [MOVE] com.fasterxml.jackson.core.util.Separators [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.4]
+  [MOVE] com.fasterxml.jackson.core.util.TextBuffer [com.fasterxml.jackson.core.util] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] com.fasterxml.jackson.core.util.ThreadLocalBufferManager [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.io]
+  [MOVE] com.fasterxml.jackson.core.util.VersionUtil [com.fasterxml.jackson.core.util] --> [com.fasterxml.jackson.core.format]
+  [MOVE] B [default.package] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+  [MOVE] C [default.package] --> [com.custom.generated.merged.igraph-leiden.cluster.2]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 108
+ >Required Class Migrations: 74
+ >Codebase Mobility Rate   : 68.52%
+====================================================================================================

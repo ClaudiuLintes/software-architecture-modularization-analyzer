@@ -1,0 +1,116 @@
+====================================================================================================
+SYSTEM REFACTORING & ARCHITECTURAL REALIGNMENT REPORT (2026-07-04)
+====================================================================================================
+
+ENVIRONMENT & PERFORMANCE METRICS
+--------------------------------------------------
+  Software_System_Analyzed      : commons-lang-3.4.jar
+  Scenarios_Tried_For_Refining  : 8
+  Cluster_Algorithm_Used        : NetworkX-Louvain
+  Cluster_Graphing_Mode_Used    : FULL
+  Cluster_Seed_Used             : 1
+  Number_Of_Packages            : 12
+  Number_Of_Clusters            : 12
+  Modularization_Quality_Score  : 0.7494716338842922
+  MojoFM_Score                  : 54.13
+  General_Cluster_Purity_Mean   : 0.6245970229369643
+  Parameter_Scenario_Used       : {"multipliers": {"uniqueMethodsScoreMultiplier": 1.0, "uniqueClassesScoreMultiplier": 1.5}, "dependencyScoreWeights": {"Inbound": 1.0, "Outbound": 0.0, "Self": 0.0}, "dependencyTypeScores": {"LAMBDA_EXPRESSION": 1.0, "FIELD_ACCESS": 1.0, "METHOD_CALL": 3.0, "CONSTRUCTOR_CALL": 10.0, "EXTENDS_RELATION": 15.0}, "doScoreDependencyTypes": true, "classNameBonus": {"innerClass": 3.0, "arrayClass": 1.0, "default": 5.0}, "removedValuesThreshold": 0.05}
+
+====================================================================================================
+
+CONFIGURATION DOMAINS (Packages)
+--------------------------------------------------
+Below is the consolidated target package architecture layout suggested by the refinement utility:
+
+ 01.default.package
+ 02.org.apache.commons.lang3
+ 03.org.apache.commons.lang3.builder
+ 04.org.apache.commons.lang3.concurrent
+ 05.org.apache.commons.lang3.exception
+ 06.org.apache.commons.lang3.math
+ 07.org.apache.commons.lang3.mutable
+ 08.org.apache.commons.lang3.reflect
+ 09.org.apache.commons.lang3.text
+ 10.org.apache.commons.lang3.text.translate
+ 11.org.apache.commons.lang3.time
+ 12.org.apache.commons.lang3.tuple
+
+====================================================================================================
+
+REQUIRED CLASS MOVES (Package Changes)
+--------------------------------------------------
+Execute the following class moves to achieve the optimized target architectural state:
+
+  [MOVE] B [default.package] --> [org.apache.commons.lang3]
+  [MOVE] D [default.package] --> [org.apache.commons.lang3]
+  [MOVE] F [default.package] --> [org.apache.commons.lang3]
+  [MOVE] I [default.package] --> [org.apache.commons.lang3]
+  [MOVE] J [default.package] --> [org.apache.commons.lang3]
+  [MOVE] S [default.package] --> [org.apache.commons.lang3]
+  [MOVE] Z [default.package] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.Conversion [default.package] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.AnnotationUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.CharRange [org.apache.commons.lang3] --> [org.apache.commons.lang3.exception]
+  [MOVE] org.apache.commons.lang3.CharSet [org.apache.commons.lang3] --> [org.apache.commons.lang3.exception]
+  [MOVE] org.apache.commons.lang3.CharSetUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.exception]
+  [MOVE] org.apache.commons.lang3.ClassPathUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.EnumUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.ObjectUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.RandomUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.SerializationException [org.apache.commons.lang3] --> [org.apache.commons.lang3.math]
+  [MOVE] org.apache.commons.lang3.SerializationUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.math]
+  [MOVE] org.apache.commons.lang3.StringEscapeUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.text.translate]
+  [MOVE] org.apache.commons.lang3.Validate [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.builder.CompareToBuilder [org.apache.commons.lang3] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.builder.DiffBuilder [org.apache.commons.lang3] --> [org.apache.commons.lang3.builder]
+  [MOVE] org.apache.commons.lang3.builder.EqualsBuilder [org.apache.commons.lang3] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.builder.HashCodeBuilder [org.apache.commons.lang3] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle [org.apache.commons.lang3] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.builder.RecursiveToStringStyle [org.apache.commons.lang3] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.builder.ReflectionToStringBuilder [org.apache.commons.lang3] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.builder.ToStringBuilder [org.apache.commons.lang3] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.builder.ToStringStyle [org.apache.commons.lang3] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.concurrent.ConcurrentUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.concurrent]
+  [MOVE] org.apache.commons.lang3.concurrent.ConstantInitializer [org.apache.commons.lang3] --> [org.apache.commons.lang3.concurrent]
+  [MOVE] org.apache.commons.lang3.concurrent.TimedSemaphore [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.event.EventListenerSupport [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.exception.DefaultExceptionContext [org.apache.commons.lang3] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.math.IEEE754rUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.mutable.MutableBoolean [org.apache.commons.lang3] --> [org.apache.commons.lang3.mutable]
+  [MOVE] org.apache.commons.lang3.text.ExtendedMessageFormat [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.text.FormattableUtils [org.apache.commons.lang3] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.text.StrBuilder [org.apache.commons.lang3] --> [default.package]
+  [MOVE] org.apache.commons.lang3.text.StrMatcher [org.apache.commons.lang3] --> [default.package]
+  [MOVE] org.apache.commons.lang3.text.StrSubstitutor [org.apache.commons.lang3] --> [default.package]
+  [MOVE] org.apache.commons.lang3.text.StrTokenizer [org.apache.commons.lang3] --> [default.package]
+  [MOVE] org.apache.commons.lang3.text.translate.AggregateTranslator [org.apache.commons.lang3] --> [org.apache.commons.lang3.text.translate]
+  [MOVE] org.apache.commons.lang3.tuple.Pair [org.apache.commons.lang3] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.tuple.Triple [org.apache.commons.lang3] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.builder.Builder [org.apache.commons.lang3.builder] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.builder.IDKey [org.apache.commons.lang3.builder] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.builder.StandardToStringStyle [org.apache.commons.lang3.builder] --> [org.apache.commons.lang3.text]
+  [MOVE] org.apache.commons.lang3.concurrent.BasicThreadFactory [org.apache.commons.lang3.builder] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.exception.CloneFailedException [org.apache.commons.lang3.exception] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.exception.ContextedException [org.apache.commons.lang3.exception] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.exception.ContextedRuntimeException [org.apache.commons.lang3.exception] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.exception.ExceptionContext [org.apache.commons.lang3.exception] --> [org.apache.commons.lang3.tuple]
+  [MOVE] org.apache.commons.lang3.mutable.MutableByte [org.apache.commons.lang3.math] --> [org.apache.commons.lang3.mutable]
+  [MOVE] org.apache.commons.lang3.mutable.MutableInt [org.apache.commons.lang3.math] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.mutable.MutableLong [org.apache.commons.lang3.math] --> [org.apache.commons.lang3.mutable]
+  [MOVE] org.apache.commons.lang3.mutable.MutableShort [org.apache.commons.lang3.math] --> [org.apache.commons.lang3.mutable]
+  [MOVE] org.apache.commons.lang3.builder.Diff [org.apache.commons.lang3.reflect] --> [org.apache.commons.lang3.builder]
+  [MOVE] org.apache.commons.lang3.event.EventUtils [org.apache.commons.lang3.reflect] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.reflect.ConstructorUtils [org.apache.commons.lang3.reflect] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.reflect.MemberUtils [org.apache.commons.lang3.reflect] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.reflect.MethodUtils [org.apache.commons.lang3.reflect] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.text.FormatFactory [org.apache.commons.lang3.text] --> [org.apache.commons.lang3.reflect]
+  [MOVE] org.apache.commons.lang3.text.StrLookup [org.apache.commons.lang3.text] --> [default.package]
+  [MOVE] org.apache.commons.lang3.time.DurationFormatUtils [org.apache.commons.lang3.time] --> [org.apache.commons.lang3]
+  [MOVE] org.apache.commons.lang3.time.StopWatch [org.apache.commons.lang3.time] --> [org.apache.commons.lang3]
+
+--------------------------------------------------
+REFACTORING SUMMARY
+ >Total Evaluated Classes  : 120
+ >Required Class Migrations: 66
+ >Codebase Mobility Rate   : 55.00%
+====================================================================================================
