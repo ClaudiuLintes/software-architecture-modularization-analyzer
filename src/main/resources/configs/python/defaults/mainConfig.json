@@ -1,0 +1,265 @@
+{
+    "supported_input_file_types": [
+        "jar"
+    ],
+    "paths": {
+        "csv_base": "../../../OutputFiles/CSV",
+        "sql_base": "../../../OutputFiles/SQL",
+        "step_dataframes_to_file_subnames": {
+            "DependencyExtractor": {
+                "InboundDependenciesDataframe": "InboundDependencies",
+                "OutboundDependenciesDataframe": "OutboundDependencies",
+                "SelfDependenciesDataframe": "SelfDependencies"
+            },
+            "DependencyExtractorInboundOnly": {
+                "InboundDependenciesDataframe": "InboundDependencies"
+            },
+            "DependencyExtractorOutboundOnly": {
+                "OutboundDependenciesDataframe": "OutboundDependencies"
+            },
+            "RunInitializationStep": {
+                "RunInitializationDataframe": ""
+            },
+            "DataCleaningStep": {
+                "InboundDependenciesDataframe": "InboundDependencies",
+                "OutboundDependenciesDataframe": "OutboundDependencies",
+                "SelfDependenciesDataframe": "SelfDependencies"
+            },
+            "DataCleaningStepInboundOnly": {
+                "InboundDependenciesDataframe": "InboundDependencies"
+            },
+            "DataCleaningStepOutboundOnly": {
+                "OutboundDependenciesDataframe": "OutboundDependencies"
+            },
+            "ClassScoringStep": {
+                "ClassScoringDataframe": ""
+            },
+            "DependencyGrapher": {
+                "GraphedDataframe": ""
+            },
+            "GraphSplitter": {
+                "ApprovedGraphedDataframe": "ApprovedGraphedData",
+                "RejectedGraphedDataframe": "RejectedGraphedData"
+            },
+            "ManualNetworkXClusterer": {
+                "ClusteredDataframe": "ManualNetworkx",
+                "ModularityScore": "ModularityScore"
+            },
+            "NetworkXLouvainClusterer": {
+                "ClusteredDataframe": "NetworkxLouvain",
+                "ModularityScore": "ModularityScore"
+            },
+            "SKNetworkLouvainClusterer": {
+                "ClusteredDataframe": "SKNetworkLouvain",
+                "ModularityScore": "ModularityScore"
+            },
+            "IGraphLeidenClusterer": {
+                "ClusteredDataframe": "IGraphLeiden",
+                "ModularityScore": "ModularityScore"
+            },
+            "SKNetworkLeidenClusterer": {
+                "ClusteredDataframe": "SKNetworkLeiden",
+                "ModularityScore": "ModularityScore"
+            }
+        },
+        "step_subfolders": {
+            "DependencyExtractor": "ExtractedData",
+            "DependencyExtractorInboundOnly": "ExtractedData",
+            "DataValidationStep": "DependencyValidationData",
+            "DataCleaningStep": "CleanedData",
+            "DataCleaningStepInboundOnly": "CleanedData",
+            "ClassScoringStep": "ClassScoringData",
+            "DependencyGrapher": "GraphedData",
+            "GraphSplitter": "GraphSplitedData",
+            "ManualNetworkXClusterer": "ClusteredData",
+            "NetworkXLouvainClusterer": "ClusteredData",
+            "SKNetworkLouvainClusterer": "ClusteredData",
+            "IGraphLeidenClusterer": "ClusteredData",
+            "SKNetworkLeidenClusterer": "ClusteredData"
+        },
+        "file_extensions": {
+            "csv": ".csv",
+            "json": ".json",
+            "xml": ".xml"
+        }
+    },
+    "sqlite": {
+        "database_name": "storage.db",
+        "run_parameters_json_file": "runParameters.json",
+        "tables": {
+            "pipeline_runs": "pipeline_runs",
+            "extracted_dependencies": "extracted_dependencies",
+            "validation_results": "validation_results",
+            "cleaned_dependencies": "cleaned_dependencies",
+            "class_scoring": "class_scoring",
+            "graphed_dependencies": "graphed_dependencies",
+            "graph_split_dependencies": "graph_split_dependencies",
+            "clustered_dependencies": "clustered_dependencies",
+            "modularity_scores": "modularity_scores"
+        },
+        "steps_dataframes_to_tables_aliases": {
+            "RunInitializationStep": {
+                "RunInitializationDataframe": {
+                    "table_alias": "pipeline_runs",
+                    "split_column": null,
+                    "split_value": null
+                }
+            },
+            "DependencyExtractor": {
+                "InboundDependenciesDataframe": {
+                    "table_alias": "extracted_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "INBOUND"
+                },
+                "OutboundDependenciesDataframe": {
+                    "table_alias": "extracted_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "OUTBOUND"
+                },
+                "SelfDependenciesDataframe": {
+                    "table_alias": "extracted_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "SELF"
+                }
+            },
+            "DependencyExtractorInboundOnly": {
+                "InboundDependenciesDataframe": {
+                    "table_alias": "extracted_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "INBOUND"
+                }
+            },
+            "DependencyExtractorOutboundOnly": {
+                "OutboundDependenciesDataframe": {
+                    "table_alias": "extracted_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "OUTBOUND"
+                }
+            },
+            "DataValidationStep": {
+                "DependencyValidationDataframe": {
+                    "table_alias": "validation_results",
+                    "split_column": null,
+                    "split_value": null
+                }
+            },
+            "DataCleaningStep": {
+                "InboundDependenciesDataframe": {
+                    "table_alias": "cleaned_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "INBOUND"
+                },
+                "OutboundDependenciesDataframe": {
+                    "table_alias": "cleaned_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "OUTBOUND"
+                },
+                "SelfDependenciesDataframe": {
+                    "table_alias": "cleaned_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "SELF"
+                }
+            },
+            "DataCleaningStepInboundOnly": {
+                "InboundDependenciesDataframe": {
+                    "table_alias": "cleaned_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "INBOUND"
+                }
+            },
+            "DataCleaningStepOutboundOnly": {
+                "OutboundDependenciesDataframe": {
+                    "table_alias": "cleaned_dependencies",
+                    "split_column": "dependency_type",
+                    "split_value": "OUTBOUND"
+                }
+            },
+            "ClassScoringStep": {
+                "ClassScoringDataframe": {
+                    "table_alias": "class_scoring",
+                    "split_column": null,
+                    "split_value": null
+                }
+            },
+            "DependencyGrapher": {
+                "GraphedDataframe": {
+                    "table_alias": "graphed_dependencies",
+                    "split_column": null,
+                    "split_value": null
+                }
+            },
+            "GraphSplitter": {
+                "ApprovedGraphedDataframe": {
+                    "table_alias": "graph_split_dependencies",
+                    "split_column": "split_status",
+                    "split_value": "APPROVED"
+                },
+                "RejectedGraphedDataframe": {
+                    "table_alias": "graph_split_dependencies",
+                    "split_column": "split_status",
+                    "split_value": "REJECTED"
+                }
+            },
+            "ManualNetworkXClusterer": {
+                "ClusteredDataframe": {
+                    "table_alias": "clustered_dependencies",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "Default-Cluster"
+                },
+                "ModularityScore": {
+                    "table_alias": "modularity_scores",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "Default-Cluster"
+                }
+            },
+            "NetworkXLouvainClusterer": {
+                "ClusteredDataframe": {
+                    "table_alias": "clustered_dependencies",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "NeworkX-Louvain"
+                },
+                "ModularityScore": {
+                    "table_alias": "modularity_scores",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "NeworkX-Louvain"
+                }
+            },
+            "SKNetworkLouvainClusterer": {
+                "ClusteredDataframe": {
+                    "table_alias": "clustered_dependencies",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "SKNetwork-Louvain"
+                },
+                "ModularityScore": {
+                    "table_alias": "modularity_scores",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "SKNetwork-Louvain"
+                }
+            },
+            "IGraphLeidenClusterer": {
+                "ClusteredDataframe": {
+                    "table_alias": "clustered_dependencies",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "IGraph-Leiden"
+                },
+                "ModularityScore": {
+                    "table_alias": "modularity_scores",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "IGraph-Leiden"
+                }
+            },
+            "SKNetworkLeidenClusterer": {
+                "ClusteredDataframe": {
+                    "table_alias": "clustered_dependencies",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "SKNetwork-Leiden"
+                },
+                "ModularityScore": {
+                    "table_alias": "modularity_scores",
+                    "split_column": "cluster_algorithm",
+                    "split_value": "SKNetwork-Leiden"
+                }
+            }
+        }
+    }
+}

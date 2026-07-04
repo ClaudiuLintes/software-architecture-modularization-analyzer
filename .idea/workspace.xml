@@ -6,41 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="f0f8c2dc-a14b-4284-9f55-5f89c0895e25" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/JavaDependencyExtractor-1.0-all.jar" beforeDir="false" afterPath="$PROJECT_DIR$/JavaDependencyExtractor-1.0-all.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OutputFiles/CSV/ExtractedData/TestedFiles/gson-2.6.2InboundDependencies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/OutputFiles/CSV/ExtractedData/TestedFiles/gson-2.6.2InboundDependencies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OutputFiles/CSV/ExtractedData/TestedFiles/gson-2.6.2OutboundDependencies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/OutputFiles/CSV/ExtractedData/TestedFiles/gson-2.6.2OutboundDependencies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OutputFiles/CSV/ExtractedData/TestedFiles/gson-2.6.2SelfDependencies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/OutputFiles/CSV/ExtractedData/TestedFiles/gson-2.6.2SelfDependencies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/analyzers/resourceAnalyzer/ResourceAnalyzer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/analyzers/structureAnalyzer/StructureAnalyzer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/configs/loaders/ConfigLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/configs/loaders/ConfigLoader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/dependencyProccessor/DependencyProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/dependencyProccessor/DependencyProcessor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/output/DependencyOutputterCSV.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/output/DependencyOutputterCSV.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/output/DependencyOutputterSQLite.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/output/DependencyOutputterSQLite.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/output/objects/DependencyOutput.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/proiectlicenta/output/objects/DependencyOutput.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/Main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/Main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/notebooks/02-Clustering SQL.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/notebooks/02-Clustering SQL.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/notebooks/03-DataAnalyzer SQL.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/notebooks/03-DataAnalyzer SQL.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/argumentParser_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/argumentParser_builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/examples/step_example.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/initializers/database_init.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/initializers/database_init.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/pipeline_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/pipeline_builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/leiden/leiden_igraph_clustering_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/leiden/leiden_igraph_clustering_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/leiden/leiden_sknetwork_clustering_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/leiden/leiden_sknetwork_clustering_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/louvain/louvain_networkx_clustering_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/louvain/louvain_networkx_clustering_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/louvain/louvain_sknetwork_clustering_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/clustering/louvain/louvain_sknetwork_clustering_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_cleaning/data_cleaning_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_cleaning/data_cleaning_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_cleaning/data_validation_step.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_processing/graph_data_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_processing/graph_data_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_processing/graph_splitter_step.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/pipeline/steps/preprocessing/data_processing/graph_splitter_step.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/utils/clustering_utility.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/utils/clustering_utility.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/utils/data_validation_utility.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/utils/debug_utility.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/utils/debug_utility.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/utils/run_parameters_utility.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/utils/run_parameters_utility.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/python/utils/step_utility.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/python/utils/step_utility.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/configs/python/availableTestFiles.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/configs/python/availableTestFiles.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/configs/python/dataframeSchema.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/configs/python/mainConfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/configs/python/mainConfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements/base.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements/base.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/python/notebooks/03-DataAnalyzer SQL.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/configs/python/defaults/mainConfigDefault.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/configs/python/defaults/runParametersDefault.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,24 +51,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.ProiectLicenta [:app.proiectlicenta.Main.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ProiectLicenta.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/thexo/Desktop/Licenta/ProiectLicenta&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.ProiectLicenta [:app.proiectlicenta.Main.main()].executor": "Run",
+    "Gradle.ProiectLicenta.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/thexo/Desktop/Licenta/ProiectLicenta",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.keymap"
   }
-}</component>
+}]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="f0f8c2dc-a14b-4284-9f55-5f89c0895e25" name="Changes" comment="" />
